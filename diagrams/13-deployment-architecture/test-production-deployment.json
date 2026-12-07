@@ -123,15 +123,15 @@
   {
    "id": "t_mb",
    "type": "backend",
-   "label": "Mass Balance API",
+   "label": "Water Balance Calculator",
    "sublabel": "calculations",
-   "explanation": "Mass Balance API: runs the mass balance from resolved inputs, rules and topology.",
+   "explanation": "Water Balance Calculator: runs the water balance from resolved inputs, rules and topology.",
    "pos": [
-    40,
+    30,
     380
    ],
    "size": [
-    140,
+    160,
     62
    ],
    "tag": "GEI (proposed)"
@@ -251,15 +251,15 @@
   {
    "id": "p_mb",
    "type": "backend",
-   "label": "Mass Balance API",
+   "label": "Water Balance Calculator",
    "sublabel": "calculations",
-   "explanation": "Mass Balance API: runs the mass balance from resolved inputs, rules and topology.",
+   "explanation": "Water Balance Calculator: runs the water balance from resolved inputs, rules and topology.",
    "pos": [
-    1560,
+    1550,
     380
    ],
    "size": [
-    140,
+    160,
     62
    ],
    "tag": "BIA (pending approval)"
@@ -960,7 +960,8 @@
    "items": [
     "Proposed GEI-hosted test and potential BIA-hosted production",
     "Separate test and production; no replication from test to production",
-    "Production runs without GEI infrastructure"
+    "Production runs without GEI infrastructure",
+    "Each regional phase is promoted through this test-to-production path (P-18, diagram 15)"
    ]
   },
   {

@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "edfa075c-c50e-414f-8363-5df84ff45bdf",
+  "receiptId": "0b717e8d-851e-4bb1-952f-786ca51142eb",
   "status": "current",
   "command": "deliver",
   "type": "architecture",
   "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\03-aquarius-architecture\\aquarius-functional-architecture.json",
   "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\03-aquarius-architecture\\aquarius-functional-architecture.html",
   "specification": {
-    "sha256": "42a65a936d4b3bee0a26c9cc0047049e1fad928981537d4600a3aa6134fc67a8",
-    "bytes": 14074
+    "sha256": "34bea77baa7af3f831c255e132ba01268b0a4723f91754222d1d7aed9f67d3c2",
+    "bytes": 14075
   },
   "artifact": {
-    "sha256": "2d9ba2ea0ca0e7706f837f536ffee32593cd235ee17ec2b82b86247035dee043",
-    "bytes": 978382
+    "sha256": "98566c3d0a09832671e7b8489c1cc21636c51a24271b20631b10107f998d1d13",
+    "bytes": 985112
   }
 }

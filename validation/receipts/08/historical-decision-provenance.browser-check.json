@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "dc137a3e-f1b6-4a8b-8d7f-1a56a935c8aa",
+  "deliveryReceiptId": "5de9ad81-5598-4f4e-9014-144fb1faacbf",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\08-historical-data-provenance\\historical-decision-provenance.html",
-    "sha256": "41146528610502753b6c0b142e761c8b029c1223e46bc77edf8b67d1a82106d5",
-    "bytes": 981470
+    "sha256": "7e469f20b2bb5dd47021249c2f783051948b41ff90af490e8bdf0fa74ddf67cd",
+    "bytes": 988203
   },
   "state": {
     "detail": "read",

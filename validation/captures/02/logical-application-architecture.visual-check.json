@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "pending",
   "provenance": "current",
-  "deliveryReceiptId": "4721e33f-708c-4071-81d7-0751235a5e15",
+  "deliveryReceiptId": "435ef565-002a-49c2-9455-84b10873d3ef",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\02-logical-architecture\\logical-application-architecture.html",
-    "sha256": "4da17d6849934a8e067295445f3806b04fe2ad728a99fda37aa0fd4118241a47",
-    "bytes": 1019831
+    "sha256": "c841a77790268c0745d853ab50365e4010b57b994b5bc68a4e50abddc1c55b9e",
+    "bytes": 1021019
   },
   "state": {
     "detail": "read",
@@ -938,23 +938,23 @@
         "file": "logical-application-architecture.visual-check.html"
       },
       {
-        "sha256": "d49f3c62730f8246b5cebac63f565ed32943e398ca6f9893fa1123d157ee46d4",
-        "bytes": 267135,
+        "sha256": "29faa8501d1132cdfc8f243e4e66d09fea964be04732388cc3978a558e0375b6",
+        "bytes": 267487,
         "file": "logical-application-architecture.visual-check.1440x900.light.png"
       },
       {
-        "sha256": "1b1755b72f4f51232ce0db815e9023978d83cf9b5026339777a5cddd4921588c",
-        "bytes": 262307,
+        "sha256": "7cb2c6d05b81d247ea82c77c65cf8c353d611f677293a2f607a4f1680579938f",
+        "bytes": 262812,
         "file": "logical-application-architecture.visual-check.1440x900.dark.png"
       },
       {
-        "sha256": "a4ea5178656c6981f27d833c497179a39a899a8d617dc3a60807d1838e8e96b9",
-        "bytes": 429599,
+        "sha256": "5c5f6f70e9b52773fc69b604829bbcc8f7e6322a81465f90b0651cc23243dff2",
+        "bytes": 429945,
         "file": "logical-application-architecture.visual-check.2048x1320.light.png"
       },
       {
-        "sha256": "8160b9236563e2d00cfce435c8db711dd3e16b53e9f40bd1c6df7c05360b1613",
-        "bytes": 420163,
+        "sha256": "564aafb97823f42a195d9ee56019c7a9443cac68240eafd0ecd9c8789de4b933",
+        "bytes": 420876,
         "file": "logical-application-architecture.visual-check.2048x1320.dark.png"
       }
     ]

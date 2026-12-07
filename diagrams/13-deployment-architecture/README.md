@@ -13,3 +13,4 @@ Notes
 - Unresolved considerations are listed in node explanations and the summary card.
 - Automated gates pass; one visual pass of the 2048px capture found the layout readable (some long release/actor routes).
 - Cards: `Scope` and `Open items` (with `D-` IDs matching the manifest) are the first two cards, as in every diagram (added 2026-12-04).
+- Phased delivery (added 2026-12-07): Scope states each regional phase is promoted through this path (P-18); no new open item.

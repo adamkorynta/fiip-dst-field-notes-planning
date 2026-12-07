@@ -16,13 +16,13 @@ Status tags used everywhere (diagrams, manifest, this file):
 
 ## 1. Project purpose
 
-**FIIP operational objectives.** The Flathead Indian Irrigation Project (FIIP) needs one tool to support daily irrigation operations: bring together hydrologic measurements and canal-level irrigation demand, run mass balance calculations, let staff evaluate operational alternatives, record the daily operational decision, give instructions to ISO field personnel, and keep a historical record of every decision.
+**FIIP operational objectives.** The Flathead Indian Irrigation Project (FIIP) needs one tool to support daily irrigation operations: bring together hydrologic measurements and canal-level irrigation demand, run water balance calculations, let staff evaluate operational alternatives, record the daily operational decision, give instructions to ISO field personnel, and keep a historical record of every decision.
 
 **Daily decision-making workflow** (diagram 06):
 
 1. Background synchronization keeps measurements, demands, GIS and weather current.
 2. The FIIP program manager prepares the daily working draft before the daily meeting.
-3. Meeting participants review tabular, GIS and schematic views and mass balance results, and evaluate operational alternatives.
+3. Meeting participants review tabular, GIS and schematic views and water balance results, and evaluate operational alternatives.
 4. An authorized user finalizes the decision.
 5. Finalization preserves a historical snapshot; PDF instructions are generated from the finalized schedule.
 6. Instructions are distributed (electronic and/or printout).
@@ -75,7 +75,7 @@ GIS ownership and hosting are **TBD** (D-12).
 - Geographic geometry is distinct from the logical hydraulic network topology maintained in the DST.
 
 ### Weather Data Provider
-- Observations and forecasts; **informational only; excluded from mass balance** (C-06). Shown in views and captured in historical snapshots. Provider TBD (D-13).
+- Observations and forecasts; **informational only; excluded from water balance** (C-06). Shown in views and captured in historical snapshots. Provider TBD (D-13).
 
 ### Organizational Identity Provider
 - **Microsoft Entra ID / organizational SSO is a candidate, not confirmed** (C-07). A shared Microsoft tenant is not assumed (D-02). Sign-in applies to **all** DST web application views (data, decision, PDF export, historical and administration), not only administration. **Open (D-02):** whether the identity provider is the same one used by AQUARIUS Cloud and Water Ticketing is not yet identified.
@@ -93,7 +93,7 @@ Groupings are **logical**; components are not assumed to be microservices (C-02)
 | Local synchronized data | Synchronized Data, Weather Information | Local copies of external data, separate from manual data. |
 | Operational Input Resolver | Input Resolver | Resolves measurements and demands, applying manual measurements and overrides, into locally resolved inputs. |
 | Compact Rule Resolver | Rule Resolver | Resolves applicable compact requirements (MEFs, RDAs, TIFs) using regional water year classification and periods. |
-| Mass Balance API | Mass Balance API | Consumes **locally resolved inputs only**; never queries external systems during calculation. |
+| Water Balance Calculator | Water Balance Calculator | Consumes **locally resolved inputs only**; never queries external systems during calculation. |
 | Daily Decision Management | Daily Decisions | Working drafts, scenarios, notes, authorized finalization. |
 | Historical Decision Management | Historical Decisions | Finalized snapshots, later actual actions and annotations, planned-vs-actual review. |
 | Identity and Access Management | Identity + Access | DST-specific roles and permissions; backend authorization; audit. |
@@ -112,7 +112,7 @@ Administered within the DST: **MEFs, RDAs and TIFs** (compact requirements) and 
 |---|---|---|
 | Background synchronization | Proposed near-real-time AQUARIUS polling; event-triggered demand retrieval; GIS and weather refresh. No operational decisions. | 03, 04, 06 |
 | Pre-meeting preparation | FIIP program manager prepares the daily working draft; demand is prepopulated; manual measurements and overrides added as needed. | 06 |
-| Daily meeting | Participants review views and mass balance results. | 06 |
+| Daily meeting | Participants review views and water balance results. | 06 |
 | Scenario evaluation | Iterative evaluation and revision of operational alternatives. | 06 |
 | Authorized finalization | Requires the decision-finalization permission; technical administration does not grant it. | 06, 07, 10 |
 | Historical snapshot creation | Finalization preserves supporting data. | 07, 08 |
@@ -166,6 +166,7 @@ All proposed unless noted. Diagram 10.
 - **Production operates independently of GEI test infrastructure** (C-14).
 - **Software release artifacts are promoted into production**; test operational records are not copied automatically (C-14).
 - Long-term DST application maintenance is **TBD** (D-24).
+- **Phased delivery is proposed (P-18, diagram 15):** the DST is delivered region by region, each phase split into development and maintenance, with each added region targeted to be production ready by the start of its season (April 15). Phase dates, feature allocation and maintenance terms are open (D-31, D-32).
 
 ---
 
@@ -185,9 +186,11 @@ Use the canonical label in diagrams; reuse the same label across diagrams where 
 | Identity Provider | Entra ID / SSO candidate |
 | CSKT Water Measurement Team | "CSKT Water Meas. Team" in 01 (width); "Water Measurement Team" under the CSKT boundary in 11 |
 | FIIP Program Manager | |
+| Regional phase | A delivery phase (P-18): Phase 1 Proposal; Phase 2 Mission South; Phase 3 Mission North; Phase 4 Jocko; Phase 5 Little Bitterroot. Region names are as stated by the project team; "Lower Mission" / "Upper Mission" are not used. |
+| Production ready | Meets the readiness criteria in diagram 12 for a region at the start of its season (April 15); exact acceptance is D-32. |
 | ISO Field Personnel | "ISO field personnel" in prose |
 | Input Resolver / Rule Resolver | Operational Input Resolver / Compact Rule Resolver |
-| Mass Balance API | |
+| Water Balance Calculator | Renamed 2026-12-07 from "Mass Balance API"; prose: "water balance". Node IDs (`massbalance`, `mb`) and diagram 05 slug `mass-balance-dataflow` are unchanged for stability. |
 | Daily Decisions / Historical Decisions | Daily / Historical Decision Management |
 
 Semantic identifiers: node IDs in diagram 02 are the canonical set (for example `aqsync`, `demandsync`, `mapping`, `gisint`, `weatherint`, `oir`, `crr`, `mb`, `ddm`, `hdm`, `rep`, `iam`, `api`, `dbmanual`, `dbsource`, `dbtopo`, `dbrules`, `dbdecisions`, `dbweather`, `dbadmin`, `ui_*`). Other diagrams reuse these where the same component appears; add new IDs here before using them.
@@ -205,7 +208,7 @@ Semantic identifiers: node IDs in diagram 02 are the canonical set (for example 
 | C-03 | BIA production hosting of the DST is not approved. |
 | C-04 | The DST integrates with the AQUARIUS Publish API, not the WebPortal. |
 | C-05 | No native AQUARIUS webhooks and no optional AQUARIUS modules are assumed. |
-| C-06 | Weather is informational only and excluded from mass balance. |
+| C-06 | Weather is informational only and excluded from water balance. |
 | C-07 | Microsoft SSO / Entra ID is unconfirmed (a candidate only). |
 | C-08 | Manual measurements and overrides are stored separately from synchronized data; synchronization does not overwrite active overrides. |
 | C-09 | Decisions require human review and authorized finalization; technical administration does not grant finalization authority. |
@@ -214,27 +217,32 @@ Semantic identifiers: node IDs in diagram 02 are the canonical set (for example 
 | C-12 | Authorization is DST-specific; AQUARIUS authentication is not assumed reusable. |
 | C-13 | GEI develops the DST; FIIP is the intended owner and operational business owner; BIA develops and hosts Water Ticketing; Aquatic Informatics develops and hosts AQUARIUS; CSKT contracts for AQUARIUS and manages the data. |
 | C-14 | Test and production are separate; production is independent of GEI test infrastructure; release artifacts are promoted. |
-| C-15 | Mass balance consumes locally resolved inputs and never queries external systems during calculation. Shared GIS is consumed independently by Water Ticketing and the DST. |
+| C-15 | Water balance consumes locally resolved inputs and never queries external systems during calculation. Shared GIS is consumed independently by Water Ticketing and the DST. |
 | C-16 | CSKT measurement QA/QC in AQUARIUS follows a 3-step process, one more level of review than the USGS two-step QA/QC process. The individual steps and role assignments are not defined here. Shown on node `qa_class` ("Quality + Approval") in diagram 03. |
-| C-17 | In AQUARIUS, manual field measurements are an input within the monthly 3-step QA/QC process (hydrologist review), not a separate step, and missing data is backfilled from the logger. CSKT does not manually enter data into AQUARIUS for locations without telemetry; the DST manual-entry capability (C-08) bridges that gap for mass balance. Shown on `fieldmeas`, `intake_field` and `qa_review` in diagram 03. |
+| C-17 | In AQUARIUS, manual field measurements are an input within the monthly 3-step QA/QC process (hydrologist review), not a separate step, and missing data is backfilled from the logger. CSKT does not manually enter data into AQUARIUS for locations without telemetry; the DST manual-entry capability (C-08) bridges that gap for water balance. Shown on `fieldmeas`, `intake_field` and `qa_review` in diagram 03. |
 
 ### 10.2 Proposed implementation approaches
 
 | ID | Approach |
 |---|---|
-| P-01 | Role-based access control with twelve DST permission groups (operational viewing; daily draft preparation; manual measurements and overrides; data refresh; mass balance execution; decision schedule preparation; decision finalization; PDF instruction generation; historical annotations; compact reference data, regional water year and user permission administration). Finalization is separate from administration. |
+| P-01 | Role-based access control with twelve DST permission groups (operational viewing; daily draft preparation; manual measurements and overrides; data refresh; water balance execution; decision schedule preparation; decision finalization; PDF instruction generation; historical annotations; compact reference data, regional water year and user permission administration). Finalization is separate from administration. |
 | P-02 | Authorization enforced in the application backend; decisions and permission changes audited. |
 | P-03 | Background integrations use service credentials, separate from interactive user sessions; test and production credentials separately authorized. |
 | P-04 | Event-triggered demand retrieval: demand-updated notification via a message queue, then retrieval. Plus manual refresh and periodic reconciliation. |
 | P-05 | GEI-hosted test servers for development and acceptance testing. |
 | P-06 | Near-real-time AQUARIUS polling; reconcile historical corrections where APIs support it. |
-| P-07 | BIA as potential production host (subject to approval, D-01). |
-| P-08 | Reservoir reference data administered in the DST alongside the other compact reference data: CITT capacity tables and curves, seasonal target and minimum pool elevations, operating versus total capacity. Source and update process: D-26. *(From the 2026-12 field trip; proposed, not confirmed.)* |
+| P-07 | BIA as potential production host (subject to approval, D-01). BIA's AWS was mentioned in the 2026-12 field trip as a likely hosting environment; that is not a decision (D-22). |
+| P-08 | Reservoir reference data administered in the DST alongside the other compact reference data: CITT capacity tables and curves, seasonal target and minimum pool elevations, operating versus total capacity. Seasonal guide curves (for example Tabor's spawning-habitat bands) and storage-dependent leakage curves (Tabor to Dry Creek; the curve is being developed by FIIP/CSKT staff) are part of this data. Source and update process: D-26. *(From the 2026-12 field trip; proposed, not confirmed.)* |
 | P-09 | BiOp nodes and an adjustable BiOp flow schedule administered in the DST as reference data separate from MEFs and TIFs, with the BiOp memo available to users. Applied by the Rule Resolver. Source and update process: D-26. *(Field trip; proposed.)* |
 | P-10 | Demand retrieved from Water Ticketing carries order states requested, active and completed. A scheduled state is deferred to year 2. Retrieval interface: D-07. *(Field trip; proposed.)* |
-| P-11 | Secretarial ditch diversions and C-acre demand are recorded through the manual and override path, flagged to operators, and counted against the applicable RDA. Accounting approach: D-27. *(Field trip; proposed; may be deferred.)* |
-| P-12 | The Mass Balance API's analysis outputs also include reservoir fill projection and RDA burn-down by division, from the same locally resolved inputs. *(Field trip; proposed.)* |
+| P-11 | Secretarial ditch diversions and C-acre demand are recorded through the manual and override path, flagged to operators, and counted against the applicable RDA. The same flag serves the MEF18 case: when the water balance says an MEF is met but the measured flow is not, the DST flags secretarial demand as the likely cause (FIIP does not order or know of that demand). Accounting approach: D-27. *(Field trip; proposed; may be deferred.)* |
+| P-12 | The Water Balance Calculator's analysis outputs also include reservoir fill projection and RDA burn-down by division, from the same locally resolved inputs. *(Field trip; proposed.)* |
 | P-13 | Data Views include an instream-flow status view of every site against its MEF or TIF. *(Field trip; proposed.)* |
+| P-14 | The Rule Resolver treats an MEF as not required when natural flow cannot support it, and the instream-flow status view (P-13) shows such an MEF as excused rather than missed. The exemption and the natural-flow definition are unconfirmed: D-28 (and D-11). *(Field trip, source C; proposed; conflicts with the earlier "met at all times" reading.)* |
+| P-15 | Location Mapping and Topology + Mappings also hold aliases for the same location: FIIP names are displayed, CSKT names stay available, and AQUARIUS and Water Ticketing names resolve to one canonical location. Alias authority and maintenance: D-29. *(Field trip, sources C and D; proposed.)* |
+| P-16 | The Input Resolver and Data Views flag questionable or out-of-date inputs and recent overrides of a data point. Overrides are available for flows pulled from AQUARIUS, flows at ungaged points and operational (as opposed to design) capacities, all held in Manual + Overrides (C-08). Freshness rules: D-09; precedence and expiry: D-10. *(Field trip, source C; proposed.)* |
+| P-17 | The modeled network may extend up to Placid Creek (Upper and Lower Jocko Reservoirs and the Middle Fork and North Fork Jocko diversions feeding the Tabor Feeder) and include Crow Reservoir storage, Crow pump flows and Pablo, with Mission North reservoirs and MEF points (Mud Creek, Middle Crow, South Crow) shown with status. Scope and phasing: D-30. *(Field trip, source C; proposed.)* |
+| P-18 | Phased, region-by-region delivery: Phase 1 is the proposal (this portfolio and the field trip); Phase 2 delivers the DST supporting the Mission South region; Phase 3 adds Mission North; Phase 4 adds Jocko; Phase 5 adds Little Bitterroot. Each phase is split into development and maintenance. The target for each added region is production ready at the start of its season (April 15). Test and production stay separate (C-14) and BIA production hosting is still not approved (C-03, D-01). Phase dates, feature allocation and maintenance terms: D-31, D-32. *(GEI planning; proposed, not agreed with FIIP.)* |
 
 ### 10.3 Unresolved decisions (do not invent answers)
 
@@ -253,7 +261,7 @@ Semantic identifiers: node IDs in diagram 02 are the canonical set (for example 
 | D-11 | Exact compact applicability rules |
 | D-12 | GIS ownership, hosting and access |
 | D-13 | Weather provider |
-| D-14 | Mass balance calculation methodology |
+| D-14 | Water balance calculation methodology |
 | D-15 | Automatic versus manual calculation triggers |
 | D-16 | Handling of new source data during active meetings |
 | D-17 | Formal decision amendment procedures |
@@ -266,7 +274,12 @@ Semantic identifiers: node IDs in diagram 02 are the canonical set (for example 
 | D-24 | Long-term DST application maintenance responsibility |
 | D-25 | Historical retention requirements |
 | D-26 | Source and update process for reservoir and BiOp reference data (who supplies capacity tables, target elevations, BiOp nodes and schedules, and how changes reach the DST) |
-| D-27 | Secretarial ditch accounting approach (how their diversions and C-acre delivery are recorded and counted against RDAs, and whether this is deferred) |
+| D-27 | Secretarial ditch accounting approach (how their diversions and C-acre delivery are recorded and counted against RDAs, and whether this is deferred); includes the MEF18 trigger for flagging secretarial demand |
+| D-28 | MEF applicability when natural flow cannot support the requirement: whether the exemption applies, how natural flow is calculated (working assumption to confirm: inflow to Mission Reservoir for Mission Creek and inflow to McDonald Reservoir for Post Creek), and how an excused MEF is shown. Related to D-11 |
+| D-29 | Location alias handling: which names are displayed (FIIP names proposed), which system is authoritative for each canonical name, and who maintains aliases across FIIP, CSKT, AQUARIUS and Water Ticketing |
+| D-30 | Modeled network extent for each regional phase (P-18): which of Placid Creek and the Jocko reservoirs and diversions, Crow Reservoir and pumps, Pablo, and Mission North reservoirs and MEF points belong to which phase |
+| D-31 | Feature allocation to regional phases: which features (F-nn) each phase delivers, which are shared foundation built once (for example in Phase 2) and which are regional configuration, and how the feature inventory's Initial / Year 2 / Later values map onto phases |
+| D-32 | Phase schedule and maintenance terms: the calendar year of each April 15 target, what "production ready" requires per region (readiness criteria in diagram 12), when development ends and maintenance begins, whether earlier regions are maintained while later ones are developed, and who maintains each phase (related to D-24) |
 
 ---
 
@@ -280,7 +293,7 @@ See `portfolio-manifest.json` for the authoritative inventory (IDs, paths, audie
 | 02 | Logical Application Architecture | architecture | 4 |
 | 03 | AQUARIUS Functional Architecture | architecture | 3 |
 | 04 | Water Ticketing Integration | sequence | 3, 6 |
-| 05 | Mass Balance Data Flow | dataflow | 4, 6 |
+| 05 | Water Balance Data Flow | dataflow | 4, 6 |
 | 06 | Daily Decision Workflow | workflow | 1, 5 |
 | 07 | Daily Decision Record Lifecycle | lifecycle | 5, 6 |
 | 08 | Historical Data and Provenance | dataflow | 6 |
@@ -290,6 +303,7 @@ See `portfolio-manifest.json` for the authoritative inventory (IDs, paths, audie
 | 12 | Development-to-Production Workflow | workflow | 8 |
 | 13 | Test and Production Deployment Architecture | architecture | 8 |
 | 14 | Feature Capability Map | tree | 4, 5 |
+| 15 | Phased Delivery Roadmap | workflow | 8, P-18 |
 
 ## 12. Visual and naming conventions
 
@@ -299,4 +313,4 @@ See `portfolio-manifest.json` for the authoritative inventory (IDs, paths, audie
 - **Arrows:** solid = established or primary path; dashed = proposed, asynchronous or informational; purple dashed = async/proposed notification. Architecture arrows generally follow **data/responsibility direction** (02, 03, 05); diagram 13 draws arrows in the **initiating-connection direction** (workers → external API, labelled "authorized").
 - **Scope and open items:** every diagram has a `Scope` card (cyan) and an `Open items` card (amber), in that order, before any other card. Open items cite the `D-` IDs of §10.3 and match the diagram's `unresolvedDecisions` in `portfolio-manifest.json`.
 - **Status in labels:** proposed or unresolved items carry "proposed", "TBD", or "not approved" in a label, sublabel, tag or explanation.
-- **Numbering:** `NN-<slug>/` directories, numbers 01–14, stable.
+- **Numbering:** `NN-<slug>/` directories, numbers 01–15, stable.

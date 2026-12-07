@@ -19,3 +19,4 @@ Notes
 - Cards: `Scope` and `Open items` (with `D-` IDs matching the manifest) are the first two cards, as in every diagram. The open items are the decisions that leave a feature's scope undefined; the full list per feature is in the inventory's Basis column.
 
 Reference items: C-01, C-06, C-09, C-11, C-15, P-01, P-04, P-08 to P-13, D-05, D-07, D-09, D-11 to D-15, D-17, D-19 to D-21, D-25, D-26, D-27. See `architecture-reference.md`.
+- Phased delivery (added 2026-12-07): Scope distinguishes the Phase column (priority timing) from the regional phases of P-18; open item D-31 (mapping between them).

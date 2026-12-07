@@ -7,13 +7,13 @@
   "quality": "standard",
   "specification": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\03-aquarius-architecture\\aquarius-functional-architecture.json",
-    "sha256": "42a65a936d4b3bee0a26c9cc0047049e1fad928981537d4600a3aa6134fc67a8",
-    "bytes": 14074
+    "sha256": "34bea77baa7af3f831c255e132ba01268b0a4723f91754222d1d7aed9f67d3c2",
+    "bytes": 14075
   },
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\03-aquarius-architecture\\aquarius-functional-architecture.html",
-    "sha256": "2d9ba2ea0ca0e7706f837f536ffee32593cd235ee17ec2b82b86247035dee043",
-    "bytes": 978382
+    "sha256": "98566c3d0a09832671e7b8489c1cc21636c51a24271b20631b10107f998d1d13",
+    "bytes": 985112
   },
   "gates": {
     "validate": "pass",
@@ -33,17 +33,20 @@
     "browserCheckReceipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\03\\aquarius-functional-architecture.browser-check.json"
   },
   "update": {
-    "status": "current",
+    "status": "update_available",
     "installedVersion": "3.3.4",
-    "availableVersion": "3.3.4",
-    "releaseNotes": null,
-    "checkedAt": "2026-12-04T17:41:55.051Z",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-07T05:55:12.077Z",
     "source": "cache",
-    "noticeRequired": false,
-    "noticeText": null
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-07T05:55:12.077Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
   },
   "visualReview": "not-requested",
-  "durationMs": 7735,
+  "durationMs": 7692,
   "browserCheck": {
     "requested": true,
     "ran": true

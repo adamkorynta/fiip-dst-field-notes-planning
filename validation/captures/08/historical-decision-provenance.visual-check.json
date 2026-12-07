@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "pending",
   "provenance": "current",
-  "deliveryReceiptId": "dc137a3e-f1b6-4a8b-8d7f-1a56a935c8aa",
+  "deliveryReceiptId": "5de9ad81-5598-4f4e-9014-144fb1faacbf",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\08-historical-data-provenance\\historical-decision-provenance.html",
-    "sha256": "41146528610502753b6c0b142e761c8b029c1223e46bc77edf8b67d1a82106d5",
-    "bytes": 981470
+    "sha256": "7e469f20b2bb5dd47021249c2f783051948b41ff90af490e8bdf0fa74ddf67cd",
+    "bytes": 988203
   },
   "state": {
     "detail": "read",
@@ -906,23 +906,23 @@
         "file": "historical-decision-provenance.visual-check.html"
       },
       {
-        "sha256": "f01a7915334ee93ea29669c21c95cc4500bee74f470079c9ae89c92e54c671f2",
-        "bytes": 237695,
+        "sha256": "ec12dcaf2e3fe9b11acd8fa76aa5fd928d9030621e1b626bd6135e3ad2fdece3",
+        "bytes": 237708,
         "file": "historical-decision-provenance.visual-check.1440x900.light.png"
       },
       {
-        "sha256": "4b13c131fab89584eecded8ff59d509e8711f3b838e587a44e51662c6b0bd316",
-        "bytes": 234649,
+        "sha256": "d428fe5272c58388ebf7972302a306ed8fafcf5a487e49d1c70269e36e29b241",
+        "bytes": 234665,
         "file": "historical-decision-provenance.visual-check.1440x900.dark.png"
       },
       {
-        "sha256": "49d99be774aa15f15d374cf1abcbb1009138534e64d138058959d42f1097fd92",
-        "bytes": 395255,
+        "sha256": "f7e7235463150d78f1bd3876033920c6b644e479015c819476518bff646e4106",
+        "bytes": 395377,
         "file": "historical-decision-provenance.visual-check.2048x1320.light.png"
       },
       {
-        "sha256": "6b9f269774b86a93e2f973aba20815200e519e068bba862958cefe18dc7450ef",
-        "bytes": 391656,
+        "sha256": "c36f93005c913cca09dd80d884ad4adce14d93965adf622d9a4e36f8e16023e7",
+        "bytes": 391802,
         "file": "historical-decision-provenance.visual-check.2048x1320.dark.png"
       }
     ]

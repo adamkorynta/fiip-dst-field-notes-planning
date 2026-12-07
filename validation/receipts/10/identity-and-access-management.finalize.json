@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "architecture",
   "quality": "standard",
-  "startedAt": "2026-12-05T04:55:49.170Z",
+  "startedAt": "2026-12-07T23:07:41.485Z",
   "specification": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\10-identity-access-management\\identity-and-access-management.json",
-    "sha256": "45a4040825aef4df29103e19fc4dab6262ec75f0cdc8f0e72f5e8bed80315395",
-    "bytes": 14819
+    "sha256": "fef5e82805e0748ec22203a487cfd26bc5429a79580f6c9444569e8c1ef66d1f",
+    "bytes": 14820
   },
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\10-identity-access-management\\identity-and-access-management.html",
-    "sha256": "9c8464d366d9e507def533ddb3b8ecbb44218338a5ede6b366335abc381537d9",
-    "bytes": 999917
+    "sha256": "e246e090d7ea22fc2e8117b9d3fcc1427bd77c00027298f0e7452408c8e17da1",
+    "bytes": 1006650
   },
   "stages": {
     "validate": {
@@ -38,8 +38,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "45a4040825aef4df29103e19fc4dab6262ec75f0cdc8f0e72f5e8bed80315395",
-          "bytes": 14819
+          "sha256": "fef5e82805e0748ec22203a487cfd26bc5429a79580f6c9444569e8c1ef66d1f",
+          "bytes": 14820
         },
         "validation": {
           "checksPassed": 9,
@@ -80,7 +80,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 2473,
+      "durationMs": 1539,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -94,19 +94,19 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "d1a3f8d5-f834-4ab9-b6cb-af765bed0f34",
+        "receiptId": "6bbf5dc0-014e-49a2-80aa-5f931c7411f7",
         "ok": true,
         "command": "deliver",
         "type": "architecture",
         "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\10-identity-access-management\\identity-and-access-management.json",
         "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\10-identity-access-management\\identity-and-access-management.html",
         "specification": {
-          "sha256": "45a4040825aef4df29103e19fc4dab6262ec75f0cdc8f0e72f5e8bed80315395",
-          "bytes": 14819
+          "sha256": "fef5e82805e0748ec22203a487cfd26bc5429a79580f6c9444569e8c1ef66d1f",
+          "bytes": 14820
         },
         "artifact": {
-          "sha256": "9c8464d366d9e507def533ddb3b8ecbb44218338a5ede6b366335abc381537d9",
-          "bytes": 999917
+          "sha256": "e246e090d7ea22fc2e8117b9d3fcc1427bd77c00027298f0e7452408c8e17da1",
+          "bytes": 1006650
         },
         "validation": {
           "checksPassed": 9,
@@ -142,6 +142,11 @@
             }
           ]
         },
+        "updateNotice": {
+          "embedded": true,
+          "installedVersion": "3.3.4",
+          "availableVersion": "3.3.5"
+        },
         "update": {
           "status": "unavailable",
           "installedVersion": null,
@@ -158,7 +163,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 974,
+      "durationMs": 501,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -170,8 +175,8 @@
         "ok": true,
         "file": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\10-identity-access-management\\identity-and-access-management.html",
         "artifact": {
-          "sha256": "9c8464d366d9e507def533ddb3b8ecbb44218338a5ede6b366335abc381537d9",
-          "bytes": 999917
+          "sha256": "e246e090d7ea22fc2e8117b9d3fcc1427bd77c00027298f0e7452408c8e17da1",
+          "bytes": 1006650
         },
         "checks": [
           {
@@ -349,13 +354,13 @@
           ]
         },
         "provenance": "current",
-        "deliveryReceiptId": "d1a3f8d5-f834-4ab9-b6cb-af765bed0f34"
+        "deliveryReceiptId": "6bbf5dc0-014e-49a2-80aa-5f931c7411f7"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 5394,
+      "durationMs": 4246,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -375,11 +380,11 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "d1a3f8d5-f834-4ab9-b6cb-af765bed0f34",
+        "deliveryReceiptId": "6bbf5dc0-014e-49a2-80aa-5f931c7411f7",
         "artifact": {
           "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\10-identity-access-management\\identity-and-access-management.html",
-          "sha256": "9c8464d366d9e507def533ddb3b8ecbb44218338a5ede6b366335abc381537d9",
-          "bytes": 999917
+          "sha256": "e246e090d7ea22fc2e8117b9d3fcc1427bd77c00027298f0e7452408c8e17da1",
+          "bytes": 1006650
         },
         "state": {
           "detail": "read",
@@ -1078,16 +1083,19 @@
     "browserCheckReceipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\10\\identity-and-access-management.browser-check.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-05T04:56:01.148Z",
-  "durationMs": 11977,
+  "finishedAt": "2026-12-07T23:07:49.447Z",
+  "durationMs": 7961,
   "update": {
-    "status": "current",
+    "status": "update_available",
     "installedVersion": "3.3.4",
-    "availableVersion": "3.3.4",
-    "releaseNotes": null,
-    "checkedAt": "2026-12-04T17:41:55.051Z",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-07T05:55:12.077Z",
     "source": "cache",
-    "noticeRequired": false,
-    "noticeText": null
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-07T05:55:12.077Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
   }
 }

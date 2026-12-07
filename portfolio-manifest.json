@@ -2,7 +2,7 @@
   "title": "FIIP Decision Support Tool — Architecture Portfolio",
   "subtitle": "System Architecture, Operational Workflows, and Deployment Design",
   "status": "Proposed architecture under development. Nothing in this portfolio is a verified, approved or contractually established implementation.",
-  "introduction": "GEI Consultants is developing the FIIP Decision Support Tool (DST) to support daily irrigation operations on the Flathead Indian Irrigation Project: integrating hydrologic measurements and canal irrigation demand, running mass balance calculations, evaluating operational alternatives, recording the daily operational decision, distributing instructions to ISO field personnel, and keeping a historical record of every decision. People decide and act; the DST supports and records.",
+  "introduction": "GEI Consultants is developing the FIIP Decision Support Tool (DST) to support daily irrigation operations on the Flathead Indian Irrigation Project: integrating hydrologic measurements and canal irrigation demand, running water balance calculations, evaluating operational alternatives, recording the daily operational decision, distributing instructions to ISO field personnel, and keeping a historical record of every decision. People decide and act; the DST supports and records.",
   "archify": {
     "version": "3.3.4",
     "skill": "~/.claude/skills/archify"
@@ -63,7 +63,7 @@
   ],
   "fieldNotes": {
     "title": "Field-trip notes",
-    "description": "Notes taken on the FIIP field trip, 2026-12-01 to 2026-12-03, used to build these diagrams. The processed notes merge two note-takers' raw notes; the raw notes are kept unedited; images carry GPS data read from their EXIF metadata. These record what was heard and seen, not confirmed requirements: see architecture-reference.md for established requirements.",
+    "description": "Notes taken on the FIIP field trip, 2026-12-01 to 2026-12-03, used to build these diagrams. The processed notes merge the note-takers' raw notes and meeting reports; the raw notes are kept unedited; images carry GPS data read from their EXIF metadata. These record what was heard and seen, not confirmed requirements: see architecture-reference.md for established requirements.",
     "groups": [
       {
         "title": "Processed",
@@ -71,7 +71,7 @@
           {
             "label": "Processed field notes",
             "path": "field-notes/processed-field-notes.md",
-            "description": "Both note sets merged by theme, with sources tagged, conflicts listed and possible architecture effects flagged (none applied)."
+            "description": "All note sets merged by theme, with sources tagged, conflicts listed and possible architecture effects flagged (none applied)."
           }
         ]
       },
@@ -92,6 +92,36 @@
             "label": "Bryan Thoreson — converted text",
             "path": "field-notes/raw/bryan-thoreson-remarkable-CSKT-converted-text.md",
             "description": "The tablet's machine conversion of the handwriting, copied unedited. Heavily garbled."
+          },
+          {
+            "label": "DeChant — raw notes",
+            "path": "field-notes/raw/dechant-raw-notes-2026-12-01_to_03.md",
+            "description": "A third note-taker's notes for 2026-12-01 to 03, with clarifications added 2026-12-07. Verbatim."
+          },
+          {
+            "label": "DeChant — reconciling items",
+            "path": "field-notes/raw/dechant-reconciling-items.md",
+            "description": "That note-taker's list of items that add to or correct the combined notes. Verbatim."
+          },
+          {
+            "label": "Morris — 2026-12-02 IT data call report (Word)",
+            "path": "field-notes/raw/peter-morris-2026-12-02-it-data-call-report.docx",
+            "description": "Peter Morris's meeting report for the IT data call with CSKT. The original document."
+          },
+          {
+            "label": "Morris — 2026-12-02 IT data call report (text)",
+            "path": "field-notes/raw/peter-morris-2026-12-02-it-data-call-report.md",
+            "description": "Text conversion of the Word report, content unchanged."
+          },
+          {
+            "label": "Morris — 2026-12-03 Data Call 2 report (Word)",
+            "path": "field-notes/raw/peter-morris-2026-12-03-data-call-2-report.docx",
+            "description": "Peter Morris's meeting report for the BIA demand and Water Ticketing call. The original document."
+          },
+          {
+            "label": "Morris — 2026-12-03 Data Call 2 report (text)",
+            "path": "field-notes/raw/peter-morris-2026-12-03-data-call-2-report.md",
+            "description": "Text conversion of the Word report, content unchanged."
           }
         ]
       },
@@ -142,7 +172,7 @@
     "D-11": "Exact compact applicability rules",
     "D-12": "GIS ownership, hosting and access",
     "D-13": "Weather provider",
-    "D-14": "Mass balance calculation methodology",
+    "D-14": "Water balance calculation methodology",
     "D-15": "Automatic vs manual calculation triggers",
     "D-16": "Handling new source data during active meetings",
     "D-17": "Formal decision amendment procedures",
@@ -155,7 +185,12 @@
     "D-24": "Long-term application maintenance",
     "D-25": "Historical retention requirements",
     "D-26": "Source and update process for reservoir and BiOp reference data",
-    "D-27": "Secretarial ditch accounting approach"
+    "D-27": "Secretarial ditch accounting approach (including the MEF18 trigger)",
+    "D-28": "MEF applicability when natural flow cannot support the requirement",
+    "D-29": "Location alias handling across FIIP, CSKT, AQUARIUS and Water Ticketing",
+    "D-30": "Modeled network extent for each regional phase",
+    "D-31": "Feature allocation to regional phases",
+    "D-32": "Phase schedule (April 15 targets) and maintenance terms"
   },
   "decisionOwners": {
     "D-01": "BIA (with FIIP)",
@@ -184,7 +219,12 @@
     "D-24": "FIIP",
     "D-25": "FIIP",
     "D-26": "FIIP with CSKT and the CITT",
-    "D-27": "FIIP with the CITT"
+    "D-27": "FIIP with the CITT",
+    "D-28": "FIIP with CSKT and the CITT",
+    "D-29": "FIIP with CSKT",
+    "D-30": "FIIP with GEI",
+    "D-31": "FIIP with GEI",
+    "D-32": "FIIP with GEI (BIA for production hosting)"
   },
   "diagrams": [
     {
@@ -266,7 +306,11 @@
         "D-14",
         "D-15",
         "D-26",
-        "D-27"
+        "D-27",
+        "D-28",
+        "D-29",
+        "D-30",
+        "D-31"
       ]
     },
     {
@@ -345,7 +389,7 @@
     {
       "id": "mass-balance-dataflow",
       "number": "05",
-      "title": "Mass Balance Data Flow",
+      "title": "Water Balance Data Flow",
       "category": "Data Integration",
       "description": "Measurement and demand resolution, compact requirements, network topology, and calculation lineage.",
       "audience": "Software engineers and water resources engineers",
@@ -380,7 +424,10 @@
         "D-14",
         "D-15",
         "D-26",
-        "D-27"
+        "D-27",
+        "D-28",
+        "D-29",
+        "D-30"
       ]
     },
     {
@@ -599,7 +646,8 @@
         "D-01",
         "D-04",
         "D-12",
-        "D-24"
+        "D-24",
+        "D-32"
       ]
     },
     {
@@ -637,7 +685,8 @@
         "D-01",
         "D-04",
         "D-22",
-        "D-24"
+        "D-24",
+        "D-32"
       ]
     },
     {
@@ -728,7 +777,46 @@
         "D-21",
         "D-25",
         "D-26",
-        "D-27"
+        "D-27",
+        "D-31"
+      ]
+    },
+    {
+      "id": "phased-delivery",
+      "number": "15",
+      "title": "Phased Delivery Roadmap",
+      "category": "Security and Deployment",
+      "description": "Proposed region-by-region delivery: Phase 1 proposal, then Mission South, Mission North, Jocko and Little Bitterroot, each split into development and maintenance and targeted production ready by April 15.",
+      "audience": "FIIP, BIA and DST project stakeholders",
+      "archifyType": "workflow",
+      "source": "diagrams/15-phased-delivery/phased-delivery-roadmap.json",
+      "html": "diagrams/15-phased-delivery/phased-delivery-roadmap.html",
+      "thumbnail": "assets/thumbnails/15-phased-delivery.png",
+      "validation": {
+        "declaredProfile": "showcase",
+        "status": "pass-showcase",
+        "gates": {
+          "validate": "pass",
+          "deliver": "pass",
+          "check": "pass",
+          "browser-check": "pass"
+        },
+        "showcase": {
+          "status": "pass"
+        },
+        "visualCheck": {
+          "automated": "pass",
+          "perceptualReview": "partial (1440x900 dark and 2048x1320 light looked at)"
+        },
+        "receipt": "validation/receipts/15/phased-delivery-roadmap.finalize-summary.json",
+        "captures": "validation/captures/15"
+      },
+      "unresolvedDecisions": [
+        "D-01",
+        "D-24",
+        "D-30",
+        "D-31",
+        "D-32"
       ]
     }
   ]

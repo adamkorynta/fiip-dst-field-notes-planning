@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "workflow",
   "quality": "standard",
-  "startedAt": "2026-12-07T06:02:31.197Z",
+  "startedAt": "2026-12-07T23:07:11.846Z",
   "specification": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\06-daily-decision-workflow\\daily-operational-decision-workflow.json",
-    "sha256": "1743f1b7e11829b49f84049fe56dfd0c3b31e335b3856cb8d6b572b60b562516",
-    "bytes": 10464
+    "sha256": "98b2d50a5f7002159133a771789e0314c42f6b06f90889f355edba6a80d44689",
+    "bytes": 10466
   },
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\06-daily-decision-workflow\\daily-operational-decision-workflow.html",
-    "sha256": "7f1bcb55a4e4a20d8af7c967717694f0c49a560b8648b52a2a05b8ce1b8fcb9d",
-    "bytes": 973117
+    "sha256": "0339673265644771818c3db4f291eb40ff96776d5823eadbe472b5a055012f40",
+    "bytes": 973126
   },
   "stages": {
     "validate": {
@@ -38,8 +38,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "1743f1b7e11829b49f84049fe56dfd0c3b31e335b3856cb8d6b572b60b562516",
-          "bytes": 10464
+          "sha256": "98b2d50a5f7002159133a771789e0314c42f6b06f90889f355edba6a80d44689",
+          "bytes": 10466
         },
         "validation": {
           "checksPassed": 9,
@@ -154,7 +154,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 2318,
+      "durationMs": 2622,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -168,19 +168,19 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "a1e41c4b-f025-4443-99c8-605f90558a51",
+        "receiptId": "432d8ae3-b9e7-485f-b00c-e00af3cc1274",
         "ok": true,
         "command": "deliver",
         "type": "workflow",
         "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\06-daily-decision-workflow\\daily-operational-decision-workflow.json",
         "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\06-daily-decision-workflow\\daily-operational-decision-workflow.html",
         "specification": {
-          "sha256": "1743f1b7e11829b49f84049fe56dfd0c3b31e335b3856cb8d6b572b60b562516",
-          "bytes": 10464
+          "sha256": "98b2d50a5f7002159133a771789e0314c42f6b06f90889f355edba6a80d44689",
+          "bytes": 10466
         },
         "artifact": {
-          "sha256": "7f1bcb55a4e4a20d8af7c967717694f0c49a560b8648b52a2a05b8ce1b8fcb9d",
-          "bytes": 973117
+          "sha256": "0339673265644771818c3db4f291eb40ff96776d5823eadbe472b5a055012f40",
+          "bytes": 973126
         },
         "validation": {
           "checksPassed": 9,
@@ -311,7 +311,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 504,
+      "durationMs": 495,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -323,8 +323,8 @@
         "ok": true,
         "file": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\06-daily-decision-workflow\\daily-operational-decision-workflow.html",
         "artifact": {
-          "sha256": "7f1bcb55a4e4a20d8af7c967717694f0c49a560b8648b52a2a05b8ce1b8fcb9d",
-          "bytes": 973117
+          "sha256": "0339673265644771818c3db4f291eb40ff96776d5823eadbe472b5a055012f40",
+          "bytes": 973126
         },
         "checks": [
           {
@@ -545,13 +545,13 @@
           ]
         },
         "provenance": "current",
-        "deliveryReceiptId": "a1e41c4b-f025-4443-99c8-605f90558a51"
+        "deliveryReceiptId": "432d8ae3-b9e7-485f-b00c-e00af3cc1274"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 4041,
+      "durationMs": 3994,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -571,11 +571,11 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "a1e41c4b-f025-4443-99c8-605f90558a51",
+        "deliveryReceiptId": "432d8ae3-b9e7-485f-b00c-e00af3cc1274",
         "artifact": {
           "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\06-daily-decision-workflow\\daily-operational-decision-workflow.html",
-          "sha256": "7f1bcb55a4e4a20d8af7c967717694f0c49a560b8648b52a2a05b8ce1b8fcb9d",
-          "bytes": 973117
+          "sha256": "0339673265644771818c3db4f291eb40ff96776d5823eadbe472b5a055012f40",
+          "bytes": 973126
         },
         "state": {
           "detail": "read",
@@ -2198,8 +2198,8 @@
     "browserCheckReceipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\06\\daily-operational-decision-workflow.browser-check.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-07T06:02:39.739Z",
-  "durationMs": 8542,
+  "finishedAt": "2026-12-07T23:07:20.671Z",
+  "durationMs": 8824,
   "update": {
     "status": "update_available",
     "installedVersion": "3.3.4",

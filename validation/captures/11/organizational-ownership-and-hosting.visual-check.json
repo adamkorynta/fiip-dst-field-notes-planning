@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "pending",
   "provenance": "current",
-  "deliveryReceiptId": "836e350b-e55f-48aa-bbc1-ddc17de565f2",
+  "deliveryReceiptId": "545f151a-57b5-420b-b385-c470114689d8",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\11-organizational-ownership-hosting\\organizational-ownership-and-hosting.html",
-    "sha256": "f47f5847cf02b501f1534c4cb0677f528e442eccccd46f8bf8f7c92882de176c",
-    "bytes": 983440
+    "sha256": "12d5f94b45c78ee7dd3e822349f0768317cb9b3e01e322676a62e233824390cd",
+    "bytes": 990319
   },
   "state": {
     "detail": "read",
@@ -916,13 +916,13 @@
         "file": "organizational-ownership-and-hosting.visual-check.1440x900.dark.png"
       },
       {
-        "sha256": "01312eee96260979ecdb8f31ae94dcbf3163b733eacfd19dac6e9c203fd6ca7a",
-        "bytes": 389513,
+        "sha256": "b9745ee3f4c5a7811e97f72683a9967b120f636c672c6ce2133cd7b79df43c89",
+        "bytes": 389523,
         "file": "organizational-ownership-and-hosting.visual-check.2048x1320.light.png"
       },
       {
-        "sha256": "7ba94b595b51c7eba50a61c2d266db090e71ac5324259bc13f8cbf3ddfb40e88",
-        "bytes": 381739,
+        "sha256": "196697db90aee6de82a20e1b1f5c79cfaa1e89fbdbe6e1279db6e6ac29e395a1",
+        "bytes": 381732,
         "file": "organizational-ownership-and-hosting.visual-check.2048x1320.dark.png"
       }
     ]

@@ -124,9 +124,9 @@
       "lane": "sys",
       "col": 2,
       "type": "backend",
-      "label": "Run Mass Balance",
+      "label": "Run Water Balance",
       "sublabel": "calculation",
-      "explanation": "Step 5. Mass balance calculations run on resolved inputs. Results are decision support, not decisions."
+      "explanation": "Step 5. Water balance calculations run on resolved inputs. Results are decision support, not decisions."
     },
     {
       "id": "meet",

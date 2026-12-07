@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "80105701-7160-4958-ac5a-7356359a231f",
+  "deliveryReceiptId": "1ec3ed08-de70-4a1a-ab29-e317c4fdd917",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\12-development-to-production\\development-to-production-workflow.html",
-    "sha256": "3c7a603a314533a9510d2022205f5572bb5953d5b28063d85c7b029983c123a5",
-    "bytes": 975292
+    "sha256": "301e5a16570064feefad366df58b02acb400338adab14c3a6950211ee1b62553",
+    "bytes": 982240
   },
   "state": {
     "detail": "read",

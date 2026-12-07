@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "pending",
   "provenance": "current",
-  "deliveryReceiptId": "89daaea0-4f52-45c0-acc0-4b818eff51ff",
+  "deliveryReceiptId": "83059165-7416-467e-8f7c-116f2e815c3f",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\13-deployment-architecture\\test-production-deployment.html",
-    "sha256": "7d3db52f50fd34b5cb14dbdcd2d6bbef429a1eac28ddbbb2e665bab10e40582c",
-    "bytes": 1027534
+    "sha256": "85b62bfaa23d9672f06445a27b91a7297fab4de2e501de4f88ac7854c9330b5a",
+    "bytes": 1034455
   },
   "state": {
     "detail": "read",
@@ -938,23 +938,23 @@
         "file": "test-production-deployment.visual-check.html"
       },
       {
-        "sha256": "26af04436055ef2f999e041ca090df3691e5efc0d5a7ca72ac4969d146bb8ac5",
-        "bytes": 292425,
+        "sha256": "f2df805e264e5fc2aa828e6d2bb5f8628f5f685a579cdcddce13896c42d606b1",
+        "bytes": 292954,
         "file": "test-production-deployment.visual-check.1440x900.light.png"
       },
       {
-        "sha256": "198ca6e8a0f4b6ced9709bbc936e24fae98475651605aeb6dbb331c6c8b9141d",
-        "bytes": 283728,
+        "sha256": "a1a037bf104fa4ed10bf4be716794760a547bf8cbcec0ea930fa7cac7a3cf3f2",
+        "bytes": 284411,
         "file": "test-production-deployment.visual-check.1440x900.dark.png"
       },
       {
-        "sha256": "67725110459cd1f5d87a6166558a0d55ce46047dac2341df97ebfc5462d32d0d",
-        "bytes": 412230,
+        "sha256": "550e38673be8a694f7681e2f12cc39d5e79bf385742e34261dadb3cdc68690fe",
+        "bytes": 413365,
         "file": "test-production-deployment.visual-check.2048x1320.light.png"
       },
       {
-        "sha256": "083915acb69041aa382ebaf62b1a2c6480ba92955377da06fbe87ea2deafacd7",
-        "bytes": 404252,
+        "sha256": "ee7e3716b0812668784221499efbe298839c9f889a0ffc59b68c9d332f38434e",
+        "bytes": 404763,
         "file": "test-production-deployment.visual-check.2048x1320.dark.png"
       }
     ]

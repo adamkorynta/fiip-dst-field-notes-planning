@@ -22,7 +22,7 @@
      "integration",
      "massbalance"
     ],
-    "note": "External data feeds into integration and mass balance."
+    "note": "External data feeds into integration and water balance."
    },
    {
     "id": "decision",
@@ -143,7 +143,7 @@
   {
    "id": "massbalance",
    "type": "backend",
-   "label": "Mass Balance",
+   "label": "Water Balance",
    "sublabel": "calculations",
    "pos": [
     460,
@@ -473,7 +473,8 @@
    "items": [
     "Proposed system under development",
     "Decision support only; people decide and act",
-    "No automated gate control; shows boundaries and external dependencies"
+    "No automated gate control; shows boundaries and external dependencies",
+    "Delivered region by region (P-18, diagram 15): Mission South, Mission North, Jocko, Little Bitterroot"
    ]
   },
   {

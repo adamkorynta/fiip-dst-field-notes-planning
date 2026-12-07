@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "pending",
   "provenance": "current",
-  "deliveryReceiptId": "62bf4a37-beec-4a68-a45b-2559a1da3768",
+  "deliveryReceiptId": "60441871-f287-4577-ad0e-6d2cd41a648b",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\14-capability-map\\capability-map.html",
-    "sha256": "28c76511a33a6c8aeaf0164f5cc4644cadb1213a6342012cfb90de60b10c5fe0",
-    "bytes": 1060859
+    "sha256": "ae414dafe2bec5b1fb9d6e993c62cf0f04833cf4f5f05d13201435bf6fd13760",
+    "bytes": 1061071
   },
   "state": {
     "detail": "read",
@@ -911,8 +911,8 @@
         "file": "capability-map.visual-check.1440x900.light.png"
       },
       {
-        "sha256": "7ae9d781dc004062ccb5d36fd76c843f00e39d4b85c12087d6701e2023bd1922",
-        "bytes": 148788,
+        "sha256": "ee60327f8d7102e8e5e17c10f0dd4956bde5a539d6f39b318c944761be57eaf3",
+        "bytes": 148787,
         "file": "capability-map.visual-check.1440x900.dark.png"
       },
       {

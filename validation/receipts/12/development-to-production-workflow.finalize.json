@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "workflow",
   "quality": "standard",
-  "startedAt": "2026-12-05T04:56:22.357Z",
+  "startedAt": "2026-12-07T23:07:56.118Z",
   "specification": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\12-development-to-production\\development-to-production-workflow.json",
-    "sha256": "386dbc5419eb1d62141fa7ecb9dde126fe11f3622dea05b1d901582b03ab62ac",
-    "bytes": 10420
+    "sha256": "f972d7557d1b11aa9f45b0e42feba0b909258f123d086045a7bd3692208f87f1",
+    "bytes": 10612
   },
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\12-development-to-production\\development-to-production-workflow.html",
-    "sha256": "3c7a603a314533a9510d2022205f5572bb5953d5b28063d85c7b029983c123a5",
-    "bytes": 975292
+    "sha256": "301e5a16570064feefad366df58b02acb400338adab14c3a6950211ee1b62553",
+    "bytes": 982240
   },
   "stages": {
     "validate": {
@@ -38,8 +38,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "386dbc5419eb1d62141fa7ecb9dde126fe11f3622dea05b1d901582b03ab62ac",
-          "bytes": 10420
+          "sha256": "f972d7557d1b11aa9f45b0e42feba0b909258f123d086045a7bd3692208f87f1",
+          "bytes": 10612
         },
         "validation": {
           "checksPassed": 9,
@@ -104,7 +104,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 2255,
+      "durationMs": 1488,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -118,19 +118,19 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "80105701-7160-4958-ac5a-7356359a231f",
+        "receiptId": "1ec3ed08-de70-4a1a-ab29-e317c4fdd917",
         "ok": true,
         "command": "deliver",
         "type": "workflow",
         "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\12-development-to-production\\development-to-production-workflow.json",
         "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\12-development-to-production\\development-to-production-workflow.html",
         "specification": {
-          "sha256": "386dbc5419eb1d62141fa7ecb9dde126fe11f3622dea05b1d901582b03ab62ac",
-          "bytes": 10420
+          "sha256": "f972d7557d1b11aa9f45b0e42feba0b909258f123d086045a7bd3692208f87f1",
+          "bytes": 10612
         },
         "artifact": {
-          "sha256": "3c7a603a314533a9510d2022205f5572bb5953d5b28063d85c7b029983c123a5",
-          "bytes": 975292
+          "sha256": "301e5a16570064feefad366df58b02acb400338adab14c3a6950211ee1b62553",
+          "bytes": 982240
         },
         "validation": {
           "checksPassed": 9,
@@ -190,6 +190,11 @@
             }
           ]
         },
+        "updateNotice": {
+          "embedded": true,
+          "installedVersion": "3.3.4",
+          "availableVersion": "3.3.5"
+        },
         "update": {
           "status": "unavailable",
           "installedVersion": null,
@@ -206,7 +211,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 598,
+      "durationMs": 499,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -218,8 +223,8 @@
         "ok": true,
         "file": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\12-development-to-production\\development-to-production-workflow.html",
         "artifact": {
-          "sha256": "3c7a603a314533a9510d2022205f5572bb5953d5b28063d85c7b029983c123a5",
-          "bytes": 975292
+          "sha256": "301e5a16570064feefad366df58b02acb400338adab14c3a6950211ee1b62553",
+          "bytes": 982240
         },
         "checks": [
           {
@@ -387,13 +392,13 @@
           ]
         },
         "provenance": "current",
-        "deliveryReceiptId": "80105701-7160-4958-ac5a-7356359a231f"
+        "deliveryReceiptId": "1ec3ed08-de70-4a1a-ab29-e317c4fdd917"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 5883,
+      "durationMs": 4323,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -413,11 +418,11 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "80105701-7160-4958-ac5a-7356359a231f",
+        "deliveryReceiptId": "1ec3ed08-de70-4a1a-ab29-e317c4fdd917",
         "artifact": {
           "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\12-development-to-production\\development-to-production-workflow.html",
-          "sha256": "3c7a603a314533a9510d2022205f5572bb5953d5b28063d85c7b029983c123a5",
-          "bytes": 975292
+          "sha256": "301e5a16570064feefad366df58b02acb400338adab14c3a6950211ee1b62553",
+          "bytes": 982240
         },
         "state": {
           "detail": "read",
@@ -2112,16 +2117,19 @@
     "browserCheckReceipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\12\\development-to-production-workflow.browser-check.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-05T04:56:33.703Z",
-  "durationMs": 11346,
+  "finishedAt": "2026-12-07T23:08:04.206Z",
+  "durationMs": 8088,
   "update": {
-    "status": "current",
+    "status": "update_available",
     "installedVersion": "3.3.4",
-    "availableVersion": "3.3.4",
-    "releaseNotes": null,
-    "checkedAt": "2026-12-04T17:41:55.051Z",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-07T05:55:12.077Z",
     "source": "cache",
-    "noticeRequired": false,
-    "noticeText": null
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-07T05:55:12.077Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
   }
 }

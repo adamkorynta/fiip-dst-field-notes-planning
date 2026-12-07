@@ -202,7 +202,7 @@
   {
    "id": "p_mb",
    "type": "security",
-   "label": "Mass balance execution",
+   "label": "Water balance execution",
    "pos": [
     540,
     750

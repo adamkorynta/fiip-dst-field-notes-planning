@@ -7,13 +7,13 @@
   "quality": "standard",
   "specification": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\08-historical-data-provenance\\historical-decision-provenance.json",
-    "sha256": "627349d8d045b17a0aa48d5552faa8fe13a1760c931087a9f6d52e1772899d08",
-    "bytes": 14850
+    "sha256": "b242fea77e6e2004d453fc54d21c563d6686f3306c218dfb4a5b832e08c2a663",
+    "bytes": 14852
   },
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\08-historical-data-provenance\\historical-decision-provenance.html",
-    "sha256": "41146528610502753b6c0b142e761c8b029c1223e46bc77edf8b67d1a82106d5",
-    "bytes": 981470
+    "sha256": "7e469f20b2bb5dd47021249c2f783051948b41ff90af490e8bdf0fa74ddf67cd",
+    "bytes": 988203
   },
   "gates": {
     "validate": "pass",
@@ -33,17 +33,20 @@
     "browserCheckReceipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\08\\historical-decision-provenance.browser-check.json"
   },
   "update": {
-    "status": "current",
+    "status": "update_available",
     "installedVersion": "3.3.4",
-    "availableVersion": "3.3.4",
-    "releaseNotes": null,
-    "checkedAt": "2026-12-04T17:41:55.051Z",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-07T05:55:12.077Z",
     "source": "cache",
-    "noticeRequired": false,
-    "noticeText": null
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-07T05:55:12.077Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
   },
   "visualReview": "not-requested",
-  "durationMs": 15655,
+  "durationMs": 7965,
   "browserCheck": {
     "requested": true,
     "ran": true

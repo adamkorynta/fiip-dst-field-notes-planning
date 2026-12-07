@@ -72,8 +72,8 @@
    "col": 2,
    "type": "backend",
    "label": "Development",
-   "sublabel": "app · integrations · mass balance",
-   "explanation": "Application development, external integration development and mass balance implementation."
+   "sublabel": "app · integrations · water balance",
+   "explanation": "Application development, external integration development and water balance implementation."
   },
   {
    "id": "build",
@@ -469,7 +469,8 @@
    "items": [
     "Proposed path; releases are promoted as artifacts",
     "Test and production are separate; production is independent of GEI test infrastructure",
-    "FIIP owns and operates the production DST"
+    "FIIP owns and operates the production DST",
+    "Repeats for each regional phase; each region targets production ready by April 15 (P-18, diagram 15)"
    ]
   },
   {
@@ -479,7 +480,8 @@
     "D-01 BIA production hosting not approved",
     "D-04 Final GEI test hosting arrangement",
     "D-22 Production deployment technology",
-    "D-24 Long-term maintenance responsibility"
+    "D-24 Long-term maintenance responsibility",
+    "D-32 Calendar year of each April 15 target; what production ready requires"
    ]
   },
   {

@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "edfa075c-c50e-414f-8363-5df84ff45bdf",
+  "deliveryReceiptId": "0b717e8d-851e-4bb1-952f-786ca51142eb",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\03-aquarius-architecture\\aquarius-functional-architecture.html",
-    "sha256": "2d9ba2ea0ca0e7706f837f536ffee32593cd235ee17ec2b82b86247035dee043",
-    "bytes": 978382
+    "sha256": "98566c3d0a09832671e7b8489c1cc21636c51a24271b20631b10107f998d1d13",
+    "bytes": 985112
   },
   "state": {
     "detail": "read",

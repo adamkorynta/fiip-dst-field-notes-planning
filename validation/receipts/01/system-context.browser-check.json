@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "167eab99-be49-4454-b399-69b909c2c41c",
+  "deliveryReceiptId": "6f69c5c3-67ad-436d-8919-b784b49591b9",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\01-system-context\\system-context.html",
-    "sha256": "aa4f44efc27792b0db8504e1c967151e223c762feb83470d75e204ebebb2fb06",
-    "bytes": 967961
+    "sha256": "0aeb22c538f06edb2b39bdb3de36c6db1e14171084a8600542eadb4ebc1d8efb",
+    "bytes": 974815
   },
   "state": {
     "detail": "read",

@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "pending",
   "provenance": "current",
-  "deliveryReceiptId": "d1a3f8d5-f834-4ab9-b6cb-af765bed0f34",
+  "deliveryReceiptId": "6bbf5dc0-014e-49a2-80aa-5f931c7411f7",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\10-identity-access-management\\identity-and-access-management.html",
-    "sha256": "9c8464d366d9e507def533ddb3b8ecbb44218338a5ede6b366335abc381537d9",
-    "bytes": 999917
+    "sha256": "e246e090d7ea22fc2e8117b9d3fcc1427bd77c00027298f0e7452408c8e17da1",
+    "bytes": 1006650
   },
   "state": {
     "detail": "read",
@@ -906,23 +906,23 @@
         "file": "identity-and-access-management.visual-check.html"
       },
       {
-        "sha256": "15a0c8c046a9ff8dc92e080a381fe98e084833e80af03649a810d61a85ac52bc",
-        "bytes": 260883,
+        "sha256": "c23363cc3cbc1dad84087de8c69d5a2f348ed8ebcfff09b968f34a513b01779d",
+        "bytes": 260760,
         "file": "identity-and-access-management.visual-check.1440x900.light.png"
       },
       {
-        "sha256": "df8cad6e75b22b067629eb891ef59441773854f727f93a99c167a2d9482d7560",
-        "bytes": 254646,
+        "sha256": "28528af1d05a1ad0afd6829637f2df516725609cd459ce392eabb2e3e0679ce6",
+        "bytes": 254509,
         "file": "identity-and-access-management.visual-check.1440x900.dark.png"
       },
       {
-        "sha256": "bef48df0780c0dc21a2467b7a56a2c8dbbf76c69c32c9b4adcdfbc67fd5e1d90",
-        "bytes": 401721,
+        "sha256": "65c0b88e6685f35b9d4c72585db12c09b5f1ec3e28f8d627014a26aa8a316a3e",
+        "bytes": 401603,
         "file": "identity-and-access-management.visual-check.2048x1320.light.png"
       },
       {
-        "sha256": "e5d49f9ff9ca8b4b90d320bbac5c8f900da080bd8056880c9b080b8112f86a57",
-        "bytes": 390518,
+        "sha256": "cb9f1ab40b120acb82f4a12602b5eba1e56ffb800e440612af163e60df2c6493",
+        "bytes": 390682,
         "file": "identity-and-access-management.visual-check.2048x1320.dark.png"
       }
     ]

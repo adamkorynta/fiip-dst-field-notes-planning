@@ -13,3 +13,4 @@ Notes
 - Archify's main path must be column-monotonic, so only the engineering chain is `mainPath`; later stages are ordinary edges.
 - Showcase quality rejected a route crossing between the two "return to development" loops; delivered at `standard`.
 - Cards: `Scope` and `Open items` (with `D-` IDs matching the manifest) are the first two cards, as in every diagram (added 2026-12-04).
+- Phased delivery (added 2026-12-07): Scope states the workflow repeats for each regional phase, each targeted production ready by April 15 (P-18); open item D-32.

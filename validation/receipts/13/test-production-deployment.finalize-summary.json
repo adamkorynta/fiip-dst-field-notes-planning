@@ -7,13 +7,13 @@
   "quality": "standard",
   "specification": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\13-deployment-architecture\\test-production-deployment.json",
-    "sha256": "e8458f326bda72b5552dda00b40f508f905424ff99af3498c8be8c9224578bf3",
-    "bytes": 20258
+    "sha256": "04229c94b1d13e51db13f37ed9ede3993b849107b961d89c535891261581a8bf",
+    "bytes": 20387
   },
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\13-deployment-architecture\\test-production-deployment.html",
-    "sha256": "7d3db52f50fd34b5cb14dbdcd2d6bbef429a1eac28ddbbb2e665bab10e40582c",
-    "bytes": 1027534
+    "sha256": "85b62bfaa23d9672f06445a27b91a7297fab4de2e501de4f88ac7854c9330b5a",
+    "bytes": 1034455
   },
   "gates": {
     "validate": "pass",
@@ -33,17 +33,20 @@
     "browserCheckReceipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\13\\test-production-deployment.browser-check.json"
   },
   "update": {
-    "status": "current",
+    "status": "update_available",
     "installedVersion": "3.3.4",
-    "availableVersion": "3.3.4",
-    "releaseNotes": null,
-    "checkedAt": "2026-12-04T17:41:55.051Z",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-07T05:55:12.077Z",
     "source": "cache",
-    "noticeRequired": false,
-    "noticeText": null
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-07T05:55:12.077Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
   },
   "visualReview": "not-requested",
-  "durationMs": 12450,
+  "durationMs": 8729,
   "browserCheck": {
     "requested": true,
     "ran": true

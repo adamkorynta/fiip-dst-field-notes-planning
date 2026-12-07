@@ -207,9 +207,9 @@
   {
    "id": "calcs",
    "type": "backend",
-   "label": "Mass Balance Runs",
+   "label": "Water Balance Runs",
    "sublabel": "calculations",
-   "explanation": "Editable daily working state. Mass balance calculations on the working inputs.",
+   "explanation": "Editable daily working state. Water balance calculations on the working inputs.",
    "stage": 1,
    "row": 2,
    "yOffset": 60,

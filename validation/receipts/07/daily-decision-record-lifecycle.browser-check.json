@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "165be527-310e-4000-9e2c-11177421b8e7",
+  "deliveryReceiptId": "3ffabc7d-04c9-4e6a-85ba-fdce382a45e6",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\07-daily-decision-record-lifecycle\\daily-decision-record-lifecycle.html",
-    "sha256": "b1d26f9a20b57c0751849993b9a4d583f29c603dd4e53babb157e080ded5efb9",
-    "bytes": 946961
+    "sha256": "165c87a4a170275e743e6c16389e0ca070318b4967145be8b594d1822ddc201a",
+    "bytes": 953690
   },
   "state": {
     "detail": "read",

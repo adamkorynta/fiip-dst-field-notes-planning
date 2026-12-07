@@ -7,13 +7,13 @@
   "quality": "standard",
   "specification": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\05-mass-balance-dataflow\\mass-balance-data-lineage.json",
-    "sha256": "74a97e56183e51ae039d5a5a31abbee66bade808c1955cb3595105cd64f3c831",
-    "bytes": 14702
+    "sha256": "6749fbefa6f4fcf15199c04f7348727c4900aca95e16e3ea9d84d5d4ebe24c60",
+    "bytes": 13760
   },
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\05-mass-balance-dataflow\\mass-balance-data-lineage.html",
-    "sha256": "85da0f8bc243856f3a6b0dd4c1f8e6044c30280aa225eae8d3037d1f7b682226",
-    "bytes": 977678
+    "sha256": "f36f3a8dd859612efc060c6c4b3341f7b3f18e4ef72c2cfc9ceb4fd4a11b0309",
+    "bytes": 978477
   },
   "gates": {
     "validate": "pass",

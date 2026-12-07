@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "pending",
   "provenance": "current",
-  "deliveryReceiptId": "80105701-7160-4958-ac5a-7356359a231f",
+  "deliveryReceiptId": "1ec3ed08-de70-4a1a-ab29-e317c4fdd917",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\12-development-to-production\\development-to-production-workflow.html",
-    "sha256": "3c7a603a314533a9510d2022205f5572bb5953d5b28063d85c7b029983c123a5",
-    "bytes": 975292
+    "sha256": "301e5a16570064feefad366df58b02acb400338adab14c3a6950211ee1b62553",
+    "bytes": 982240
   },
   "state": {
     "detail": "read",
@@ -2234,23 +2234,23 @@
         "file": "development-to-production-workflow.visual-check.html"
       },
       {
-        "sha256": "b8b2f7036de00d2ed9f7f81cc260d65522baef4d6ebadd1f25551b131b277001",
-        "bytes": 263906,
+        "sha256": "d29ad5f609c25e46c722439fd2fbe725b0c26f8633402e41ede2b30efdbea92f",
+        "bytes": 264227,
         "file": "development-to-production-workflow.visual-check.1440x900.light.png"
       },
       {
-        "sha256": "9d2d07ca0750e0ab8e367480434e56c7d8a097be52ceeeb4ea8eff8b7964c65e",
-        "bytes": 257955,
+        "sha256": "056286733cd820b80bc88d559aea1e14727365ad04b78fb5debb162b7d0f7304",
+        "bytes": 258343,
         "file": "development-to-production-workflow.visual-check.1440x900.dark.png"
       },
       {
-        "sha256": "c52833f0cc08428ca9751182e4b09c934c82982888d686350e256a4f58fc2959",
-        "bytes": 251443,
+        "sha256": "404e15d700243da86be45d641b03d09528f12d70c09fcdc872f834adebc93c8d",
+        "bytes": 251075,
         "file": "development-to-production-workflow.visual-check.2048x1320.light.png"
       },
       {
-        "sha256": "022b7bcc32ef3901f2634b4a3579b3aea1c1cb8306deb5900a99f64f0b10b6f5",
-        "bytes": 247418,
+        "sha256": "7229e632bafb151a8c0fc36b0a02e5f69e6b87c451d9e64dd8e62c32edcb2547",
+        "bytes": 247048,
         "file": "development-to-production-workflow.visual-check.2048x1320.dark.png"
       }
     ]

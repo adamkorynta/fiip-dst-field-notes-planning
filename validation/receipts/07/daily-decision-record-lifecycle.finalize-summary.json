@@ -4,16 +4,16 @@
   "command": "finalize",
   "status": "pass",
   "type": "lifecycle",
-  "quality": "standard",
+  "quality": "showcase",
   "specification": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\07-daily-decision-record-lifecycle\\daily-decision-record-lifecycle.json",
-    "sha256": "41eed45ec2af17f8756f1a78f45b8bd8f06f2e0b69394af7f517dcd9cd7ebba9",
+    "sha256": "fa06285004a1eba3ff5d0f3e0aef04fa679259adfbc4e659a11b0fbb69d8a5ba",
     "bytes": 5797
   },
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\07-daily-decision-record-lifecycle\\daily-decision-record-lifecycle.html",
-    "sha256": "b1d26f9a20b57c0751849993b9a4d583f29c603dd4e53babb157e080ded5efb9",
-    "bytes": 946961
+    "sha256": "165c87a4a170275e743e6c16389e0ca070318b4967145be8b594d1822ddc201a",
+    "bytes": 953690
   },
   "gates": {
     "validate": "pass",
@@ -33,17 +33,20 @@
     "browserCheckReceipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\07\\daily-decision-record-lifecycle.browser-check.json"
   },
   "update": {
-    "status": "current",
+    "status": "update_available",
     "installedVersion": "3.3.4",
-    "availableVersion": "3.3.4",
-    "releaseNotes": null,
-    "checkedAt": "2026-12-04T17:41:55.051Z",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-07T05:55:12.077Z",
     "source": "cache",
-    "noticeRequired": false,
-    "noticeText": null
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-07T05:55:12.077Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
   },
   "visualReview": "not-requested",
-  "durationMs": 11808,
+  "durationMs": 9713,
   "browserCheck": {
     "requested": true,
     "ran": true

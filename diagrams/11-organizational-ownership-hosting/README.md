@@ -15,3 +15,4 @@ Notes
 
 Reference items: C-03, C-13, C-14, D-01, D-04, D-12, D-24. See `architecture-reference.md` §2 and §8.
 - Cards: `Scope` and `Open items` (with `D-` IDs matching the manifest) are the first two cards, as in every diagram (added 2026-12-04).
+- Phased delivery (added 2026-12-07): Scope states phase-by-phase delivery and maintenance (P-18); open item D-32.

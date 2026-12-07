@@ -9,9 +9,10 @@ A proposed inventory of what the DST would do, built from the architecture diagr
 - **Basis** says where a feature comes from: diagram numbers; notes tagged **A** (Adam), **B** (Bryan) or **A, B** (both); and the reference IDs it touches.
 - **Evidence** is *Diagrams and notes* (both support it), *Diagrams only* (designed but not heard in the notes) or *Notes only* (heard in the field, not yet in any diagram).
 - **Phase** is deliberately conservative. *Initial* means the feature is part of the proposed daily decision loop in the diagrams, or an everyday need in the notes that the loop depends on. *Year 2* is used only where the notes say so. *Later* marks items the notes suggest deferring. *Unphased* means nobody has said; priorities are still to be set (Maya Rao Singer was reported to have a clear view of high and low priorities).
+- **Regional phases are a different axis from the Phase column.** The proposed delivery is region by region (P-18, [diagram 15](diagrams/15-phased-delivery/phased-delivery-roadmap.html)): Phase 2 Mission South, Phase 3 Mission North, Phase 4 Jocko, Phase 5 Little Bitterroot. The Phase column above is priority timing from the notes. Which features each regional phase delivers is not decided (D-31); no feature has been assigned to one.
 - Roles in the user stories are **personas, not DST permission roles**; the real roles are open (D-05).
 
-**Out of scope, from the reference and notes:** controlling gates, SCADA or any physical infrastructure (C-01); weather in the mass balance (C-06); public flood warning (there is no flood-control project; public alerts run through emergency systems, per the notes); a crop or demand model (the team judged operations models "too much black box"); stock-water modelling (now part of irrigation).
+**Out of scope, from the reference and notes:** controlling gates, SCADA or any physical infrastructure (C-01); weather in the water balance (C-06); public flood warning (there is no flood-control project; public alerts run through emergency systems, per the notes); a crop or demand model (the team judged operations models "too much black box"); stock-water modelling (now part of irrigation).
 
 ## 1. Feature catalog
 
@@ -29,10 +30,10 @@ A proposed inventory of what the DST would do, built from the architecture diagr
 | F-04 | Demand order states | Show demand as requested, active and completed, with the requested start and about 48 hours' notice. | diagrams 04; notes A, B; D-07, P-10 | Diagrams and notes | Initial |
 | F-05 | Scheduled demand tier | Add a "scheduled" order state so unmet demand can be pushed to a later day. | notes A, B; D-07 | Notes only | Year 2 |
 | F-06 | Shared GIS integration | Read canal geometry, structures, monitoring locations and regional boundaries from the shared GIS; track turnout layer updates. | diagrams 01, 02, 05, 13; notes B; C-15, D-12 | Diagrams and notes | Initial |
-| F-07 | Weather and forecast information | Show observations and forecasts (including the 3- and 7-day forecasts operators watch); never used in mass balance. | diagrams 01, 02, 05; notes A, B; C-06, D-13 | Diagrams and notes | Initial |
+| F-07 | Weather and forecast information | Show observations and forecasts (including the 3- and 7-day forecasts operators watch); never used in water balance. | diagrams 01, 02, 05; notes A, B; C-06, D-13 | Diagrams and notes | Initial |
 | F-08 | Snowpack data (SNOTEL, SWE) | Show snowpack and snow water equivalent used to judge fill and runoff. | notes A; D-13 | Notes only | Unphased |
-| F-09 | Location mapping across systems | Map AQUARIUS, Water Ticketing and GIS identifiers to one canonical set of locations; let staff correct a wrong node. | diagrams 02, 05; notes A, B; C-15 | Diagrams and notes | Initial |
-| F-10 | Data status and freshness | Show last sync time, source and quality state for each data feed; flag stale or missing data. | diagrams 02, 06; notes A; D-09 | Diagrams and notes | Initial |
+| F-09 | Location mapping across systems | Map AQUARIUS, Water Ticketing and GIS identifiers to one canonical set of locations; let staff correct a wrong node; also resolve location aliases (FIIP names displayed, CSKT names kept). | diagrams 02, 05; notes A, B, C, D; C-15, P-15, D-29 | Diagrams and notes | Initial |
+| F-10 | Data status and freshness | Show last sync time, source and quality state for each data feed; flag stale, questionable or missing data and recently overridden points. | diagrams 02, 05, 06; notes A, C; P-16, D-09 | Diagrams and notes | Initial |
 | F-11 | On-demand refresh | Let an authorized user refresh measurements, demand, GIS or weather during the meeting. | diagrams 04, 06; notes A; P-04, D-16 | Diagrams and notes | Initial |
 
 ### CA-2 Manual data and inputs
@@ -41,7 +42,7 @@ A proposed inventory of what the DST would do, built from the architecture diagr
 
 | ID | Feature | Description | Basis | Evidence | Phase |
 |---|---|---|---|---|---|
-| F-12 | Manual measurement entry | Enter readings for sites without telemetry (for example Ninepipes, Kicking Horse and Tabor outlets, pumps, wasteway tail ends), kept separate from synchronized data. | diagrams 02, 03, 05; notes A, B; C-08, C-17 | Diagrams and notes | Initial |
+| F-12 | Manual measurement entry | Enter readings for sites without telemetry (for example Ninepipes, Kicking Horse and Tabor outlets, pumps, wasteway tail ends), kept separate from synchronized data; overrides for AQUARIUS and ungaged-point flows. | diagrams 02, 03, 05; notes A, B, C; C-08, C-17, P-16 | Diagrams and notes | Initial |
 | F-13 | Overrides with precedence | Override a synchronized value; synchronization never overwrites an active override; precedence and expiry rules apply. | diagrams 05, 08; C-08, D-10 | Diagrams only | Initial |
 | F-14 | Input resolution and missing-data warnings | Resolve measurements and demand into the locally resolved inputs the calculation uses, and warn when an input is missing. | diagrams 02, 05; C-15, D-09 | Diagrams only | Initial |
 | F-15 | Derived flows from reservoir elevation change | Compute discharge from elevation change or back-calculation and show the result, so staff need not calculate by hand. | notes A | Notes only | Unphased |
@@ -54,24 +55,24 @@ A proposed inventory of what the DST would do, built from the architecture diagr
 
 | ID | Feature | Description | Basis | Evidence | Phase |
 |---|---|---|---|---|---|
-| F-18 | MEF administration | Administer the minimum enforceable flows (34 locations, monthly pattern) and their location points in the DST. | diagrams 02, 05; notes A; C-10, D-11 | Diagrams and notes | Initial |
+| F-18 | MEF administration | Administer the minimum enforceable flows (34 locations, monthly pattern) and their location points in the DST; an MEF is not required when natural flow cannot support it and shows as excused. | diagrams 02, 05; notes A, C; C-10, P-14, D-11, D-28 | Diagrams and notes | Initial |
 | F-19 | TIF administration | Administer target instream flows, which apply only once RDAs are met. | diagrams 02, 05; notes A, B; C-10, D-11 | Diagrams and notes | Initial |
 | F-20 | RDA administration | Administer RDAs by region, water year type and applicable period, including the year cut-off date. | diagrams 02, 05; notes A, B; C-10, D-11 | Diagrams and notes | Initial |
 | F-21 | Regional water year classification | Maintain the regional water year classification; it can change at any time and drives which RDA applies. | diagrams 02, 05, 08; notes A; C-10, D-11 | Diagrams and notes | Initial |
-| F-22 | Hydraulic network topology | Maintain the logical canal network and decision points, separate from GIS geometry; allow adding decision points. | diagrams 02, 05; notes A, B; C-15, D-12 | Diagrams and notes | Initial |
-| F-23 | Reservoir reference data | Hold CITT capacity tables and curves, seasonal target and minimum pool elevations, and operating versus total capacity. | diagrams 02, 05; notes A, B; P-08, D-26 | Diagrams and notes | Unphased |
-| F-24 | Canal and ditch capacity | Hold design versus actual capacity to show choke points. | notes A | Notes only | Unphased |
+| F-22 | Hydraulic network topology | Maintain the logical canal network and decision points, separate from GIS geometry; allow adding decision points; may extend to Placid Creek, the Jocko reservoirs, Crow Reservoir and pumps and Pablo. | diagrams 02, 05; notes A, B, C; C-15, P-17, D-12, D-30 | Diagrams and notes | Initial |
+| F-23 | Reservoir reference data | Hold CITT capacity tables and curves, seasonal target and minimum pool elevations (including Tabor's guide curve), storage-dependent leakage curves, and operating versus total capacity. | diagrams 02, 05; notes A, B, C; P-08, D-26 | Diagrams and notes | Unphased |
+| F-24 | Canal and ditch capacity | Hold design versus actual capacity to show choke points; operational capacity can be overridden. | notes A, C; P-16 | Notes only | Unphased |
 | F-25 | BiOp nodes and flow schedule | Hold the list of BiOp nodes and a highly adjustable flow schedule, with the BiOp memo one click away; treated separately from MEFs. | diagrams 02, 05; notes A, B; P-09, D-26 | Diagrams and notes | Unphased |
-| F-26 | Secretarial ditch handling | Flag when a secretarial ditch is diverting, provide an entry point for its demand and account for C-acre delivery against the RDA. | diagrams 02, 05; notes A, B; P-11, D-11, D-27 | Diagrams and notes | Later |
+| F-26 | Secretarial ditch handling | Flag when a secretarial ditch is diverting, provide an entry point for its demand and account for C-acre delivery against the RDA; also flag secretarial demand as the likely cause when MEF18 is missed although the balance says it is met. | diagrams 02, 05; notes A, B, C; P-11, D-11, D-27 | Diagrams and notes | Later |
 | F-27 | Diversion-period rule sets | Hold diversion periods that may differ from the Compact tables and flag diversions outside them. | notes A; D-11 | Notes only | Unphased |
 
 ### CA-4 Calculation and analysis
 
-*Mass balance, compact evaluation and decision support analysis.*
+*Water balance, compact evaluation and decision support analysis.*
 
 | ID | Feature | Description | Basis | Evidence | Phase |
 |---|---|---|---|---|---|
-| F-28 | Mass balance | Compute the balance across the network from locally resolved inputs only; it never queries external systems. | diagrams 02, 05; C-06, C-15, D-14, D-15 | Diagrams only | Initial |
+| F-28 | Water Balance Calculator | Compute the balance across the network from locally resolved inputs only; it never queries external systems. | diagrams 02, 05; C-06, C-15, D-14, D-15 | Diagrams only | Initial |
 | F-29 | Compact requirement evaluation | Evaluate MEF, TIF and RDA constraints and raise warnings. | diagrams 02, 05; notes A, B; C-10, D-11 | Diagrams and notes | Initial |
 | F-30 | Scenario evaluation and comparison | Create, revise, compare and record what-if scenarios during the meeting. | diagrams 06; notes A; D-15, D-16 | Diagrams and notes | Initial |
 | F-31 | Reservoir fill projection | Project time to fill from current elevation and inflow, warn two to three weeks before a target, and help avoid fill-and-spill. | diagrams 02, 05, 06; notes A, B; P-12 | Diagrams and notes | Unphased |
@@ -291,7 +292,7 @@ Capability areas against the diagrams that show them (● shows the capability d
 - F-02 Historical correction reconciliation
 - F-13 Overrides with precedence
 - F-14 Input resolution and missing-data warnings
-- F-28 Mass balance
+- F-28 Water Balance Calculator
 - F-44 Authorized finalization
 - F-45 Decision amendment
 - F-46 Decision snapshot
@@ -308,6 +309,8 @@ Capability areas against the diagrams that show them (● shows the capability d
 ### Possible conflicts and open questions
 
 - **Promoted on 2026-12-06:** F-04, F-23, F-25, F-26, F-31, F-32 and F-40 were added to the architecture reference as proposed approaches P-08 to P-13 (with open decisions D-26 and D-27) and to diagrams 02, 04, 05 and 06 as explanation or note text, not as new nodes. Their phase is unchanged. Diagram layouts were not changed, so a reservoir-data store or BiOp schedule has no node of its own yet.
+- **Promoted on 2026-12-07 (source C):** P-14 to P-17 and decisions D-28 to D-30 were added to the architecture reference; F-09, F-10, F-12, F-18, F-22, F-23, F-24 and F-26 descriptions and source columns were extended. Diagrams 02 and 05 gained explanation text only (no node or layout change). Phase and evidence-label values are unchanged, so diagram 14 needed no regeneration. The MEF natural-flow exemption (D-28) contradicts the earlier "met at all times" reading and is unconfirmed.
+- **Promoted on 2026-12-07 (phased delivery):** P-18 and decisions D-31 and D-32 were added to the architecture reference and D-30 was re-scoped to per-phase network extent. No feature was assigned to a regional phase and no feature's Phase value changed, so diagram 14 only gained scope and open-item text.
 - **Quota** (F-33) may belong to Water Ticketing (BIA) rather than the DST; the notes do not say.
 - **Pump entry units** (cfs or ac-ft) and the Flathead SCADA path are unsettled (processed notes §4.4).
 - **Granularity:** the notes ask that the foundation allow a lateral-level DST later; no feature here assumes it.

@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "89daaea0-4f52-45c0-acc0-4b818eff51ff",
+  "deliveryReceiptId": "83059165-7416-467e-8f7c-116f2e815c3f",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\13-deployment-architecture\\test-production-deployment.html",
-    "sha256": "7d3db52f50fd34b5cb14dbdcd2d6bbef429a1eac28ddbbb2e665bab10e40582c",
-    "bytes": 1027534
+    "sha256": "85b62bfaa23d9672f06445a27b91a7297fab4de2e501de4f88ac7854c9330b5a",
+    "bytes": 1034455
   },
   "state": {
     "detail": "read",

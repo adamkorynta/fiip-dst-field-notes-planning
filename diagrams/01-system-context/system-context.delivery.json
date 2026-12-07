@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "167eab99-be49-4454-b399-69b909c2c41c",
+  "receiptId": "6f69c5c3-67ad-436d-8919-b784b49591b9",
   "status": "current",
   "command": "deliver",
   "type": "architecture",
   "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\01-system-context\\system-context.json",
   "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\01-system-context\\system-context.html",
   "specification": {
-    "sha256": "45aea633c9cde491d54c056cc45d90c0fd847518e16071a791721e8dd0a50cc8",
-    "bytes": 7997
+    "sha256": "ec3be0e30bdbb3d3087acfedd111b5cf601178a72199edd3521ee5c9c53dafda",
+    "bytes": 8108
   },
   "artifact": {
-    "sha256": "aa4f44efc27792b0db8504e1c967151e223c762feb83470d75e204ebebb2fb06",
-    "bytes": 967961
+    "sha256": "0aeb22c538f06edb2b39bdb3de36c6db1e14171084a8600542eadb4ebc1d8efb",
+    "bytes": 974815
   }
 }

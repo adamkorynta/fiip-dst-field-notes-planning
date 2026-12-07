@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "d1a3f8d5-f834-4ab9-b6cb-af765bed0f34",
+  "receiptId": "6bbf5dc0-014e-49a2-80aa-5f931c7411f7",
   "status": "current",
   "command": "deliver",
   "type": "architecture",
   "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\10-identity-access-management\\identity-and-access-management.json",
   "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\10-identity-access-management\\identity-and-access-management.html",
   "specification": {
-    "sha256": "45a4040825aef4df29103e19fc4dab6262ec75f0cdc8f0e72f5e8bed80315395",
-    "bytes": 14819
+    "sha256": "fef5e82805e0748ec22203a487cfd26bc5429a79580f6c9444569e8c1ef66d1f",
+    "bytes": 14820
   },
   "artifact": {
-    "sha256": "9c8464d366d9e507def533ddb3b8ecbb44218338a5ede6b366335abc381537d9",
-    "bytes": 999917
+    "sha256": "e246e090d7ea22fc2e8117b9d3fcc1427bd77c00027298f0e7452408c8e17da1",
+    "bytes": 1006650
   }
 }

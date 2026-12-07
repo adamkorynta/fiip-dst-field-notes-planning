@@ -1,6 +1,6 @@
 # 07 — FIIP DST: Daily Decision Record Lifecycle
 
-Archify `lifecycle` diagram (schema v3, blueprint preset, `standard` profile, trace animation, Archify 3.3.4). **Proposed application design, not a confirmed implementation.**
+Archify `lifecycle` diagram (schema v3, blueprint preset, `showcase` profile, trace animation, Archify 3.3.4). **Proposed application design, not a confirmed implementation.**
 
 - `daily-decision-record-lifecycle.json` — canonical source (generated from a scratch script; edit the JSON going forward)
 - `daily-decision-record-lifecycle.html` — standalone interactive output

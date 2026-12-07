@@ -170,7 +170,7 @@
    "type": "cloud",
    "label": "Field Data Ingestion",
    "sublabel": "field data intake",
-   "explanation": "Documented product capability (Aquatic Informatics product description). AQUARIUS supports ingesting field data. CSKT does not manually enter data into AQUARIUS for locations that lack telemetry (stated project context); that gap is the reason the DST requires manual entry for mass balance. Other details of how CSKT enters field data are unknown.",
+   "explanation": "Documented product capability (Aquatic Informatics product description). AQUARIUS supports ingesting field data. CSKT does not manually enter data into AQUARIUS for locations that lack telemetry (stated project context); that gap is the reason the DST requires manual entry for water balance. Other details of how CSKT enters field data are unknown.",
    "pos": [
     260,
     510

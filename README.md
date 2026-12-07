@@ -1,6 +1,6 @@
 # FIIP Decision Support Tool — Architecture Portfolio
 
-Interactive architecture documentation for the Flathead Indian Irrigation Project (FIIP) Decision Support Tool (DST), being developed by GEI Consultants. The DST supports daily irrigation operations: hydrologic measurement and canal-demand integration, mass balance calculations, evaluation of operational alternatives, the daily operational decision, instructions to ISO field personnel, and historical decision records.
+Interactive architecture documentation for the Flathead Indian Irrigation Project (FIIP) Decision Support Tool (DST), being developed by GEI Consultants. The DST supports daily irrigation operations: hydrologic measurement and canal-demand integration, water balance calculations, evaluation of operational alternatives, the daily operational decision, instructions to ISO field personnel, and historical decision records.
 
 **Status: proposed architecture under development.** Nothing here is a verified, approved or contractually established implementation. Unresolved decisions are listed in [architecture-reference.md](architecture-reference.md#103-unresolved-decisions-do-not-invent-answers).
 
@@ -30,7 +30,7 @@ Then browse to `http://localhost:8080/`. Any static web server works.
 | 03 | AQUARIUS Functional Architecture (reconstructed) | architecture | Engineers, water measurement stakeholders |
 | **Data Integration** | | | |
 | 04 | Water Ticketing Integration | sequence | Engineers, BIA integration stakeholders |
-| 05 | Mass Balance Data Flow | dataflow | Engineers, water resources engineers |
+| 05 | Water Balance Data Flow | dataflow | Engineers, water resources engineers |
 | **Operational Workflows** | | | |
 | 06 | Daily Decision Workflow | workflow | FIIP operational staff, stakeholders |
 | 07 | Daily Decision Record Lifecycle | lifecycle | Engineers, program management |
@@ -42,6 +42,7 @@ Then browse to `http://localhost:8080/`. Any static web server works.
 | 12 | Development-to-Production Workflow | workflow | GEI developers, project management, BIA IT |
 | 13 | Test and Production Deployment Architecture | architecture | GEI developers, BIA IT |
 | 14 | Feature Capability Map | tree | FIIP, CSKT, BIA and DST project stakeholders |
+| 15 | Phased Delivery Roadmap | workflow | FIIP, BIA and DST project stakeholders |
 
 Categories: *System Architecture* (boundaries and structure), *Data Integration* (how external data becomes calculation input), *Operational Workflows* (the daily decision, its record, and field implementation), *Security and Deployment* (identity, ownership, hosting, release path).
 
@@ -57,6 +58,8 @@ field-notes/                Field-trip notes behind the diagrams: processed-fiel
                             images/ + images-index.md (field photos, thumbnails, EXIF GPS where present), reference/ (capacity tables received); listed in the manifest `fieldNotes`
 portfolio-manifest.json     Authoritative diagram inventory and navigation metadata
 CLAUDE.md                   Maintenance instructions for Claude Code sessions
+.claude/skills/             Project skills for Claude Code: dst-diagram-change, architecture-invariants-audit (with check-structure.mjs),
+                            docs-sync-check, field-notes-promote
 assets/styles.css           Landing page styles
 assets/favicon.png          GEI Consultants favicon (from geiconsultants.com)
 assets/thumbnails/          Previews (copied from Archify's own captures)
@@ -151,7 +154,7 @@ Then open the live site and hard-refresh (Pages can cache for a few minutes). A 
 
 ## Validation
 
-All 14 diagrams pass Archify's `validate`, `deliver`, strict `check` and real-browser `browser-check` gates, and automated visual-check captures. 5 diagrams (01, 07, 09, 11, 14) also pass the stricter **showcase** profile; the other 9 are dense and are delivered at the **standard** profile. See [validation/validation-report.md](validation/validation-report.md).
+All 15 diagrams pass Archify's `validate`, `deliver`, strict `check` and real-browser `browser-check` gates, and automated visual-check captures. 6 diagrams (01, 07, 09, 11, 14, 15) also pass the stricter **showcase** profile; the other 9 are dense and are delivered at the **standard** profile. See [validation/validation-report.md](validation/validation-report.md).
 
 ## Field notes
 

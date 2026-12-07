@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "dataflow",
   "quality": "standard",
-  "startedAt": "2026-12-05T04:55:18.415Z",
+  "startedAt": "2026-12-07T23:07:26.726Z",
   "specification": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\08-historical-data-provenance\\historical-decision-provenance.json",
-    "sha256": "627349d8d045b17a0aa48d5552faa8fe13a1760c931087a9f6d52e1772899d08",
-    "bytes": 14850
+    "sha256": "b242fea77e6e2004d453fc54d21c563d6686f3306c218dfb4a5b832e08c2a663",
+    "bytes": 14852
   },
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\08-historical-data-provenance\\historical-decision-provenance.html",
-    "sha256": "41146528610502753b6c0b142e761c8b029c1223e46bc77edf8b67d1a82106d5",
-    "bytes": 981470
+    "sha256": "7e469f20b2bb5dd47021249c2f783051948b41ff90af490e8bdf0fa74ddf67cd",
+    "bytes": 988203
   },
   "stages": {
     "validate": {
@@ -38,8 +38,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "627349d8d045b17a0aa48d5552faa8fe13a1760c931087a9f6d52e1772899d08",
-          "bytes": 14850
+          "sha256": "b242fea77e6e2004d453fc54d21c563d6686f3306c218dfb4a5b832e08c2a663",
+          "bytes": 14852
         },
         "validation": {
           "checksPassed": 9,
@@ -1771,7 +1771,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 3392,
+      "durationMs": 1216,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -1785,19 +1785,19 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "dc137a3e-f1b6-4a8b-8d7f-1a56a935c8aa",
+        "receiptId": "5de9ad81-5598-4f4e-9014-144fb1faacbf",
         "ok": true,
         "command": "deliver",
         "type": "dataflow",
         "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\08-historical-data-provenance\\historical-decision-provenance.json",
         "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\08-historical-data-provenance\\historical-decision-provenance.html",
         "specification": {
-          "sha256": "627349d8d045b17a0aa48d5552faa8fe13a1760c931087a9f6d52e1772899d08",
-          "bytes": 14850
+          "sha256": "b242fea77e6e2004d453fc54d21c563d6686f3306c218dfb4a5b832e08c2a663",
+          "bytes": 14852
         },
         "artifact": {
-          "sha256": "41146528610502753b6c0b142e761c8b029c1223e46bc77edf8b67d1a82106d5",
-          "bytes": 981470
+          "sha256": "7e469f20b2bb5dd47021249c2f783051948b41ff90af490e8bdf0fa74ddf67cd",
+          "bytes": 988203
         },
         "validation": {
           "checksPassed": 9,
@@ -3524,6 +3524,11 @@
             }
           ]
         },
+        "updateNotice": {
+          "embedded": true,
+          "installedVersion": "3.3.4",
+          "availableVersion": "3.3.5"
+        },
         "update": {
           "status": "unavailable",
           "installedVersion": null,
@@ -3540,7 +3545,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 1080,
+      "durationMs": 499,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -3552,8 +3557,8 @@
         "ok": true,
         "file": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\08-historical-data-provenance\\historical-decision-provenance.html",
         "artifact": {
-          "sha256": "41146528610502753b6c0b142e761c8b029c1223e46bc77edf8b67d1a82106d5",
-          "bytes": 981470
+          "sha256": "7e469f20b2bb5dd47021249c2f783051948b41ff90af490e8bdf0fa74ddf67cd",
+          "bytes": 988203
         },
         "checks": [
           {
@@ -5435,13 +5440,13 @@
           ]
         },
         "provenance": "current",
-        "deliveryReceiptId": "dc137a3e-f1b6-4a8b-8d7f-1a56a935c8aa"
+        "deliveryReceiptId": "5de9ad81-5598-4f4e-9014-144fb1faacbf"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 7164,
+      "durationMs": 4562,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -5461,11 +5466,11 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "dc137a3e-f1b6-4a8b-8d7f-1a56a935c8aa",
+        "deliveryReceiptId": "5de9ad81-5598-4f4e-9014-144fb1faacbf",
         "artifact": {
           "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\08-historical-data-provenance\\historical-decision-provenance.html",
-          "sha256": "41146528610502753b6c0b142e761c8b029c1223e46bc77edf8b67d1a82106d5",
-          "bytes": 981470
+          "sha256": "7e469f20b2bb5dd47021249c2f783051948b41ff90af490e8bdf0fa74ddf67cd",
+          "bytes": 988203
         },
         "state": {
           "detail": "read",
@@ -6164,16 +6169,19 @@
     "browserCheckReceipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\08\\historical-decision-provenance.browser-check.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-05T04:55:34.071Z",
-  "durationMs": 15655,
+  "finishedAt": "2026-12-07T23:07:34.691Z",
+  "durationMs": 7965,
   "update": {
-    "status": "current",
+    "status": "update_available",
     "installedVersion": "3.3.4",
-    "availableVersion": "3.3.4",
-    "releaseNotes": null,
-    "checkedAt": "2026-12-04T17:41:55.051Z",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-07T05:55:12.077Z",
     "source": "cache",
-    "noticeRequired": false,
-    "noticeText": null
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-07T05:55:12.077Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
   }
 }

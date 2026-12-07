@@ -7,13 +7,13 @@
   "quality": "showcase",
   "specification": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\14-capability-map\\capability-map.json",
-    "sha256": "a77a556aac0ff2aeb17bc182636e730755b8ef22ea7a3c8cc9bf57b3c8266fc5",
-    "bytes": 15475
+    "sha256": "d1051024e4d25aaca3f50373eb43f5870892f60033a5addb9334cc34fc87115a",
+    "bytes": 13790
   },
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\14-capability-map\\capability-map.html",
-    "sha256": "28c76511a33a6c8aeaf0164f5cc4644cadb1213a6342012cfb90de60b10c5fe0",
-    "bytes": 1060859
+    "sha256": "ae414dafe2bec5b1fb9d6e993c62cf0f04833cf4f5f05d13201435bf6fd13760",
+    "bytes": 1061071
   },
   "gates": {
     "validate": "pass",
@@ -46,7 +46,7 @@
     "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
   },
   "visualReview": "not-requested",
-  "durationMs": 8526,
+  "durationMs": 8362,
   "browserCheck": {
     "requested": true,
     "ran": true

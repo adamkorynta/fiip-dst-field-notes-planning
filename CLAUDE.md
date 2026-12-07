@@ -35,10 +35,10 @@ Keep these consistent in every applicable diagram (details and IDs in `architect
 - The DST integrates with the AQUARIUS **Publish API, not WebPortal**. No native webhooks; optional modules not assumed. AQUARIUS internals are a reconstructed functional view.
 - BIA develops and hosts Water Ticketing (ArcGIS + Python). A **proposed** demand-updated notification triggers subsequent demand **retrieval**; the queue is not the demand repository.
 - Shared GIS is independently consumed by Water Ticketing and the DST; GIS ownership/hosting TBD.
-- Weather is informational and **excluded from mass balance**.
+- Weather is informational and **excluded from water balance**.
 - Manual measurements and overrides stay separate from synchronized data; synchronization never overwrites active overrides.
 - MEFs, RDAs, TIFs and regional water year classifications are administered in the DST; RDAs depend on water year classification.
-- Mass balance consumes locally resolved inputs and never queries external systems. Tabular, GIS and schematic views share operational state.
+- Water balance consumes locally resolved inputs and never queries external systems. Tabular, GIS and schematic views share operational state.
 - Operational decisions need human review and **authorized finalization**; technical administration does not grant it.
 - Finalized decisions preserve supporting data; later annotations and actual actions never overwrite the original snapshot.
 - PDF instructions originate from finalized decisions. ISOs implement changes manually; the DST never controls gates, SCADA or infrastructure.
@@ -46,12 +46,19 @@ Keep these consistent in every applicable diagram (details and IDs in `architect
 - GEI develops the DST and **proposes** hosting test servers. FIIP is the intended owner. **BIA production hosting is proposed and not approved.** Test and production are separate; production is independent of GEI test infrastructure; release artifacts are promoted.
 
 ## Visual and Naming Conventions
-- Directories `diagrams/NN-slug/` numbered 01–14 (stable); files `<stem>.json` / `<stem>.html`; manifest `id` = slug.
+- Directories `diagrams/NN-slug/` numbered 01–15 (stable); files `<stem>.json` / `<stem>.html`; manifest `id` = slug.
 - Reuse canonical labels and node IDs from `architecture-reference.md` §9 (diagram 02 IDs are the canonical set). Add new IDs there first.
 - Archify blueprint preset and native semantic colors only. One boundary per organization/environment, labelled with the organization and any `PROPOSED` / `not approved` status.
 - Solid = established/primary; dashed = proposed, asynchronous or informational. Arrows follow data/responsibility direction (diagram 13 uses initiating-connection direction, labelled).
 - **Every diagram carries the same first two `cards`: `Scope` (cyan) then `Open items` (amber).** Open items cite `D-` IDs from `architecture-reference.md` §10.3 and must match the manifest `unresolvedDecisions` for that diagram. Other cards follow them; do not use other titles (`TBD`, `Unconfirmed`, ...) for open items.
 - Mark proposed/TBD items in label, sublabel, tag or explanation. Do not silently promote proposed to established.
+
+## Project Skills (`.claude/skills/`)
+Procedures live in these skills; invoke them instead of re-deriving the steps. `archify` stays the only diagramming tool.
+- `dst-diagram-change`: any change that touches a diagram, requirement, term, node ID or decision (reference first, impact analysis, finalize, capture, manifest, report; includes the decision lifecycle).
+- `architecture-invariants-audit`: runs `check-structure.mjs` (card order, `D-` IDs vs manifest, profile, files) then the semantic invariants review. Run after any diagram, reference or manifest change.
+- `docs-sync-check`: before ending a turn that changed files; maps the diff to docs and runs `generate-portfolio.mjs --check`.
+- `field-notes-promote`: gates a field note into `architecture-reference.md` as `C-`, `P-` or `D-` before any diagram uses it.
 
 ## Diagram Maintenance Workflow
 1. Review `architecture-reference.md` and the relevant diagrams.

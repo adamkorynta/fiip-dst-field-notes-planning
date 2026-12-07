@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "architecture",
   "quality": "showcase",
-  "startedAt": "2026-12-05T04:56:03.223Z",
+  "startedAt": "2026-12-07T22:02:02.007Z",
   "specification": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\11-organizational-ownership-hosting\\organizational-ownership-and-hosting.json",
-    "sha256": "eb16938da117656f32788c325dc9dda95ffaef896c65e92090430fabc3913991",
-    "bytes": 9574
+    "sha256": "dac72b7fc29c94c72ff39a8a9c8f8ce92e0562e766268cfd78b45c247db35ad7",
+    "bytes": 9700
   },
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\11-organizational-ownership-hosting\\organizational-ownership-and-hosting.html",
-    "sha256": "f47f5847cf02b501f1534c4cb0677f528e442eccccd46f8bf8f7c92882de176c",
-    "bytes": 983440
+    "sha256": "12d5f94b45c78ee7dd3e822349f0768317cb9b3e01e322676a62e233824390cd",
+    "bytes": 990319
   },
   "stages": {
     "validate": {
@@ -38,8 +38,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "eb16938da117656f32788c325dc9dda95ffaef896c65e92090430fabc3913991",
-          "bytes": 9574
+          "sha256": "dac72b7fc29c94c72ff39a8a9c8f8ce92e0562e766268cfd78b45c247db35ad7",
+          "bytes": 9700
         },
         "validation": {
           "checksPassed": 9,
@@ -54,7 +54,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 5394,
+      "durationMs": 2869,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -68,19 +68,19 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "836e350b-e55f-48aa-bbc1-ddc17de565f2",
+        "receiptId": "545f151a-57b5-420b-b385-c470114689d8",
         "ok": true,
         "command": "deliver",
         "type": "architecture",
         "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\11-organizational-ownership-hosting\\organizational-ownership-and-hosting.json",
         "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\11-organizational-ownership-hosting\\organizational-ownership-and-hosting.html",
         "specification": {
-          "sha256": "eb16938da117656f32788c325dc9dda95ffaef896c65e92090430fabc3913991",
-          "bytes": 9574
+          "sha256": "dac72b7fc29c94c72ff39a8a9c8f8ce92e0562e766268cfd78b45c247db35ad7",
+          "bytes": 9700
         },
         "artifact": {
-          "sha256": "f47f5847cf02b501f1534c4cb0677f528e442eccccd46f8bf8f7c92882de176c",
-          "bytes": 983440
+          "sha256": "12d5f94b45c78ee7dd3e822349f0768317cb9b3e01e322676a62e233824390cd",
+          "bytes": 990319
         },
         "validation": {
           "checksPassed": 9,
@@ -89,6 +89,11 @@
           "compositionStatus": "pass",
           "errors": 0,
           "warnings": 0
+        },
+        "updateNotice": {
+          "embedded": true,
+          "installedVersion": "3.3.4",
+          "availableVersion": "3.3.5"
         },
         "update": {
           "status": "unavailable",
@@ -106,7 +111,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 660,
+      "durationMs": 509,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -118,8 +123,8 @@
         "ok": true,
         "file": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\11-organizational-ownership-hosting\\organizational-ownership-and-hosting.html",
         "artifact": {
-          "sha256": "f47f5847cf02b501f1534c4cb0677f528e442eccccd46f8bf8f7c92882de176c",
-          "bytes": 983440
+          "sha256": "12d5f94b45c78ee7dd3e822349f0768317cb9b3e01e322676a62e233824390cd",
+          "bytes": 990319
         },
         "checks": [
           {
@@ -453,13 +458,13 @@
           ]
         },
         "provenance": "current",
-        "deliveryReceiptId": "836e350b-e55f-48aa-bbc1-ddc17de565f2"
+        "deliveryReceiptId": "545f151a-57b5-420b-b385-c470114689d8"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 6948,
+      "durationMs": 4405,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -479,11 +484,11 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "836e350b-e55f-48aa-bbc1-ddc17de565f2",
+        "deliveryReceiptId": "545f151a-57b5-420b-b385-c470114689d8",
         "artifact": {
           "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\11-organizational-ownership-hosting\\organizational-ownership-and-hosting.html",
-          "sha256": "f47f5847cf02b501f1534c4cb0677f528e442eccccd46f8bf8f7c92882de176c",
-          "bytes": 983440
+          "sha256": "12d5f94b45c78ee7dd3e822349f0768317cb9b3e01e322676a62e233824390cd",
+          "bytes": 990319
         },
         "state": {
           "detail": "read",
@@ -1182,16 +1187,19 @@
     "browserCheckReceipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\11\\organizational-ownership-and-hosting.browser-check.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-05T04:56:18.562Z",
-  "durationMs": 15338,
+  "finishedAt": "2026-12-07T22:02:11.483Z",
+  "durationMs": 9476,
   "update": {
-    "status": "current",
+    "status": "update_available",
     "installedVersion": "3.3.4",
-    "availableVersion": "3.3.4",
-    "releaseNotes": null,
-    "checkedAt": "2026-12-04T17:41:55.051Z",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-07T05:55:12.077Z",
     "source": "cache",
-    "noticeRequired": false,
-    "noticeText": null
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-07T05:55:12.077Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
   }
 }

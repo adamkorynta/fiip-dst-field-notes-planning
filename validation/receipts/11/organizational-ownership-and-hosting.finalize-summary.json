@@ -7,13 +7,13 @@
   "quality": "showcase",
   "specification": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\11-organizational-ownership-hosting\\organizational-ownership-and-hosting.json",
-    "sha256": "eb16938da117656f32788c325dc9dda95ffaef896c65e92090430fabc3913991",
-    "bytes": 9574
+    "sha256": "dac72b7fc29c94c72ff39a8a9c8f8ce92e0562e766268cfd78b45c247db35ad7",
+    "bytes": 9700
   },
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\11-organizational-ownership-hosting\\organizational-ownership-and-hosting.html",
-    "sha256": "f47f5847cf02b501f1534c4cb0677f528e442eccccd46f8bf8f7c92882de176c",
-    "bytes": 983440
+    "sha256": "12d5f94b45c78ee7dd3e822349f0768317cb9b3e01e322676a62e233824390cd",
+    "bytes": 990319
   },
   "gates": {
     "validate": "pass",
@@ -33,17 +33,20 @@
     "browserCheckReceipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\11\\organizational-ownership-and-hosting.browser-check.json"
   },
   "update": {
-    "status": "current",
+    "status": "update_available",
     "installedVersion": "3.3.4",
-    "availableVersion": "3.3.4",
-    "releaseNotes": null,
-    "checkedAt": "2026-12-04T17:41:55.051Z",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-07T05:55:12.077Z",
     "source": "cache",
-    "noticeRequired": false,
-    "noticeText": null
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-07T05:55:12.077Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
   },
   "visualReview": "not-requested",
-  "durationMs": 15338,
+  "durationMs": 9476,
   "browserCheck": {
     "requested": true,
     "ran": true

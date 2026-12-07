@@ -7,13 +7,13 @@
   "quality": "showcase",
   "specification": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\01-system-context\\system-context.json",
-    "sha256": "45aea633c9cde491d54c056cc45d90c0fd847518e16071a791721e8dd0a50cc8",
-    "bytes": 7997
+    "sha256": "ec3be0e30bdbb3d3087acfedd111b5cf601178a72199edd3521ee5c9c53dafda",
+    "bytes": 8108
   },
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\01-system-context\\system-context.html",
-    "sha256": "aa4f44efc27792b0db8504e1c967151e223c762feb83470d75e204ebebb2fb06",
-    "bytes": 967961
+    "sha256": "0aeb22c538f06edb2b39bdb3de36c6db1e14171084a8600542eadb4ebc1d8efb",
+    "bytes": 974815
   },
   "gates": {
     "validate": "pass",
@@ -33,17 +33,20 @@
     "browserCheckReceipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\01\\system-context.browser-check.json"
   },
   "update": {
-    "status": "current",
+    "status": "update_available",
     "installedVersion": "3.3.4",
-    "availableVersion": "3.3.4",
-    "releaseNotes": null,
-    "checkedAt": "2026-12-04T17:41:55.051Z",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-07T05:55:12.077Z",
     "source": "cache",
-    "noticeRequired": false,
-    "noticeText": null
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-07T05:55:12.077Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
   },
   "visualReview": "not-requested",
-  "durationMs": 7993,
+  "durationMs": 8204,
   "browserCheck": {
     "requested": true,
     "ran": true

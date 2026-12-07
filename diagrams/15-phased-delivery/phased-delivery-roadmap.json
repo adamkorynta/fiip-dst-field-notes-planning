@@ -1,0 +1,288 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "FIIP DST — Phased Delivery Roadmap",
+  "subtitle": "Proposed. Region by region; each phase split into development and maintenance; each region targeted production ready by April 15.",
+  "output": "phased-delivery-roadmap.html",
+  "animation": "trace",
+  "quality_profile": "showcase",
+  "visual_preset": "blueprint",
+  "legend": {
+   "mode": "auto",
+   "entries": {
+    "backend": {
+     "label": "Development or maintenance"
+    },
+    "security": {
+     "label": "April 15 production-ready target"
+    },
+    "external": {
+     "label": "Phase 1 proposal"
+    }
+   }
+  }
+ },
+ "lanes": [
+  {
+   "id": "prop",
+   "label": "Phase 1 — proposal"
+  },
+  {
+   "id": "dev",
+   "label": "Development"
+  },
+  {
+   "id": "ready",
+   "label": "Production-ready target"
+  },
+  {
+   "id": "maint",
+   "label": "Maintenance"
+  }
+ ],
+ "mainPath": [
+  "prop",
+  "d_ms",
+  "d_mn",
+  "d_jo",
+  "d_lb"
+ ],
+ "nodes": [
+  {
+   "id": "prop",
+   "lane": "prop",
+   "col": 0,
+   "type": "external",
+   "icon": "briefcase",
+   "label": "Phase 1: Proposal",
+   "sublabel": "portfolio + field trip",
+   "explanation": "Phase 1 is putting together the proposal: this architecture portfolio, the landing page and diagrams, and the field trip. Proposed delivery approach (P-18); not agreed with FIIP."
+  },
+  {
+   "id": "d_ms",
+   "lane": "dev",
+   "col": 1,
+   "type": "backend",
+   "label": "Phase 2: Mission South",
+   "sublabel": "build DST, first region",
+   "explanation": "Phase 2 development: build the DST with support for the Mission South region. Which features are shared foundation and which are regional configuration is open (D-31); the modeled network extent for the region is open (D-30)."
+  },
+  {
+   "id": "r_ms",
+   "lane": "ready",
+   "col": 1,
+   "type": "security",
+   "icon": "flag",
+   "tag": "Apr 15",
+   "label": "Production ready",
+   "sublabel": "Mission South · start of season",
+   "width": 220,
+   "explanation": "Target: Mission South is production ready for the start of its season (April 15). The calendar year and the acceptance criteria (readiness criteria in diagram 12) are open (D-32). BIA production hosting is not approved (D-01)."
+  },
+  {
+   "id": "m_ms",
+   "lane": "maint",
+   "col": 1,
+   "type": "backend",
+   "icon": "clock",
+   "label": "Mission South maintenance",
+   "sublabel": "terms TBD",
+   "explanation": "Maintenance for the Mission South region after delivery. Who maintains it, for how long, and whether it continues while later regions are developed are open (D-24, D-32)."
+  },
+  {
+   "id": "d_mn",
+   "lane": "dev",
+   "col": 2,
+   "type": "backend",
+   "label": "Phase 3: Mission North",
+   "sublabel": "add region",
+   "explanation": "Phase 3 development: add the Mission North region to the DST. Region-specific reference data, topology and rules are configured for it (extent: D-30; feature allocation: D-31)."
+  },
+  {
+   "id": "r_mn",
+   "lane": "ready",
+   "col": 2,
+   "type": "security",
+   "icon": "flag",
+   "tag": "Apr 15",
+   "label": "Production ready",
+   "sublabel": "Mission North · start of season",
+   "width": 220,
+   "explanation": "Target: Mission North is production ready for the start of its season (April 15). The calendar year and the acceptance criteria (readiness criteria in diagram 12) are open (D-32). BIA production hosting is not approved (D-01)."
+  },
+  {
+   "id": "m_mn",
+   "lane": "maint",
+   "col": 2,
+   "type": "backend",
+   "icon": "clock",
+   "label": "Mission North maintenance",
+   "sublabel": "terms TBD",
+   "explanation": "Maintenance for the Mission North region after delivery. Who maintains it, for how long, and whether it continues while later regions are developed are open (D-24, D-32)."
+  },
+  {
+   "id": "d_jo",
+   "lane": "dev",
+   "col": 3,
+   "type": "backend",
+   "label": "Phase 4: Jocko",
+   "sublabel": "add region",
+   "explanation": "Phase 4 development: add the Jocko region to the DST. Region-specific reference data, topology and rules are configured for it (extent: D-30; feature allocation: D-31)."
+  },
+  {
+   "id": "r_jo",
+   "lane": "ready",
+   "col": 3,
+   "type": "security",
+   "icon": "flag",
+   "tag": "Apr 15",
+   "label": "Production ready",
+   "sublabel": "Jocko · start of season",
+   "width": 220,
+   "explanation": "Target: Jocko is production ready for the start of its season (April 15). The calendar year and the acceptance criteria (readiness criteria in diagram 12) are open (D-32). BIA production hosting is not approved (D-01)."
+  },
+  {
+   "id": "m_jo",
+   "lane": "maint",
+   "col": 3,
+   "type": "backend",
+   "icon": "clock",
+   "label": "Jocko maintenance",
+   "sublabel": "terms TBD",
+   "explanation": "Maintenance for the Jocko region after delivery. Who maintains it, for how long, and whether it continues while later regions are developed are open (D-24, D-32)."
+  },
+  {
+   "id": "d_lb",
+   "lane": "dev",
+   "col": 4,
+   "type": "backend",
+   "label": "Phase 5: Little Bitterroot",
+   "sublabel": "add region",
+   "explanation": "Phase 5 development: add the Little Bitterroot region to the DST. Region-specific reference data, topology and rules are configured for it (extent: D-30; feature allocation: D-31)."
+  },
+  {
+   "id": "r_lb",
+   "lane": "ready",
+   "col": 4,
+   "type": "security",
+   "icon": "flag",
+   "tag": "Apr 15",
+   "label": "Production ready",
+   "sublabel": "Little Bitterroot · start of season",
+   "width": 220,
+   "explanation": "Target: Little Bitterroot is production ready for the start of its season (April 15). The calendar year and the acceptance criteria (readiness criteria in diagram 12) are open (D-32). BIA production hosting is not approved (D-01)."
+  },
+  {
+   "id": "m_lb",
+   "lane": "maint",
+   "col": 4,
+   "type": "backend",
+   "icon": "clock",
+   "label": "Little Bitterroot maintenance",
+   "sublabel": "terms TBD",
+   "explanation": "Maintenance for the Little Bitterroot region after delivery. Who maintains it, for how long, and whether it continues while later regions are developed are open (D-24, D-32)."
+  }
+ ],
+ "edges": [
+  {
+   "id": "prop-d_ms",
+   "from": "prop",
+   "to": "d_ms",
+   "variant": "emphasis",
+   "label": "then"
+  },
+  {
+   "id": "d_ms-r_ms",
+   "from": "d_ms",
+   "to": "r_ms",
+   "label": "target"
+  },
+  {
+   "id": "r_ms-m_ms",
+   "from": "r_ms",
+   "to": "m_ms",
+   "label": "in service"
+  },
+  {
+   "id": "d_ms-d_mn",
+   "from": "d_ms",
+   "to": "d_mn",
+   "variant": "emphasis",
+   "label": "next phase"
+  },
+  {
+   "id": "d_mn-r_mn",
+   "from": "d_mn",
+   "to": "r_mn",
+   "label": "target"
+  },
+  {
+   "id": "r_mn-m_mn",
+   "from": "r_mn",
+   "to": "m_mn",
+   "label": "in service"
+  },
+  {
+   "id": "d_mn-d_jo",
+   "from": "d_mn",
+   "to": "d_jo",
+   "variant": "emphasis",
+   "label": "next phase"
+  },
+  {
+   "id": "d_jo-r_jo",
+   "from": "d_jo",
+   "to": "r_jo",
+   "label": "target"
+  },
+  {
+   "id": "r_jo-m_jo",
+   "from": "r_jo",
+   "to": "m_jo",
+   "label": "in service"
+  },
+  {
+   "id": "d_jo-d_lb",
+   "from": "d_jo",
+   "to": "d_lb",
+   "variant": "emphasis",
+   "label": "next phase"
+  },
+  {
+   "id": "d_lb-r_lb",
+   "from": "d_lb",
+   "to": "r_lb",
+   "label": "target"
+  },
+  {
+   "id": "r_lb-m_lb",
+   "from": "r_lb",
+   "to": "m_lb",
+   "label": "in service"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Scope",
+   "items": [
+    "Proposed phased delivery (P-18), planned by GEI and not yet agreed with FIIP",
+    "Phase 2 Mission South, Phase 3 Mission North, Phase 4 Jocko, Phase 5 Little Bitterroot",
+    "Each phase has development and maintenance; each added region targets production ready by April 15, the start of its season",
+    "Test and production stay separate; release artifacts are promoted (diagram 12)"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Open items",
+   "items": [
+    "D-01 BIA production hosting not approved",
+    "D-24 Long-term maintenance responsibility",
+    "D-30 Modeled network extent for each regional phase",
+    "D-31 Feature allocation to regional phases",
+    "D-32 Calendar year of each April 15 target; what production ready requires; maintenance terms"
+   ]
+  }
+ ]
+}

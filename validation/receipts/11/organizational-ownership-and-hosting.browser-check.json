@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "836e350b-e55f-48aa-bbc1-ddc17de565f2",
+  "deliveryReceiptId": "545f151a-57b5-420b-b385-c470114689d8",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\11-organizational-ownership-hosting\\organizational-ownership-and-hosting.html",
-    "sha256": "f47f5847cf02b501f1534c4cb0677f528e442eccccd46f8bf8f7c92882de176c",
-    "bytes": 983440
+    "sha256": "12d5f94b45c78ee7dd3e822349f0768317cb9b3e01e322676a62e233824390cd",
+    "bytes": 990319
   },
   "state": {
     "detail": "read",

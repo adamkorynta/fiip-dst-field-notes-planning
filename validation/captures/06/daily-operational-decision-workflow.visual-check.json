@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "pending",
   "provenance": "current",
-  "deliveryReceiptId": "a1e41c4b-f025-4443-99c8-605f90558a51",
+  "deliveryReceiptId": "432d8ae3-b9e7-485f-b00c-e00af3cc1274",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\06-daily-decision-workflow\\daily-operational-decision-workflow.html",
-    "sha256": "7f1bcb55a4e4a20d8af7c967717694f0c49a560b8648b52a2a05b8ce1b8fcb9d",
-    "bytes": 973117
+    "sha256": "0339673265644771818c3db4f291eb40ff96776d5823eadbe472b5a055012f40",
+    "bytes": 973126
   },
   "state": {
     "detail": "read",
@@ -2138,23 +2138,23 @@
         "file": "daily-operational-decision-workflow.visual-check.html"
       },
       {
-        "sha256": "229276c64a6d4fb7d9bd6442f19c651cf152a69ce0ed91806e0d789096c0f1e8",
-        "bytes": 244069,
+        "sha256": "ea29d14c95d63d033682a5a665c9c0b9b5adfd1e4243fda699d4627a240d6462",
+        "bytes": 243533,
         "file": "daily-operational-decision-workflow.visual-check.1440x900.light.png"
       },
       {
-        "sha256": "9eeafae295dc653155ea7d1dca095228e67b2c73bdb9b47784c85b8e1928b0f3",
-        "bytes": 239414,
+        "sha256": "bb53b56e5201b07a97b4373584e7ce42f7e671a84c63607e59c263063873b5d6",
+        "bytes": 238986,
         "file": "daily-operational-decision-workflow.visual-check.1440x900.dark.png"
       },
       {
-        "sha256": "4f98c68f0a25c59484fb410533075cc766c0f6ce36f1ca03e6791f9e5082acd9",
-        "bytes": 236258,
+        "sha256": "22d7073c80a8edc22d2af4dd7236ff787e53e256f5d6d5d6d17bbc5f27d93f7e",
+        "bytes": 236580,
         "file": "daily-operational-decision-workflow.visual-check.2048x1320.light.png"
       },
       {
-        "sha256": "374c3a772dc23116ea56c2e19867c956098be1d0075d5e4895bf2a8deb9c058b",
-        "bytes": 232105,
+        "sha256": "377bfe1e44960b67abc2e90ef2497b1a2aa1597647d112c4652a9051282ca5e3",
+        "bytes": 232467,
         "file": "daily-operational-decision-workflow.visual-check.2048x1320.dark.png"
       }
     ]

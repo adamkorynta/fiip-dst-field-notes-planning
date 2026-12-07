@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "dc137a3e-f1b6-4a8b-8d7f-1a56a935c8aa",
+  "receiptId": "5de9ad81-5598-4f4e-9014-144fb1faacbf",
   "status": "current",
   "command": "deliver",
   "type": "dataflow",
   "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\08-historical-data-provenance\\historical-decision-provenance.json",
   "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\08-historical-data-provenance\\historical-decision-provenance.html",
   "specification": {
-    "sha256": "627349d8d045b17a0aa48d5552faa8fe13a1760c931087a9f6d52e1772899d08",
-    "bytes": 14850
+    "sha256": "b242fea77e6e2004d453fc54d21c563d6686f3306c218dfb4a5b832e08c2a663",
+    "bytes": 14852
   },
   "artifact": {
-    "sha256": "41146528610502753b6c0b142e761c8b029c1223e46bc77edf8b67d1a82106d5",
-    "bytes": 981470
+    "sha256": "7e469f20b2bb5dd47021249c2f783051948b41ff90af490e8bdf0fa74ddf67cd",
+    "bytes": 988203
   }
 }

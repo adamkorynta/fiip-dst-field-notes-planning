@@ -1,6 +1,6 @@
 # FIIP DST field-trip notes — processed
 
-Combined, de-duplicated and organized by theme from two sets of raw notes taken during the FIIP field trip, 2026-12-01 to 2026-12-03 (Montana). These are **what we heard and saw**, not confirmed requirements: nothing here changes the architecture until it is promoted into [architecture-reference.md](../architecture-reference.md).
+Combined, de-duplicated and organized by theme from raw notes taken during the FIIP field trip, 2026-12-01 to 2026-12-03 (Montana). These are **what we heard and saw**, not confirmed requirements: nothing here changes the architecture until it is promoted into [architecture-reference.md](../architecture-reference.md).
 
 ## How to read this document
 
@@ -8,9 +8,12 @@ Combined, de-duplicated and organized by theme from two sets of raw notes taken 
 |---|---|
 | **A** | Adam Korynta, Teams notes-to-self: [adam-teams-notes-2026-12-01_to_03.md](raw/adam-teams-notes-2026-12-01_to_03.md) |
 | **B** | Bryan Thoreson, reMarkable handwriting: [converted text](raw/bryan-thoreson-remarkable-CSKT-converted-text.md) and [handwritten PDF](raw/bryan-thoreson-remarkable-CSKT-handwritten.pdf) |
-| **C** | Adam Korynta, outcomes of the Wednesday meeting on the 2026-11-16 data-call questions, relayed in chat (no raw file) |
+| **C** | Caleb DeChant (GEI colleague who also attended), notes for the same days plus clarifications added 2026-12-07: [raw notes](raw/dechant-raw-notes-2026-12-01_to_03.md) and [reconciling items](raw/dechant-reconciling-items.md). Each reconciling item says whether it adds to or corrects the earlier combined notes |
+| **D** | Adam Korynta, outcomes of the Wednesday meeting on the 2026-11-16 data-call questions, relayed in chat (no raw file) |
+| **E** | Peter Morris (GEI), meeting report for the 2026-12-02 IT data call with CSKT (Elijah Cahoon, Cody Goklish, Brian Hogenson): [converted text](raw/peter-morris-2026-12-02-it-data-call-report.md) and [original Word document](raw/peter-morris-2026-12-02-it-data-call-report.docx) |
+| **F** | Peter Morris (GEI), meeting report for the 2026-12-03 Data Call 2 with BIA (Craig Eller, Riley Berry) on demand and Water Ticketing: [converted text](raw/peter-morris-2026-12-03-data-call-2-report.md) and [original Word document](raw/peter-morris-2026-12-03-data-call-2-report.docx) |
 
-- Items tagged **A, B** were captured independently by both note-takers. Items with one tag come from one source only.
+- Items tagged **A, B** (or with **C**) were captured independently by more than one note-taker. Items with one tag come from one source only.
 - **B is machine-converted handwriting and is heavily garbled.** B items are used only where the converted text is legible and consistent with A or with other B passages. Numbers or units that could not be read reliably are marked *(unit unclear)* or left out. Check the handwritten PDF before relying on any B-only number.
 - Terms follow [architecture-reference.md](../architecture-reference.md) §9. Where a note names something the reference does not yet define, it is flagged "not in the reference".
 - Names are as typed or as read from handwriting; spellings are not verified.
@@ -42,8 +45,8 @@ Combined, de-duplicated and organized by theme from two sets of raw notes taken 
 | Day | What the notes show |
 |---|---|
 | Tue 2026-12-01 | Kickoff and introductions. FIIP/BIA staff walk through a typical operating season, instream flows, reservoirs, quota and RDAs, pumping, canals and the reservoir-fill spreadsheet. A: Nick opens with the AQUARIUS screen. |
-| Wed 2026-12-02 | Field trip, starting at Tabor dam (A). Discussion of target reservoir levels, the DC pool decision point, Post Creek, Crow Creek pumps and secretarial ditches (B). Data-management session on the AQUARIUS web portal, QA/QC and site setup (B). Notes on measurements work by ITRC at Cal Poly (A). Meeting reviewing the 2026-11-16 data-call questions (C; see [6.5](#65-data-call-question-review-wednesday-2026-12-02)). |
-| Thu 2026-12-03 | Walk-through of recorded operations meetings: a flood-event day and a normal day (A, B). Separate session with BIA staff on demand and Water Ticketing (A, B). Hosting discussion; IT time scheduled after lunch (A). Reservoir-capacity and BiOp details (A, B). |
+| Wed 2026-12-02 | Field trip, starting at Tabor dam (A). Discussion of target reservoir levels, the DC pool decision point, Post Creek, Crow Creek pumps and secretarial ditches (B). Data-management session on the AQUARIUS web portal, QA/QC and site setup (B). Notes on measurements work by ITRC at Cal Poly (A). Meeting reviewing the 2026-11-16 data-call questions (D; see [6.5](#65-data-call-question-review-wednesday-2026-12-02)). The IT data call with CSKT is also reported in E (see [6.7](#67-it-data-call-with-cskt-wednesday-2026-12-02-e)). |
+| Thu 2026-12-03 | Walk-through of recorded operations meetings: a flood-event day and a normal day (A, B). Separate session with BIA staff on demand and Water Ticketing (A, B). Hosting discussion; IT time scheduled after lunch (A). Reservoir-capacity and BiOp details (A, B). The BIA demand and Water Ticketing session ("Data Call 2") is also reported in F (see [6.8](#68-data-call-2-with-bia-demand-and-water-ticketing-thursday-2026-12-03-f)). |
 
 Day assignments are reconstructed from note timestamps and date headings, not from an agenda.
 
@@ -56,13 +59,14 @@ Roster read from Bryan's photo of the handwritten attendee list ([IMG_7731.jpg](
 | Bryan Thoreson | GEI | Project manager for the DST project; Senior Agricultural Engineer (from his email signature) |
 | Adam Korynta | GEI | Software developer tech lead for the DST project |
 | Ginger Gillin | GEI | Project consultant; Env. Sci. (as handwritten on the roster) |
-| Caleb | GEI | Assistant project manager and engineering lead (surname not recorded; named in B as part of the GEI team) |
+| Caleb DeChant | GEI | Assistant project manager and engineering lead (named in B as part of the GEI team; author of source C) |
 | Brian Hogenson | CSKT | Member of the CITT (Compact Implementation Technical Team); contract manager. Contact for data and reservoir-capacity records (A, B) |
 | Casey Ryan | CSKT | |
-| Seth (surname read as "Makeplace") | CSKT | Contact for modernization efforts (A). Holds a lot of institutional knowledge |
+| Seth Makepeace (C corrects the earlier reading "Makeplace") | CSKT | Contact for modernization efforts (A). Holds a lot of institutional knowledge |
 | Matt Shaughnessy | CSKT | GIS Analyst |
 | Liz Dempsey | CSKT | I&E Program Manager |
 | Shane Hendrickson | CSKT | Water Management and Planning. Showed strong interest in the DST; holds a lot of institutional knowledge |
+| Peter Morris | GEI | Attended the 2026-12-02 IT data call with CSKT and the 2026-12-03 Data Call 2 with BIA; wrote meeting reports E and F. Not on the handwritten roster |
 | Elijah Cahoon, Cody Goklish | CSKT | Technical contacts at CSKT for AQUARIUS; expected to be instrumental in the AQUARIUS API integration. Data management (B); questions to be forwarded to Elijah (A) |
 | Sam Gabrielson | MSU Extension | New to the team; worth keeping involved but not a lead. Launching an efficiency effort through MSU Extension (A) |
 | Pat Lauridson | DNRC | CSKT Compact Coordinator |
@@ -70,10 +74,10 @@ Roster read from Bryan's photo of the handwritten attendee list ([IMG_7731.jpg](
 | Nick Belcourt | FIIP-BIA | Acting Project Manager; member of the CITT. Primary user of the tool: works with the water masters to give decisions to the ISOs |
 | Gordon Wind | FIIP-BIA | Contract Engineer (B: needs water delivered on a schedule) |
 | Jon Monasmith | FIIP-BIA | Senior Hydrologist. Appears to be actively trying to take workload off Nick (Adam's observation) |
-| Koshon LaCounte, Brian Healy | FIIP | Water masters |
-| Martin | Not stated | Not a water master. The notes say he would receive new orders and update the DST (A); role to be confirmed. Appears to be actively trying to take workload off Nick (Adam's observation) |
+| Koshon LaCounte, Brian Healy | FIIP | Water masters. C: Brian Healy is an operator with a smaller role in the meetings, helping on the site visits and as a technical reference for travel times and canal conveyance |
+| Martin | Not stated | Not a water master. The notes say he would receive new orders and update the DST (A); role to be confirmed. C does not recall who he was; Bryan's handwritten notes may give a surname, read as "Martin Oakland", next to "water management scenarios" (C, unverified). Appears to be actively trying to take workload off Nick (Adam's observation) |
 | Dan Lozar | BIA | Member of the CITT. Lead for BIA initiatives; first-level contact, along with Craig Eller and Riley Berry |
-| Craig Eller, Riley Berry | BIA | Technical integration contacts for the Water Ticketing system and likely the GIS database. Demand and Water Ticketing session; Craig Eller can host the web app on BIA infrastructure (A, B) |
+| Craig Eller, Riley Berry | BIA | Technical integration contacts for the Water Ticketing system and likely the GIS database. Demand and Water Ticketing session; Craig Eller can host the web app on BIA infrastructure (A, B); C heard likely BIA's AWS |
 
 ## 3. Operating context
 
@@ -87,6 +91,8 @@ Roster read from Bryan's photo of the handwritten attendee list ([IMG_7731.jpg](
 - Nick asked how the DST plays into the weekend (open question). **(A)**
 - Travel times differ with conditions. Examples noted: about 14 hours from the North Fork diversion to the Pablo drop at higher flows; about 6 hours from A canal to Post and Pablo, so changes at A canal are made early in the day. After a decision, someone is sent out (perhaps 6 hours later) and the effect downstream may take two days. **(A, B)**
 - FIIP requires about 48 hours notice for a turn-on. **(A, B)**
+- Crops are mainly pasture and hay for livestock feed, with some grain; row crops such as potatoes were also mentioned. Dry years bring early irrigation to support hay growth. **(C)**
+- Operators need a full day to make flow adjustments that start at Placid and run through the Tabor Feeder. **(C)**
 
 ### 3.2 Season phases
 
@@ -110,7 +116,8 @@ Stock water is no longer a separate phase; it is part of irrigation. Pumping may
 
 - Instream flows are the first thing checked each day. AQUARIUS shows discharge at all gauges; red dots (below instream flow) are the first targets. Some are known issues (natural shortage, private diversions); others need a quick adjustment. **(A, B)**
 - There are **34 MEFs** in the monthly pattern. MEF values are entered manually into AQUARIUS at the top of each month. The web portal had not caught up with the December MEF shift; it holds more up-to-date MEF location points. **(A)**
-- MEFs must be met at all times regardless of year type. TIFs apply only once RDAs are met. Article 4 of the Compact is the rule set. **(A, B)**
+- MEFs must be met regardless of year type, with one stipulation: **C** heard that an MEF need not be met when natural flow cannot support it (this corrects the earlier "at all times" reading). How natural flow is calculated is unconfirmed; C's working assumption is inflow to Mission Reservoir for Mission Creek and inflow to McDonald Reservoir for Post Creek. The priority order heard was MEF, then RDA, then TIF. TIFs apply only once RDAs are met. Article 4 of the Compact is the rule set. **(A, B, C)**
+- **MEF18** is also affected by secretarial demand that FIIP does not order or know about, so it can be missed even when FIIP has allocated enough flow on Mission Creek. The DST should flag when this is the likely cause: the water balance says the MEF should be met but it is not. **(C)**
 - Instream flows are not meant to draw on storage. The senior water right must be met at all times. **(A, B)**
 - If MEFs are not met at a location not controlled by FIIP, FIIP would make a call. **(A)**
 - **BiOp flows** apply on **three reaches in B** and **five reaches in A**; the two accounts differ and need checking. Listed sites: Middle Fork, North Fork, Jocko, Jocko below the K, Mission. **(A, B)**
@@ -120,6 +127,7 @@ Stock water is no longer a separate phase; it is part of irrigation. Pumping may
   - Post Creek is no longer critical habitat; there is an aspiration to restore trout there. **(A)**
   - BiOp flushing flows at McDonald exceed what the outlet works can pass (350 cfs cited); meeting them can require a full McDonald reservoir and substantial storage. **(A, B)**
   - A site on Jocko labelled S14 (read as "514" in B) has a BiOp flow and does not need to be in the DST. **(A, B)**
+- Flushing flows are targeted every year and run on a 20-day schedule when all parties agree supply can support them. **(C)**
 - Streamflows should mimic the natural hydrograph, avoiding spikes caused by emptying reservoirs. This supports fishery objectives, though it is a lower priority than irrigators. **(A, B)**
 
 ### 4.2 RDAs, quota and water year type
@@ -143,10 +151,13 @@ Stock water is no longer a separate phase; it is part of irrigation. Pumping may
 - Avoid "fill and spill" (it has happened often and diminishes the water supply) and "panic filling" on the ascending limb. Double-peak hydrographs and rain create the biggest technical challenge; manage on the descending limb to avoid spikes. Spring 2026 was a "wild use-case". **(A, B)**
 - Valley reservoirs have lost storage. Water supply varies from 70% to 130% of median. Continuous record exists from 1992 to present but no firm water supply. **(A, B)**
 - Higher reservoirs must not be depleted too far; leave water there late in the season so higher demand (still downstream) is not dried out. After July 1 Jocko is managed very differently; Jocko is connected to Tabor only until the Tabor feed ends. **(A, B)**
+- Filling McDonald and Mission reservoirs at the same time is a concern: it leaves less flexibility to manage floodwater, and a spill in a big storm could exceed channel capacity. **(C)**
 - The system cannot handle emptying both Tabor and Mission at the same time; Lower Crow fills too slowly. Start with Placid and work as the water flows. **(B)**
 - Stagger fills by timing: South Mission runoff comes 3–4 weeks earlier, so focus on Tabor earlier in the year and Mission later. **(A)**
-- Tabor: constant inflow makes it hard not to overflow the Tabor feeder; start taking water out of the feeder if it will go big. There are no spillway restrictions at Tabor, and the spillway reaches the DC pool over a concrete channel. Tabor feeder changes are limited to roughly 40–50 per day *(unit unclear, B)*. Never run water past the spillway; shut down feeder in stages. **(A, B)**
-- Leakage: Lower Jocko leaks through the dam when full (about 50 cfs) and is always slowly depleting; the Middle Fork gage measures this leakage. Leakage from Tabor to Falls Creek also noted. **(A, B)**
+- Tabor: constant inflow makes it hard not to overflow the Tabor feeder; start taking water out of the feeder if it will go big. The spillway reaches the DC pool over a concrete channel. **C corrects an earlier reading of "no spillway restrictions":** Tabor has an earthen spillway that FIIP avoids and uses only in an emergency. Tabor feeder changes are limited to roughly 40–50 per day *(unit unclear, B)*. Never run water past the spillway; shut down feeder in stages. **(A, B)**
+- Leakage: Lower Jocko leaks through the dam when full (about 50 cfs) and is always slowly depleting; the Middle Fork gage measures this leakage. Leakage from Tabor to Falls Creek also noted. **(A, B)** Tabor also has uncontrollable leakage into Dry Creek that depends on reservoir storage; John is working on a leakage-versus-elevation curve. **(C)**
+- Tabor has a complex guide curve: levels are specified at different times of year, including a narrow band in certain periods to support upstream bull trout spawning habitat. A staff gage sits just below the outlet in the canal; it would be entered manually at first, and FIIP is considering an automated gage. **(C)**
+- Mission Reservoir's spillway is damaged, so it is used only in emergencies. C's clarification: this is likely the spillway FIIP avoids, not Tabor's. **(C)**
 - Lower Crow has a discharge restriction (400 cfs, B). Kicking Horse discharge goes into Ninepipes. **(A, B)**
 - Rating curves are not defined at higher flows (not enough points); use change in reservoir elevation instead. Use reservoir elevation changes to infer discharge in lieu of gages. **(A)**
 - Reservoir targets are seasonal target elevations, not a single minimum pool; leakage rate calculations feed these. An alert 2–3 weeks before reaching a target was proposed. **(A)**
@@ -167,9 +178,10 @@ Stock water is no longer a separate phase; it is part of irrigation. Pumping may
 - **Kicking Horse and Ninepipes:** Post A and G are served only from Kicking Horse; Post C and E are heads of decision points; Post B demand at Ninepipes includes Post C, and Post D includes Post E. The notes later propose taking Post D/E and B/C **off** the decision points because the ISO handles them. Leave enough in Kicking Horse for A and G canals. **(A, B)**
 - **Post F** is tailwater; water is pushed to Hillside from Post F. Hillside reservoir and ditch are one decision point; Moiese A is fed by Hillside if available; "lower creek reservoir" (as typed; probably Lower Crow) must be in the Mission South system for the Moiese A decision. Hillside was designed as a buffered reservoir but is not necessarily operated that way. Only certain acres can be served from Hillside. **(A, B)**
 - **Post Creek:** may be run from McDonald; no Mission A water in Post Creek; potential to add Post Creek water to the Pablo feeder. A flume over Post Creek is calculated, diverted from Post Creek to the Pablo feeder. **(A, B)**
-- **Ashley Creek:** untracked contributor (a weir, no good gage; up to 300 cfs sometimes; has overtopped the canal). A gage is being added; a signal at Ashley and flume measurement would help. As flow drops at the flume, the operator needs to know because it affects the South Crow and Pablo feeders. Ashley adds about 8,000 ac-ft and can be added later. Currently manual entry. **(A, B)**
+- **Ashley Creek:** untracked contributor (a weir, no good gage; up to 300 cfs sometimes; has overtopped the canal). A gage is being added; a signal at Ashley and flume measurement would help. As flow drops at the flume, the operator needs to know because it affects the South Crow and Pablo feeders. Ashley adds about 8,000 ac-ft (A, B; **C heard about 5,000 AF**, to confirm) and can be added later. Currently manual entry. **(A, B)**
 - **Other unmetered or manual locations:** Ninepipes outlet, Kicking Horse outlet, Tabor outlet (all manual entry; telemetry requested), Dry Creek, Marsh flumes across the Kicking Horse feeder, two secretarial ditches at McDonald (about 10–12 cfs combined). **(A, B)**
 - **Mission South** contains the information needed for its decisions, including Pablo Reservoir; Pablo feeder decisions affect Mission North, South and Jocko. **(A, B)**
+- **Coleman Coulee** flows from Hillside into Mission Creek; FIIP has tried to manage those flows and the DST should account for them. **(C)**
 - **Pressure pipes** are also outfitted with measurements. There is a capacity issue at the flume. **(A)**
 
 ## 6. Data, tools and processes
@@ -231,7 +243,7 @@ Stock water is no longer a separate phase; it is part of irrigation. Pumping may
 
 ### 6.5 Data-call question review (Wednesday 2026-12-02)
 
-On Wednesday the team met to go through the questions in the *DRAFT FIIP DST: Data Call Action Items, Data Requests, and Questions* document (2026-11-16, follow-up to the 2026-11-12 AQUARIUS call). Outcomes as relayed by Adam **(C)**; the date is inferred as the Wednesday of the trip and not stated in the source. More outcomes may be added as they are relayed.
+On Wednesday the team met to go through the questions in the *DRAFT FIIP DST: Data Call Action Items, Data Requests, and Questions* document (2026-11-16, follow-up to the 2026-11-12 AQUARIUS call). Outcomes as relayed by Adam **(D)**; the date is inferred as the Wednesday of the trip and not stated in the source. Peter Morris's meeting report **(E)** dates the IT data call 2026-12-02 and covers much of the same ground in more detail (see [6.7](#67-it-data-call-with-cskt-wednesday-2026-12-02-e)); it is not stated that D and E describe the same meeting. More outcomes may be added as they are relayed.
 
 - **Test AQUARIUS instance (Q-01, A-03).** There is likely a way to set up a test instance of AQUARIUS for DST development and testing without affecting production systems. Elijah Cahoon (CSKT) will check with the Aquatic Informatics representative. Not yet confirmed.
 - **AQUARIUS workflow diagram (Q-07, D-02).** Elijah is getting a diagram of the AQUARIUS workflow and will send it to GEI. It should inform the reconstructed AQUARIUS functional view.
@@ -248,6 +260,96 @@ On Wednesday the team met to go through the questions in the *DRAFT FIIP DST: Da
 - **Naming (G-11).** The DST should provide naming aliases and resolve names that differ between AQUARIUS and Water Ticketing.
 - **Operating-rule priority.** BiOps and mirroring natural flows are lower-priority operating rules.
 
+### 6.6 Design ideas and data-quality flags from the DeChant notes (C)
+
+- **Display.** FIIP was interested in a teacup diagram for reservoirs. For Mission North, show every reservoir and its storage status, and every MEF point (Mud Creek, Middle Crow, South Crow) with the status of its flow. Also plots of fill date and draw-down date, and color-coded canal percent of capacity.
+- **Model extent.** Go all the way up to Placid Creek for the Tabor Feeder, which also needs Upper and Lower Jocko Reservoirs and the diversions on the Middle Fork and North Fork Jocko. Include Crow Reservoir storage and Crow pump flows. Add Pablo to complete reservoir balancing.
+- **Aliases.** CSKT and FIIP name some locations differently. Display FIIP names and keep the CSKT names available (extends the naming item in [6.5](#65-data-call-question-review-wednesday-2026-12-02)).
+- **Calibration.** Calibrate at multiple flow levels: dry, normal and wet years, using data from 1992 to present. Aggregate canal efficiency of 18-20% was heard; consider letting users override it.
+- **Flow-point types.** Calculated (show the equation, allow override), telemetered (can be wrong, so allow override) and manual (canal flows and tailwater, not measured regularly). Manual and carried-forward values are color coded by time since entry.
+- **Data-quality flags.** Flag input data that is questionable or out of date, and alert when a data point was recently overridden. Overrides are needed for flows pulled from AQUARIUS, flows at ungaged points, and operational (as opposed to design) capacities.
+- MEF18 and secretarial demand are covered in [4.1](#41-instream-flows-mefs-tifs-and-biop) and [6.3](#63-secretarial-ditches).
+
+### 6.7 IT data call with CSKT (Wednesday 2026-12-02) (E)
+
+Source: Peter Morris's meeting report **(E)**. Attendees: Elijah Cahoon, Cody Goklish and Brian Hogenson (CSKT); Peter Morris (GEI). Meeting time not recorded. A follow-up to the 2026-11-12 data call, reviewing GEI's open questions on AQUARIUS data access, telemetry, data quality and how the DST will use CSKT data. Overlaps with [6.5](#65-data-call-question-review-wednesday-2026-12-02) (D); items below are new or add detail.
+
+**People and hosting**
+- Elijah Cahoon is CSKT's data management specialist for AQUARIUS and hydrology. The annual water measurement report to the CITT, first prepared by Cody, has been handed to Elijah.
+- DST hosting is **not yet known**. FIIP has an office that could host it, or BIA could (BIA's regional office is in Portland; Denver was also mentioned). The BIA water-ticketing discussion followed on 2026-12-03 ([6.8](#68-data-call-2-with-bia-demand-and-water-ticketing-thursday-2026-12-03-f)).
+
+**Data access and test environment**
+- CSKT uses AQUARIUS Connect for field data, AQUARIUS Time Series for time series, field measurements and ratings, and the AQUARIUS web portal for display.
+- Provisional data has approval levels and is not all public; CSKT can choose to make it public.
+- The DST would pull its input data through a **read-only API account**. View groups give different groups different levels of access. An AQUARIUS test instance "does or can exist" (D says "likely"; still not confirmed).
+- CSKT is the initial point of contact with Aquatic Informatics; after that GEI can contact them directly.
+
+**Telemetry and processing**
+- Data goes from field stations through NOAA and DADDS to AQUARIUS Connect, which decodes it onto the CSKT on-premises server. Elijah has a flow diagram of this path and will share it. AQUARIUS Time Series does the computations. Ratings are also held on the transmission devices.
+- Whether input data can be **re-run** in AQUARIUS will be checked.
+- The DST will need **provisional data**, because operating decisions are made on the data available at the time. The USGS data import was also discussed.
+- AQUARIUS alerts notify the hydrographer assigned to each stream. The DST could use them; how is to be worked out. The DST could replace FIIP's current dashboards and become the daily driver.
+
+**Data quality and approval**
+- CSKT uses a three-step process: the hydrographer for a stream applies corrections in the field and uploads the measurement; if **drift is greater than 8%** the hydrographer applies a shift, revises the time series to use it and fills gaps; a second person reviews, it returns to the hydrographer for corrections, then goes to a final approver. USGS uses two steps (hydrographer, then final approval).
+- Data starts with grade "undefined"; the hydrographer assigns USGS-style grades such as "fair". A status bar shows approval by timestamp. Gage height is converted to discharge, and daily average, maximum and minimum are computed.
+- Gap filling: linear or logarithmic interpolation, or estimation from adjacent gage records. Past the end of the period of record, the last known good value is repeated. Flashy values are smoothed with a period average. Where sensors are removed over winter, year-round records serve as proxies.
+
+**Canal data, demand and data age**
+- Instantaneous data works for canals. Demand is treated as constant over 24 hours and revised as orders arrive; the last value carries forward until a new one arrives.
+- The DST should show the time of the latest AQUARIUS value for each site and flag sites whose data is older than a set limit, to encourage ditch tenders to enter data manually. Record each change when it is made: a change sets a value that holds until the next change, and regular-interval data can be derived from it.
+- Manual overrides happen daily. **Unclear what happens to an override when the next import arrives**; today it may have to be repeated each day. Weekend (Saturday and Sunday) processing also needs to be addressed. Forecasting will help decisions.
+
+**Locations and system view**
+- AQUARIUS can group locations; five are in Mission South. Some decision points fall outside the groupings.
+- Users want the whole system in one view rather than separate sub-areas, highlighting the objects in one area and fading the others. The daily workflow may follow site type: reservoirs first, then canal demands. Whether the DST will help manage MEF violations was raised.
+
+**Follow-up (E):** Elijah to share the telemetry flow diagram; check whether input data can be re-run; set up read-only API access and a test instance for GEI. Open: how AQUARIUS alerts work with the DST; what happens to manual overrides at the next import; weekend processing; which decision points fall outside the AQUARIUS location groups; whether the DST helps manage MEF violations; DST hosting.
+
+### 6.8 Data Call 2 with BIA: demand and Water Ticketing (Thursday 2026-12-03) (F)
+
+Source: Peter Morris's meeting report **(F)**. Attendees: Craig Eller and Riley Berry (BIA); Peter Morris (GEI); others to confirm. Meeting time not recorded. Purpose: understand the demand and water-ticketing system BIA is developing for FIIP and how its data will reach the DST. Overlaps with the Thursday demand session in A and B ([6.2](#62-water-ordering-and-delivery-accounting)).
+
+**Hosting**
+- The DST website **can be hosted on Amazon AWS** (consistent with C hearing likely BIA's AWS). Production hosting remains proposed and not approved.
+
+**Demand data and access**
+- Topics: how to retrieve demand data; short- versus long-term demand. The ticketing system is a GIS deployment; demand comes over at the canal or heading level as a tabular import.
+- Access is through a **REST service with a headless (service) account**, one record per canal.
+- Demands are ticket based: each ticket is tied to a delivery point and ditch and rolled up to the canal. Python can supply requested and active demand at the canal level, and a **trigger in the data set can signal a change in demand**. The DST would access the data every day and as changes are made.
+- BIA can provide **test demand data**, produced by Python scripting; the format is still to be worked out.
+
+**How water orders work**
+- **Active** ticket: water is being delivered. **Requested** ticket: delivery has not started. A request must be filled within 48 hours and can have a start time; hourly timing is sufficient (a 15-minute schedule was also mentioned).
+- Some ISOs have an iPad and receive calls for water directly. A landowner can also call the main office, which records the request and dispatches it to the ISO. The ISO either enters the request or delivers right away, so the ticket becomes a request or goes active. If water is not available it stays a request.
+- On delivery the ISO fills out a **green sheet**; it is the completed ticket, and the water ticket is updated from it before flowing into the DST. Craig and Riley are designing the new electronic system to capture this.
+- Time is a hard variable. A Colorado example uses four phases (request, scheduled, active, completed); FIIP uses three, without "scheduled". The four-step process and what the DST needs to support scheduling later will be looked at in **year two**.
+- Application views shown: ticket counts and flows by status, a tract list with operators and requested flows, a map, a dashboard (demand, compliance, transfers and losses, infrastructure, flow, storage, weather) and demand by canal.
+
+**Operating decisions on demand**
+- Decisions on demand orders have been left to the ISO, who determines the water need and can shut one delivery down to start another. The need is to know potential demand, negotiate requests to determine what can be met, then do a demand true-up. The DST should show how many orders exist now and how much water is available. Handling of active requests for tomorrow that are on deck is open.
+- Getting all demand tickets into the system will be a challenge and unknown demand has to be accepted. Active demand is known once the green sheet is entered. Without an iPad an ISO cannot report operations, so there is a **gap between an active ticket being created and the physical operation**. An override is needed when record keeping has not caught up. A snapshot will have trouble capturing the changing state of demand.
+
+**Overrides, losses and water balance**
+- Demand is pulled from ticketing; the DST should be able to **override it, recording who and when**.
+- Losses are shown explicitly: the DST shows expected losses per reach, defaulted from the trend of actual losses calculated from real data, and these can be overridden. The DST should support demand adjustments in both directions (gains and losses), project forward from actuals, and compare demands, gains and losses with the water balance between gages.
+
+**Reservoir operations and daily decisions**
+- Reservoir operations do not need ticketing; they are recorded in the DST. All decisions from the Wednesday morning meeting should be recorded in the DST. Each morning operators reconcile the previous day's decisions, then make the day's decisions, starting with reservoirs. The DST should replicate the spreadsheet that was observed. Reservoir levels are carried into the DST. A **15-day marching order** is entered and can be adjusted daily.
+
+**Manual data and tail-end sites**
+- The DST must make available records held in no system, such as DC2. Morning measurements at critical sites are entered before or during the morning meeting; changes are logged. The DST timestamps these entries and **color-codes them by age**, and distinguishes values it queries from values entered by hand (for example DC2 and 6C).
+- The canal **tail end** is critical: operations change based on it. Where unmeasured, the ISO would have to enter it daily (labor-intensive). About **3% could be modeled as an operational loss**. The tail end is checked before demand goes active, by manual measurement or telemetry, which will help refine the operational loss. Critical laterals should have the same option. Tail-end entries are made when an operator is present, not with every change, and vary widely.
+- Ditch-rider practice: check the tail end first. If there is no water there, ask whether there are enough orders, where the water is going, and whether the canal failed. Do not turn the flow up until you know; check the tail end and work up.
+- The DST will have **two types of manually entered sites**. Exact location is not needed; association with the canal is enough, and exact location can be supported as a map layer. Whether operations must be recorded explicitly, or observing them in the data is enough, is open.
+
+**Scope and future work**
+- Demand at the canal heading comes into the DST for the ISO to use in deciding operations. Ditch riders should be trained to use the data; the simpler the interface, the more it will be used.
+- **Turnout detail stays out of the DST.** For example, the 8 people on canal F who ordered water have individual turnout values and a canal total in ticketing, but the DST has only the canal total. A **lateral-level DST** could follow as a separate application depending on the DST, 2 to 3 years after the DST is in operation. Automation is not planned.
+- Questions for the use case: how the DST helps new staff with varying knowledge as conditions change; concern about meeting buyout time constraints; the DST needs to support dynamic operations.
+
+**Follow-up (F):** BIA to provide test demand data and its format. Craig and Riley return to the Program Review and asked to be kept in the loop (contact emails are in the raw report). Open: on-deck requests for tomorrow; the gap between tickets and field operations where ISOs have no iPad; whether operations must be recorded explicitly; which canals and laterals need tail-end sites; scheduled demands in year two; DST hosting.
+
 ## 7. Reference documents received
 
 Sent to Bryan on 2026-12-01 by Maya Rao Singer (DNRC Compact Implementation Program), with Brian Hogenson (CSKT) copied, and forwarded to the project team on 2026-12-06:
@@ -259,7 +361,7 @@ These answer the notes' requests for updated capacity tables and curves. They ar
 
 ## 8. Possible effects on the architecture (not yet applied)
 
-None of this has been added to [architecture-reference.md](../architecture-reference.md) or the diagrams. Each item needs a decision on whether to promote it.
+Rows marked **promoted 2026-12-07** were added to [architecture-reference.md](../architecture-reference.md) as proposed approaches (P-14 to P-17, with open decisions D-28 to D-30) and to diagrams 02 and 05 as explanation text. Other rows have not been applied; each needs a decision on whether to promote it. Earlier promotions (P-08 to P-13) are recorded in the reference and `feature-inventory.md`.
 
 | Observation | Where it may touch the architecture |
 |---|---|
@@ -276,10 +378,27 @@ None of this has been added to [architecture-reference.md](../architecture-refer
 | Alert 2–3 weeks before a reservoir target elevation | Mass balance outputs (05) |
 | Possible test AQUARIUS instance for dev/test, pending Elijah's check with Aquatic Informatics | GEI test environment and AQUARIUS Publish API integration (diagrams 11–13); not confirmed, so nothing to promote yet |
 | AQUARIUS user groups scoped to DST backend queries; new pump SCADA data possibly unpublished until integrated | AQUARIUS Publish API integration and service credentials (diagrams 03, 13); SCADA-to-AQUARIUS path undecided |
-| Naming aliases resolving AQUARIUS vs Water Ticketing names | New concept; not in the reference. Reference data and administration (diagram 02), demand retrieval (04) |
+| Naming aliases resolving AQUARIUS vs Water Ticketing names (and FIIP vs CSKT names, source C) | **Promoted 2026-12-07** as P-15, open decision D-29 |
 | Back-calculated flows with manual-entry fallback; manual losses/spill; values reusable from earlier decision records | Manual entry (C-08), mass balance inputs (05); decision snapshots (06) |
 | No decision log or change-event record exists today | Decision records and annotations (06, 09); D-09 |
 | BiOps and natural-flow mimicry are lower-priority rules | Sequencing of operating rules; no change to the reference |
+| MEF not required when natural flow cannot support it; natural-flow definition unconfirmed | **Promoted 2026-12-07** as P-14, open decision D-28. MEF administration (diagram 02) and mass balance rules (05) |
+| MEF18 flag when secretarial demand is the likely cause of a miss | **Promoted 2026-12-07** as an extension of P-11 and D-27 |
+| Wider extent: Placid Creek, Upper/Lower Jocko, Crow Reservoir and pumps, Pablo; Mission North reservoir and MEF display | **Promoted 2026-12-07** as P-17, open decision D-30 |
+| Data-quality and recent-override flags; overrides for AQUARIUS flows, ungaged flows and operational capacities | **Promoted 2026-12-07** as P-16 (uses D-09, D-10) |
+| Tabor guide curve and storage-dependent leakage; staff gage entered manually | **Promoted 2026-12-07** as an extension of P-08 (D-26); the gage uses manual entry (C-08) |
+| BIA AWS hosting heard from Craig | **Noted 2026-12-07** under P-07 only; deployment technology stays open (D-22) and production hosting is not approved (C-03, D-01) |
+| Read-only AQUARIUS API account, view groups, provisional data needed because decisions use data available at the time (E) | AQUARIUS Publish API integration and service credentials (diagrams 03, 13); whether provisional data and as-of-date state are exposed is unconfirmed (D-03, D-04) |
+| Manual overrides: unclear behavior at next import; weekend processing (E) | Override handling (C-08, diagram 05); may need a stated rule for overrides repeated daily, given synchronization never overwrites active overrides |
+| Per-site data age with stale-data flag; entries color-coded by age; queried versus hand-entered values distinguished (E, F) | Extends P-16 (data-quality and recent-override flags); mass balance inputs (05), decision workflow (06) |
+| DST overrides of demand recording who and when; expected reach losses defaulted from actual loss trend, overridable; gains and losses both ways (F) | Water Ticketing integration (04), mass balance (05), decision records (07); overrides stay separate from synchronized data |
+| Tail-end check and about 3% operational loss; two types of manually entered sites, tied to a canal rather than an exact location (F) | New concept not in the reference; manual entry (C-08), mass balance inputs (05), shared GIS layer (D-12) |
+| Green-sheet completed ticket updates the water ticket before reaching the DST; gap between ticket and physical operation (F) | Water Ticketing integration (04), demand retrieval (P-04, D-07, D-08); snapshot timing in decision records (07) |
+| 15-day marching order for reservoirs entered and adjusted daily (F) | Decision workflow (06); not in the reference |
+| Turnout detail excluded; lateral-level DST as a later separate application; no automation (F) | Scope statement; consistent with the DST never controlling infrastructure; no diagram change |
+| DST website can be hosted on AWS (F); otherwise hosting unknown (E: FIIP office, BIA Portland or Denver) | Hosting and ownership (11 to 13); still proposed and not approved (C-03, D-01, D-22) |
+| Telemetry path: field stations, NOAA and DADDS, AQUARIUS Connect, CSKT on-premises server (E) | AQUARIUS reconstructed functional view (03); Elijah's flow diagram is pending |
+| Whole-system view with one area highlighted and the rest faded; workflow ordered reservoirs first (E) | Tabular, GIS and schematic views share operational state (02, 06) |
 
 ## 9. Open questions and conflicts in the notes
 
@@ -290,3 +409,12 @@ None of this has been added to [architecture-reference.md](../architecture-refer
 - Attributions of several Wednesday statements (field-trip stops) cannot be matched to speakers.
 - Several B passages could not be converted reliably (for example, target levels expressed as percentages of water from Placid and Jocko, and "stay 18k in reservoir"); they are omitted until checked against the PDF.
 - 39 field photos are indexed in [images-index.md](images-index.md); they have no GPS, so they are not tied to the places named in these notes. The one image attachment in A (2026-12-03 20:26Z) was not separately identified.
+- Ashley Creek volume: **A, B** record about 8,000 ac-ft, **C** about 5,000 AF. Peaks of about 300 cfs agree.
+- Whether MEFs must always be met: **A, B** say at all times; **C** heard an exception when natural flow cannot support them. Confirm, and confirm how natural flow is calculated.
+- Which spillway FIIP avoids: **A, B** place an earthen spillway at Tabor; **C** adds that Mission Reservoir's spillway is damaged and is likely the one FIIP avoids using. Both may be true; confirm.
+- "Martin": **C** does not recall who he was; the handwritten PDF may name a surname.
+- AQUARIUS test instance: **D** says one is "likely" possible; **E** says one "does or can exist". Neither is confirmed until Elijah checks with Aquatic Informatics.
+- **D** and **E** both describe a 2026-12-02 data-call meeting with CSKT; whether they are the same meeting is not stated. D's QA/QC summary and E's (hydrographer, second reviewer, final approver) are consistent; E adds the 8% drift rule.
+- Water order phases: **F** says FIIP uses three (request, active, completed) with "scheduled" deferred to year two; earlier notes recorded three, then four with "conveyance". Confirm the canonical list.
+- Hosting: **F** says the DST can be hosted on AWS; **E** says where it will be hosted is not known. Both are consistent with production hosting being unapproved.
+- **E** and **F** are second-hand summaries by one writer; **F** lists attendees as "others to confirm" and neither records a meeting time. Spellings are not verified.

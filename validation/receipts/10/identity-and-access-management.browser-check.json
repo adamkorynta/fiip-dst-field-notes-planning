@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "d1a3f8d5-f834-4ab9-b6cb-af765bed0f34",
+  "deliveryReceiptId": "6bbf5dc0-014e-49a2-80aa-5f931c7411f7",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\10-identity-access-management\\identity-and-access-management.html",
-    "sha256": "9c8464d366d9e507def533ddb3b8ecbb44218338a5ede6b366335abc381537d9",
-    "bytes": 999917
+    "sha256": "e246e090d7ea22fc2e8117b9d3fcc1427bd77c00027298f0e7452408c8e17da1",
+    "bytes": 1006650
   },
   "state": {
     "detail": "read",

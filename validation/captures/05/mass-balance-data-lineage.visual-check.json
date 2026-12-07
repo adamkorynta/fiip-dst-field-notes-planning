@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "pending",
   "provenance": "current",
-  "deliveryReceiptId": "c005e9b9-df17-4b1d-93a0-5aa46a3a7337",
+  "deliveryReceiptId": "5aa490aa-8f7a-42be-b009-293be76070d7",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\05-mass-balance-dataflow\\mass-balance-data-lineage.html",
-    "sha256": "85da0f8bc243856f3a6b0dd4c1f8e6044c30280aa225eae8d3037d1f7b682226",
-    "bytes": 977678
+    "sha256": "f36f3a8dd859612efc060c6c4b3341f7b3f18e4ef72c2cfc9ceb4fd4a11b0309",
+    "bytes": 978477
   },
   "state": {
     "detail": "read",
@@ -906,23 +906,23 @@
         "file": "mass-balance-data-lineage.visual-check.html"
       },
       {
-        "sha256": "fd6462d6949cd167b974f11eeb5cca3cd3054eaba95654c740ddb4ebbd87f2e4",
-        "bytes": 214811,
+        "sha256": "a6fe2fc4a1616d96e5ff8c75026851c607bd07bf15f978838f7e83399168f72b",
+        "bytes": 215095,
         "file": "mass-balance-data-lineage.visual-check.1440x900.light.png"
       },
       {
-        "sha256": "530c25bc33255f60103375e0fd4f76f0f6dc22805515db747fc6626053ffa930",
-        "bytes": 212021,
+        "sha256": "590cac89f06f0f9e50bbc666cc255f92de5c56f8309dc6c03d94b6cadd3e4de6",
+        "bytes": 212444,
         "file": "mass-balance-data-lineage.visual-check.1440x900.dark.png"
       },
       {
-        "sha256": "6653fec1f163c70ecf7346953b1a9bdad664fcbaeb3467db5e600d59092864f7",
-        "bytes": 355616,
+        "sha256": "bbe6e5c1cdd64f1e4dd6c10717e986187898968ab8f612280dba9fa375703c2d",
+        "bytes": 356229,
         "file": "mass-balance-data-lineage.visual-check.2048x1320.light.png"
       },
       {
-        "sha256": "00d3478e9ccb95d4a8d7b7e4dcca4363843cda26096b96950fc378b07f02ed8d",
-        "bytes": 351497,
+        "sha256": "6fbdea10cab4e8615c3f17bcf3095076a060559ebd8952257b28f3643b3f510d",
+        "bytes": 352371,
         "file": "mass-balance-data-lineage.visual-check.2048x1320.dark.png"
       }
     ]

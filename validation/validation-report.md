@@ -8,11 +8,11 @@ This report states only what was actually run. "Reviewed" means the authoring ag
 
 | Result | Count |
 |---|---|
-| Native Archify JSON source + rendered HTML | 14 / 14 |
-| `finalize` (validate → deliver → strict check → real-browser check) passes at the declared profile | 14 / 14 |
-| Strict `check --require-provenance` on the final HTML (13 re-run after last edits; 14 checked at delivery) | 14 / 14 pass, provenance `current` |
-| Automated `visual-check` captures (1440×900 and 2048×1320, light and dark) | 14 / 14 pass |
-| Also pass the stricter **showcase** profile | 5 / 14 (01, 07, 09, 11, 14) |
+| Native Archify JSON source + rendered HTML | 15 / 15 |
+| `finalize` (validate → deliver → strict check → real-browser check) passes at the declared profile | 15 / 15 |
+| Strict `check --require-provenance` on the final HTML (13 re-run after last edits; 14 checked at delivery) | 15 / 15 pass, provenance `current` (01, 02, 05, 11, 12, 13, 14 and 15 re-run on 2026-12-07; the rest earlier) |
+| Automated `visual-check` captures (1440×900 and 2048×1320, light and dark) | 15 / 15 pass |
+| Also pass the stricter **showcase** profile | 6 / 15 (01, 07, 09, 11, 14, 15) |
 | Captures reviewed by the agent | 5 / 13 (02, 04, 08, 11, 13) |
 
 ## 2. Diagram-by-diagram results
@@ -25,7 +25,7 @@ Profile = `meta.quality_profile` in the JSON. All use `visual_preset: blueprint`
 | 02 Logical Application Architecture | architecture | standard | pass | fail | `composition/desktop-readability`: 1620px canvas projects 8.1px text to 4.6px at the 1440px desktop budget |
 | 03 AQUARIUS Functional Architecture | architecture | standard | pass | fail | `composition/desktop-readability`: 1680px canvas, 8.8px → 4.9px |
 | 04 Water Ticketing Integration | sequence | standard | pass | fail | `composition/desktop-readability`: 7px edge text below the desktop budget |
-| 05 Mass Balance Data Flow | dataflow | standard | pass | fail | 17 `composition/label-route-clearance` (numbered labels share route segments) |
+| 05 Water Balance Data Flow | dataflow | standard | pass | fail | 17 `composition/label-route-clearance` (numbered labels share route segments) |
 | 06 Daily Decision Workflow | workflow | standard | pass | fail | 3: two `proper-crossing`, one `arrowhead-collision` |
 | 07 Daily Decision Record Lifecycle | lifecycle | showcase | pass | pass | Advisory: 3 long self-loop detours (`inspect-route-readability`); loops are `revise`, `more`, `append` |
 | 08 Historical Data and Provenance | dataflow | standard | pass | fail | 47 `ambiguous-corridor` / `label-route-clearance` (28-node, 5-column flow) |
@@ -35,6 +35,7 @@ Profile = `meta.quality_profile` in the JSON. All use `visual_preset: blueprint`
 | 12 Development-to-Production Workflow | workflow | standard | pass | fail | `composition/proper-crossing`: two return edges into Development cross |
 | 13 Test and Production Deployment Architecture | architecture | standard | pass | fail | `composition/desktop-readability`: 1740px canvas, 7.8px → 4.2px |
 | 14 Feature Capability Map (added 2026-12-06) | tree | showcase | pass | pass | — (a tall single-column layout of 74 nodes; only its top was inspected) |
+| 15 Phased Delivery Roadmap (added 2026-12-07) | workflow | showcase | pass | pass | — |
 
 The standard-profile diagrams are deliberately dense (up to 36 nodes) and were not re-laid-out to satisfy the showcase width budget; doing so would have meant dropping content or restructuring them. They remain readable through the viewer's zoom and Route/Lens controls.
 
@@ -51,6 +52,7 @@ Receipts: `validation/receipts/NN/<stem>.finalize-summary.json`. Captures: `vali
 - **01 identity provider (2026-12-04).** Sign-in was drawn only to Administration. Edge relabelled "sign-in, all DST views (TBD)" and drawn to Tabular + GIS Views and Administration; the Identity Provider node moved above the DST boundary and gained an explanation (applies to every view; D-02 open: same provider as AQUARIUS / Water Ticketing?). Open-items card updated. A first attempt with four separate edges tangled the layout and was rejected. Re-finalized and re-captured (1440×900 dark inspected). D-02 wording extended in the architecture reference and manifest.
 - **Scope / Open items cards (2026-12-04).** Only 01 and 11 had both cards; 02, 03 and 05 had no cards and the rest used ad-hoc titles (`TBD`, `Unconfirmed`, `Unresolved considerations`). All 13 now start with `Scope` (cyan) and `Open items` (amber, `D-` IDs); superseded cards were merged into them and other cards kept. Manifest `unresolvedDecisions` for 12 and 13 extended to match. All 13 re-finalized (all four gates pass at the declared profile) and re-captured (automated `visual-check` pass); the 2048x1320 light captures of 02 and 13 were inspected and show both cards under the canvas (the capture fold crops most card text; the other 11 were not inspected).
 - **Open decisions page (2026-12-04).** New generated `docs/decisions.html` (linked from the landing page hero and Documentation list) tabulates all 25 D- decisions with description, proposed responder and the diagrams that cite each. `decisionOwners` was added to the manifest; the responders are inferred from C-13 organizational responsibilities, not confirmed. `generate-portfolio.mjs` fails if a decision lacks a responder or a diagram cites an unknown D-ID. Page structure checked from the generated HTML; its styled rendering was not viewed (the browser preview loaded it without the stylesheet).
+- **Phased delivery (2026-12-07).** New diagram 15 (workflow: phases as columns; development, production-ready target and maintenance as rows) first failed validation because a node label was wider than its node ("Little Bitterroot production ready"); shortened the label and widened the node. Its default legend labels were replaced with specific ones. Region names are Mission South (Phase 2) and Mission North (Phase 3), as the project team stated. Scope and Open items cards updated in 01, 02, 05, 11, 12, 13 and 14, and the manifest `unresolvedDecisions` for 02, 05, 11, 12 and 14. D-30 re-scoped; D-31 and D-32 added. All eight were re-finalized (all four gates pass at the declared profile) and re-captured (automated visual-check pass). Looked at: 15 at 1440x900 dark and 2048x1320 light (nodes, edges and legend legible; the Mission South development-to-target edge takes a detour around the Mission North column). Not looked at: the changed cards in 01, 02, 05, 11, 12, 13 and 14, which sit below the capture fold. Unchanged and not re-run: 03, 04, 06, 07, 08, 09, 10 (not region-specific).
 - All affected diagrams were re-finalized after these edits.
 
 ## 4. Rendered output inspection
@@ -77,7 +79,7 @@ Method: extracted all labels, sublabels, explanations and relationship endpoints
 | CSKT contracts for AQUARIUS; Aquatic Informatics develops/hosts; CSKT team does QA/QC | Consistent (01, 03, 11) |
 | BIA develops/hosts Water Ticketing (ArcGIS + Python); demand notification (proposed) → retrieval; queue not authoritative | Consistent (02, 04, 11, 13) |
 | Shared GIS independently consumed; ownership TBD | Consistent (01, 02, 11, 13) |
-| Weather informational, excluded from mass balance | No edge from weather to Mass Balance/resolvers in any diagram (05 states this explicitly) |
+| Weather informational, excluded from water balance | No edge from weather to Water Balance Calculator/resolvers in any diagram (05 states this explicitly) |
 | Overrides separate from synchronized data, never overwritten | Consistent (02, 04, 05, 08) |
 | PDF instructions from finalized decisions | 01 (edge "finalized"), 06, 07, 08, 09 |
 | ISOs implement manually; no direct control of gates/SCADA | 01, 06, 09 state it; no DST→gate edge exists |
@@ -109,6 +111,10 @@ Run: `node scripts/generate-portfolio.mjs --check`.
 
 - Notes-only features promoted (2026-12-06): proposed approaches P-08 to P-13 and decisions D-26, D-27 were added to the reference and manifest; diagrams 02, 04, 05 and 06 gained explanation or message-note text only (no node or layout change) and were re-finalized at standard with fresh receipts and captures; diagram 14 was regenerated and re-finalized at showcase. Only the 02 capture was looked at (2048×1320 light); 04, 05, 06 and 14 have automated checks only. `prioritization-worksheet.md` was added for the 22 originally notes-only features; no stakeholder has completed it.
 
+- Source C promotion (2026-12-07): proposed approaches P-14 to P-17 and decisions D-28 to D-30 were added to the reference and manifest; diagrams 02 and 05 gained explanation text and Open items only (no node or layout change) and were re-finalized at standard (validate, deliver, check and browser-check pass; fresh receipts in `validation/receipts/02` and `05`, captures in `validation/captures/02` and `05`). The 2048×1320 light captures of 02 and 05 were looked at: layout unchanged, no overflow in the diagram area; the Open items cards sit below the fold of those captures and were not visually inspected. Diagram 14 was not regenerated. Perceptual review remains pending.
+
+- Diagram 07 profile correction (2026-12-07): the JSON and receipt declared `standard` while this report and the manifest listed 07 as showcase. `quality_profile` was set to `showcase` and 07 was re-finalized at `--quality showcase` (validate, deliver, check and browser-check pass; fresh receipts in `validation/receipts/07`, captures in `validation/captures/07`). The 2048×1320 light capture was looked at: layout unchanged, no overflow, cards visible. The Open items card text was not changed. Perceptual review remains pending.
+
 ## 7. Documentation verification
 
 - `CLAUDE.md`, `README.md`, `architecture-reference.md`, `portfolio-manifest.json`, `index.html` exist and cross-reference each other with relative links.
@@ -129,3 +135,7 @@ Run: `node scripts/generate-portfolio.mjs --check`.
 ## 9. Housekeeping
 
 Earlier iteration evidence (old captures, receipts, a scaffold script and the partial earlier reference draft) was deleted at the user's request on 2026-12-04; its reference content had been merged into the root `architecture-reference.md`.
+
+## 2026-12-07 — Rename: "Mass Balance API" → "Water Balance Calculator"
+
+Display terminology changed across the reference, feature inventory (F-28), manifest and 10 diagrams (01, 02, 03, 05, 06, 08, 10, 12, 13, 14). Node IDs and the diagram 05 slug are unchanged. Nodes `mb` (02, 05) and `t_mb`/`p_mb` (13) were widened to fit the longer label. All 10 re-finalized (same profiles) and re-captured; native gates passed. Captures for 02, 05 and 13 were viewed (dark, 1440x900, above the fold only); the others were not re-inspected visually.
