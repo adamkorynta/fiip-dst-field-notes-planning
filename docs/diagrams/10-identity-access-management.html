@@ -11,13 +11,13 @@
 </head>
 <body>
 <header class="top">
-  <div class="wrap bar">
+  <div class="wrap wide bar">
     <a class="brand" href="../../index.html"><span class="mark" aria-hidden="true"></span>FIIP DST Architecture</a>
     <nav aria-label="Documentation"><a href="../../index.html">&larr; Portfolio</a><a href="../../index.html#documentation">Documentation</a></nav>
     <button type="button" id="theme" class="icon-btn" aria-label="Toggle light/dark theme">◐</button>
   </div>
 </header>
-<div class="wrap docpage">
+<div class="wrap wide docpage">
   
   <main class="doc">
 <h1 id="10--fiip-dst-identity-and-access-management">10 — FIIP DST Identity and Access Management<a class="anchor" href="#10--fiip-dst-identity-and-access-management" aria-label="Link to this section">#</a></h1><p>Archify <code>architecture</code> diagram (blueprint preset, <code>standard</code> quality profile, Archify 3.3.4). Proposed design; nothing here is confirmed.</p><ul><li><code>identity-and-access-management.json</code> — canonical source</li><li><code>identity-and-access-management.html</code> — standalone interactive output</li></ul><p>Validation: validate, deliver, check and browser-check pass; visual-check captures reviewed at 2048x1320.</p><p>Notes</p><ul><li>The external identity provider is shown as unconfirmed: tenant arrangements, authentication protocol and BIA approval are open (D-02). No shared Microsoft tenant is assumed.</li><li>Interactive path: users, federated assertion (proposed), web application, authenticated session, Application API, then DST-specific authorization (user identity mappings, roles and permissions, audit records).</li><li>Authorization is enforced in the backend for every request; the web application is not an authority (P-02).</li><li>Twelve permission groups are shown in three boundaries: operational, decision finalization (its own boundary), and administrative privileges. Administrative privileges do not confer decision finalization.</li><li>Service path is separate: service authentication and background synchronization use no interactive session, and test and production credentials are separately authorized (P-03, D-04).</li><li>The 8 operational and 3 administrative groups each receive a single &quot;grants&quot; edge from Roles and Permissions, drawn to one node per boundary for legibility; the boundary label states the scope.</li><li>Cards: <code>Scope</code> and <code>Open items</code> (with <code>D-</code> IDs matching the manifest) are the first two cards, as in every diagram (added 2026-12-04).</li></ul>

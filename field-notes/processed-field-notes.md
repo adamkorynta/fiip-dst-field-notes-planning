@@ -8,6 +8,7 @@ Combined, de-duplicated and organized by theme from two sets of raw notes taken 
 |---|---|
 | **A** | Adam Korynta, Teams notes-to-self: [adam-teams-notes-2026-12-01_to_03.md](raw/adam-teams-notes-2026-12-01_to_03.md) |
 | **B** | Bryan Thoreson, reMarkable handwriting: [converted text](raw/bryan-thoreson-remarkable-CSKT-converted-text.md) and [handwritten PDF](raw/bryan-thoreson-remarkable-CSKT-handwritten.pdf) |
+| **C** | Adam Korynta, outcomes of the Wednesday meeting on the 2026-11-16 data-call questions, relayed in chat (no raw file) |
 
 - Items tagged **A, B** were captured independently by both note-takers. Items with one tag come from one source only.
 - **B is machine-converted handwriting and is heavily garbled.** B items are used only where the converted text is legible and consistent with A or with other B passages. Numbers or units that could not be read reliably are marked *(unit unclear)* or left out. Check the handwritten PDF before relying on any B-only number.
@@ -41,7 +42,7 @@ Combined, de-duplicated and organized by theme from two sets of raw notes taken 
 | Day | What the notes show |
 |---|---|
 | Tue 2026-12-01 | Kickoff and introductions. FIIP/BIA staff walk through a typical operating season, instream flows, reservoirs, quota and RDAs, pumping, canals and the reservoir-fill spreadsheet. A: Nick opens with the AQUARIUS screen. |
-| Wed 2026-12-02 | Field trip, starting at Tabor dam (A). Discussion of target reservoir levels, the DC pool decision point, Post Creek, Crow Creek pumps and secretarial ditches (B). Data-management session on the AQUARIUS web portal, QA/QC and site setup (B). Notes on measurements work by ITRC at Cal Poly (A). |
+| Wed 2026-12-02 | Field trip, starting at Tabor dam (A). Discussion of target reservoir levels, the DC pool decision point, Post Creek, Crow Creek pumps and secretarial ditches (B). Data-management session on the AQUARIUS web portal, QA/QC and site setup (B). Notes on measurements work by ITRC at Cal Poly (A). Meeting reviewing the 2026-11-16 data-call questions (C; see [6.5](#65-data-call-question-review-wednesday-2026-12-02)). |
 | Thu 2026-12-03 | Walk-through of recorded operations meetings: a flood-event day and a normal day (A, B). Separate session with BIA staff on demand and Water Ticketing (A, B). Hosting discussion; IT time scheduled after lunch (A). Reservoir-capacity and BiOp details (A, B). |
 
 Day assignments are reconstructed from note timestamps and date headings, not from an agenda.
@@ -228,6 +229,25 @@ Stock water is no longer a separate phase; it is part of irrigation. Pumping may
 - Operations models were judged "too much black box"; efficiency and demand are hard to model (earlier dummy demands needed). Soil recharge and return flows are assumptions to document. **(A)**
 - Turnover has lost institutional knowledge; SOPs are old (2008 manuals); designs do not match as-built. Document the source of every number. **(A)**
 
+### 6.5 Data-call question review (Wednesday 2026-12-02)
+
+On Wednesday the team met to go through the questions in the *DRAFT FIIP DST: Data Call Action Items, Data Requests, and Questions* document (2026-11-16, follow-up to the 2026-11-12 AQUARIUS call). Outcomes as relayed by Adam **(C)**; the date is inferred as the Wednesday of the trip and not stated in the source. More outcomes may be added as they are relayed.
+
+- **Test AQUARIUS instance (Q-01, A-03).** There is likely a way to set up a test instance of AQUARIUS for DST development and testing without affecting production systems. Elijah Cahoon (CSKT) will check with the Aquatic Informatics representative. Not yet confirmed.
+- **AQUARIUS workflow diagram (Q-07, D-02).** Elijah is getting a diagram of the AQUARIUS workflow and will send it to GEI. It should inform the reconstructed AQUARIUS functional view.
+- **Licensing (Q-02).** No known issues with GEI needing an AQUARIUS license.
+- **Access and permissions (Q-03, D-05).** Elijah/Cody can set up AQUARIUS user groups with exact permissions for DST backend queries. Those groups provide access to any needed unpublished data. Notably, SCADA data from the new pumps may be unpublished; the decision and the SCADA-to-AQUARIUS integration are not yet finalized.
+- **Communication (D-08, A-03).** Elijah/Cody will establish a communications pipeline from GEI to Aquatic Informatics. No issues foreseen with GEI communicating with them directly.
+- **QA/QC (Q-13, D-03).** The three-step process is similar to USGS's two-step process, with an additional hydrologist review.
+- **Rating curves (Q-10, D-04).** Rating curves are available through AQUARIUS. Whether shift history and as-of-date expanded curves are available was not reported.
+- **Demand (Q-06, A-02).** Irrigation orders will come from the Water Ticketing system developed by BIA.
+- **Decision logs (D-09).** Operating decisions are not currently captured. They are sometimes on handwritten paper notes; the notable record is the Teams meeting call recordings.
+- **Missing measurements (Q-15).** The DST will try to calculate flows at unmeasured locations by back-calculation. Where that is not feasible, values are entered manually in the DST, and manual values can be filled in from previous decision records.
+- **Change events (G-04).** Headgate, check and reservoir-outlet changes and pump on/off are not recorded as events. The only record is the resulting flow measurements.
+- **Canal losses and spill (G-06).** ISOs usually know losses and spill from diversions; these will be entered manually in the DST.
+- **Naming (G-11).** The DST should provide naming aliases and resolve names that differ between AQUARIUS and Water Ticketing.
+- **Operating-rule priority.** BiOps and mirroring natural flows are lower-priority operating rules.
+
 ## 7. Reference documents received
 
 Sent to Bryan on 2026-12-01 by Maya Rao Singer (DNRC Compact Implementation Program), with Brian Hogenson (CSKT) copied, and forwarded to the project team on 2026-12-06:
@@ -254,6 +274,12 @@ None of this has been added to [architecture-reference.md](../architecture-refer
 | Result shown some hours after a decision | Decision workflow (06), ISO instructions (09) |
 | Turnouts and GIS layer update process | Shared GIS (D-12) |
 | Alert 2–3 weeks before a reservoir target elevation | Mass balance outputs (05) |
+| Possible test AQUARIUS instance for dev/test, pending Elijah's check with Aquatic Informatics | GEI test environment and AQUARIUS Publish API integration (diagrams 11–13); not confirmed, so nothing to promote yet |
+| AQUARIUS user groups scoped to DST backend queries; new pump SCADA data possibly unpublished until integrated | AQUARIUS Publish API integration and service credentials (diagrams 03, 13); SCADA-to-AQUARIUS path undecided |
+| Naming aliases resolving AQUARIUS vs Water Ticketing names | New concept; not in the reference. Reference data and administration (diagram 02), demand retrieval (04) |
+| Back-calculated flows with manual-entry fallback; manual losses/spill; values reusable from earlier decision records | Manual entry (C-08), mass balance inputs (05); decision snapshots (06) |
+| No decision log or change-event record exists today | Decision records and annotations (06, 09); D-09 |
+| BiOps and natural-flow mimicry are lower-priority rules | Sequencing of operating rules; no change to the reference |
 
 ## 9. Open questions and conflicts in the notes
 

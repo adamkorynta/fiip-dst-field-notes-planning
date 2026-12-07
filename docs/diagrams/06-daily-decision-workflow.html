@@ -11,13 +11,13 @@
 </head>
 <body>
 <header class="top">
-  <div class="wrap bar">
+  <div class="wrap wide bar">
     <a class="brand" href="../../index.html"><span class="mark" aria-hidden="true"></span>FIIP DST Architecture</a>
     <nav aria-label="Documentation"><a href="../../index.html">&larr; Portfolio</a><a href="../../index.html#documentation">Documentation</a></nav>
     <button type="button" id="theme" class="icon-btn" aria-label="Toggle light/dark theme">◐</button>
   </div>
 </header>
-<div class="wrap docpage">
+<div class="wrap wide docpage">
   
   <main class="doc">
 <h1 id="06--fiip-daily-operational-decision-workflow">06 — FIIP Daily Operational Decision Workflow<a class="anchor" href="#06--fiip-daily-operational-decision-workflow" aria-label="Link to this section">#</a></h1><p>Archify <code>workflow</code> diagram (schema v2, blueprint preset, <code>standard</code> profile, trace animation, Archify 3.3.4). Proposed process: people decide and act; the DST supports and records. No autonomous decisions or gate control.</p><ul><li><code>daily-operational-decision-workflow.json</code> — canonical source (generated from a scratch script; edit the JSON going forward)</li><li><code>daily-operational-decision-workflow.html</code> — standalone interactive output</li></ul><p>Validation: 4/4 checks passed, 0 errors; visual-check passes.</p><p>Human decision/approval points: &quot;Values OK?&quot; (program manager), &quot;Acceptable?&quot; (meeting participants), &quot;Finalize Schedule&quot; (authorized user). Technical administrators have their own lane and an explicit &quot;no automatic authority&quot; link to finalization.</p><p>Branches: data corrections (exception lane), scenario revision (return from &quot;Acceptable?&quot; to scenario preparation), decision acceptance. Step 15 (history informs planning) is a dashed link back to the draft step.</p><p>Notes</p><ul><li>Archify workflows allow only 6 columns, so steps share columns across lanes; read the numbered steps in each node&#39;s Explain panel.</li><li>Distribution (step 12) is placed in the program manager lane as an assumption; who distributes is TBD.</li><li>Cards: <code>Scope</code> and <code>Open items</code> (with <code>D-</code> IDs matching the manifest) are the first two cards, as in every diagram (added 2026-12-04).</li></ul><ul><li>Field-trip addition (2026-12-06, proposed): the Review + Revise explanation mentions instream-flow status, fill projection and RDA burn-down views (P-12, P-13).</li></ul>

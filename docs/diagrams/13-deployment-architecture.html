@@ -11,13 +11,13 @@
 </head>
 <body>
 <header class="top">
-  <div class="wrap bar">
+  <div class="wrap wide bar">
     <a class="brand" href="../../index.html"><span class="mark" aria-hidden="true"></span>FIIP DST Architecture</a>
     <nav aria-label="Documentation"><a href="../../index.html">&larr; Portfolio</a><a href="../../index.html#documentation">Documentation</a></nav>
     <button type="button" id="theme" class="icon-btn" aria-label="Toggle light/dark theme">◐</button>
   </div>
 </header>
-<div class="wrap docpage">
+<div class="wrap wide docpage">
   
   <main class="doc">
 <h1 id="13--fiip-dst-test-and-production-deployment-architecture">13 — FIIP DST Test and Production Deployment Architecture<a class="anchor" href="#13--fiip-dst-test-and-production-deployment-architecture" aria-label="Link to this section">#</a></h1><p>Archify <code>architecture</code> diagram (blueprint preset, <code>standard</code> profile). Native <code>region</code> and <code>security-group</code> boundaries.</p><ul><li><code>test-production-deployment.json</code> — canonical source</li><li><code>test-production-deployment.html</code> — standalone interactive output (guided views: test, production, release, external dependencies)</li></ul><p>Notes</p><ul><li>Test (GEI-hosted, proposed) and production (BIA-hosted, subject to approval) are drawn side by side, with shared external dependencies between them.</li><li>Each environment has its own integration paths: test uses approved datasets, test interfaces, fixtures or simulators (dashed); production uses separately authorized access.</li><li>The BIA Water Ticketing System is shown as a separate application, not part of the DST.</li><li>No test-to-production database replication; release artifacts are the only GEI-to-production handoff.</li><li>Unresolved considerations are listed in node explanations and the summary card.</li><li>Automated gates pass; one visual pass of the 2048px capture found the layout readable (some long release/actor routes).</li><li>Cards: <code>Scope</code> and <code>Open items</code> (with <code>D-</code> IDs matching the manifest) are the first two cards, as in every diagram (added 2026-12-04).</li></ul>

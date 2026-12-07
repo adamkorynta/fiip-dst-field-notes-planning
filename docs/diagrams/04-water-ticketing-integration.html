@@ -11,13 +11,13 @@
 </head>
 <body>
 <header class="top">
-  <div class="wrap bar">
+  <div class="wrap wide bar">
     <a class="brand" href="../../index.html"><span class="mark" aria-hidden="true"></span>FIIP DST Architecture</a>
     <nav aria-label="Documentation"><a href="../../index.html">&larr; Portfolio</a><a href="../../index.html#documentation">Documentation</a></nav>
     <button type="button" id="theme" class="icon-btn" aria-label="Toggle light/dark theme">◐</button>
   </div>
 </header>
-<div class="wrap docpage">
+<div class="wrap wide docpage">
   
   <main class="doc">
 <h1 id="04--water-ticketing-event-triggered-demand-synchronization">04 — Water Ticketing: Event-Triggered Demand Synchronization<a class="anchor" href="#04--water-ticketing-event-triggered-demand-synchronization" aria-label="Link to this section">#</a></h1><p>Archify <code>sequence</code> diagram (blueprint preset, <code>standard</code> profile, trace animation, Archify 3.3.4). Proposed design: the event mechanism and retrieval interface are TBD. No broker technology, event schema, endpoint or delivery guarantee is assumed.</p><ul><li><code>event-triggered-demand-synchronization.json</code> — canonical source (generated from a scratch script; edit the JSON going forward)</li><li><code>event-triggered-demand-synchronization.html</code> — standalone interactive output</li></ul><p>Bands: event-triggered sync (steps 1-9), planning use (10), manual refresh, other triggers (initial population / periodic reconciliation, same retrieval, scheduling TBD).</p><p>Rules shown: the queue signals change only and is not the demand repository; active overrides stay separate and are never overwritten by synchronization; all triggers use the same synchronization capability.</p><p>Status: <code>deliver</code> passes (9/9 checks, 0 errors; 2 warnings: small note text readability, tall canvas). <code>visual-check</code> reports page overflow at 1440x900 because a 20-message sequence is taller than the viewport; the page scrolls.</p><ul><li>Cards: <code>Scope</code> and <code>Open items</code> (with <code>D-</code> IDs matching the manifest) are the first two cards, as in every diagram (added 2026-12-04).</li></ul><ul><li>Field-trip addition (2026-12-06, proposed): the message &quot;7 canal demand records&quot; has a note that demand carries requested, active and completed states (P-10); a scheduled state is deferred to year 2.</li></ul>

@@ -11,13 +11,13 @@
 </head>
 <body>
 <header class="top">
-  <div class="wrap bar">
+  <div class="wrap wide bar">
     <a class="brand" href="../../index.html"><span class="mark" aria-hidden="true"></span>FIIP DST Architecture</a>
     <nav aria-label="Documentation"><a href="../../index.html">&larr; Portfolio</a><a href="../../index.html#documentation">Documentation</a></nav>
     <button type="button" id="theme" class="icon-btn" aria-label="Toggle light/dark theme">◐</button>
   </div>
 </header>
-<div class="wrap docpage">
+<div class="wrap wide docpage">
   
   <main class="doc">
 <h1 id="07--fiip-dst-daily-decision-record-lifecycle">07 — FIIP DST: Daily Decision Record Lifecycle<a class="anchor" href="#07--fiip-dst-daily-decision-record-lifecycle" aria-label="Link to this section">#</a></h1><p>Archify <code>lifecycle</code> diagram (schema v3, blueprint preset, <code>standard</code> profile, trace animation, Archify 3.3.4). <strong>Proposed application design, not a confirmed implementation.</strong></p><ul><li><code>daily-decision-record-lifecycle.json</code> — canonical source (generated from a scratch script; edit the JSON going forward)</li><li><code>daily-decision-record-lifecycle.html</code> — standalone interactive output</li></ul><p>Validation: 0 errors, 0 warnings; visual-check passes.</p><p>Editable states (blue/orange, sublabel &quot;editable&quot;): Draft Created, Pre-Meeting Preparation, Under Meeting Review, Ready for Finalization. Preserved states (green/gray, sublabel &quot;preserved&quot;): Finalized, Instructions Generated, Historical Record.</p><p>Finalization snapshot contents and &quot;independent of later source updates&quot; are in the Finalized node&#39;s Explain panel. Report generation is not required for historical access. Formal amendment / reopening is TBD; no process is shown.</p><p>Notes</p><ul><li>Transition descriptions are shortened labels (the lifecycle layout widens with long labels); fuller wording is in node explanations.</li><li>Only the first four states sit on the main rail; the rest run down the right side.</li><li>&quot;Finalized or Instructions Generated → Historical Record&quot; is two annotate transitions.</li><li>Cards: <code>Scope</code> and <code>Open items</code> (with <code>D-</code> IDs matching the manifest) are the first two cards, as in every diagram (added 2026-12-04).</li></ul>

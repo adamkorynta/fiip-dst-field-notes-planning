@@ -11,13 +11,13 @@
 </head>
 <body>
 <header class="top">
-  <div class="wrap bar">
+  <div class="wrap wide bar">
     <a class="brand" href="../../index.html"><span class="mark" aria-hidden="true"></span>FIIP DST Architecture</a>
     <nav aria-label="Documentation"><a href="../../index.html">&larr; Portfolio</a><a href="../../index.html#documentation">Documentation</a></nav>
     <button type="button" id="theme" class="icon-btn" aria-label="Toggle light/dark theme">◐</button>
   </div>
 </header>
-<div class="wrap docpage">
+<div class="wrap wide docpage">
   
   <main class="doc">
 <h1 id="09--fiip-operational-instruction-distribution-and-implementation">09 — FIIP Operational Instruction Distribution and Implementation<a class="anchor" href="#09--fiip-operational-instruction-distribution-and-implementation" aria-label="Link to this section">#</a></h1><p>Archify <code>workflow</code> diagram (blueprint preset, <code>showcase</code> quality profile, Archify 3.3.4). Proposed process, not a confirmed implementation.</p><ul><li><code>operational-instruction-distribution.json</code> — canonical source</li><li><code>operational-instruction-distribution.html</code> — standalone interactive output (generated)</li></ul><p>Validation: finalize passes at showcase; automated visual-check captures pass (not reviewed by eye).</p><p>Notes</p><ul><li>Starts from a finalized schedule: the decision record is retrieved, actions and filters are selected (PDF exports support subsets), and the PDF is generated. PDF instructions always originate from finalized decisions.</li><li>Distribution is a decision point: electronic distribution (email) or physical printout. Automated email delivery from the DST is not a confirmed requirement (D-21); electronic vs physical is undecided (D-20); report grouping and contents are TBD (D-19).</li><li>ISOs manually implement changes at canal headworks. The DST does not control gates, SCADA or physical infrastructure.</li><li>Feedback: ISOs report actual actions and deviations, appended to the original decision record as notes/actuals. Physical changes may later show up in AQUARIUS observations, an indirect observational loop (hydrologic conditions, monitoring stations, AQUARIUS, future planning), not DST control.</li></ul><p>Reference items: C-01, C-09, C-11, D-19, D-20, D-21. See <code>architecture-reference.md</code> §5.</p><ul><li>Cards: <code>Scope</code> and <code>Open items</code> (with <code>D-</code> IDs matching the manifest) are the first two cards, as in every diagram (added 2026-12-04).</li></ul>

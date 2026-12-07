@@ -257,13 +257,13 @@ function docShell({ out, label, body, headings, srcnote, from }) {
 </head>
 <body>
 <header class="top">
-  <div class="wrap bar">
+  <div class="wrap wide bar">
     <a class="brand" href="${up}"><span class="mark" aria-hidden="true"></span>FIIP DST Architecture</a>
     <nav aria-label="Documentation"><a href="${up}">&larr; Portfolio</a><a href="${up}#documentation">Documentation</a></nav>
     <button type="button" id="theme" class="icon-btn" aria-label="Toggle light/dark theme">◐</button>
   </div>
 </header>
-<div class="wrap docpage">
+<div class="wrap wide docpage">
   ${toc ? `<aside class="toc" aria-label="On this page"><p>On this page</p><ul>${toc}</ul></aside>` : ""}
   <main class="doc">
 ${body}
