@@ -124,6 +124,31 @@ Add `--ids` to also match node and edge IDs. Nothing is written.
 
 To add or change a diagram's navigation metadata, edit `portfolio-manifest.json` and regenerate. The architecture reference is the place to record new terminology, requirements and decisions *before* changing diagrams.
 
+## Publishing to GitHub Pages
+
+Live site: https://adamkorynta.github.io/fiip-dst-field-notes-planning/ (repo `adamkorynta/fiip-dst-field-notes-planning`, Pages source = GitHub Actions).
+
+Deployment is automatic: every push to `main` runs `.github/workflows/pages.yml`, which
+1. runs `node scripts/generate-portfolio.mjs --check` (fails on broken links or stale generated pages),
+2. stages `index.html`, `assets/`, `docs/`, `diagrams/`, `field-notes/`, the root `*.md` files and `validation/validation-report.md` into `_site/` (raw `validation/captures` and `receipts` are not published),
+3. deploys `_site/` to Pages.
+
+To redeploy after an update:
+```
+node scripts/generate-portfolio.mjs          # regenerate index.html and docs/
+node scripts/generate-portfolio.mjs --check  # must pass; CI runs the same check
+git add -A && git commit -m "<message>" && git push origin main
+```
+A manual redeploy without a new commit: `gh workflow run pages.yml -R adamkorynta/fiip-dst-field-notes-planning`.
+
+To check the deployment:
+```
+gh run list -R adamkorynta/fiip-dst-field-notes-planning -L 3   # latest run should be "completed success"
+gh run watch -R adamkorynta/fiip-dst-field-notes-planning       # follow a run in progress
+gh run view --log-failed -R adamkorynta/fiip-dst-field-notes-planning   # why a run failed
+```
+Then open the live site and hard-refresh (Pages can cache for a few minutes). A failed `--check` step means regenerate locally and commit the result. If a new top-level file or folder is linked from the landing page, add it to the "Stage site" step in the workflow or it will 404 online. The repo is public, so everything staged (including `field-notes/`) is public.
+
 ## Validation
 
 All 14 diagrams pass Archify's `validate`, `deliver`, strict `check` and real-browser `browser-check` gates, and automated visual-check captures. 5 diagrams (01, 07, 09, 11, 14) also pass the stricter **showcase** profile; the other 9 are dense and are delivered at the **standard** profile. See [validation/validation-report.md](validation/validation-report.md).

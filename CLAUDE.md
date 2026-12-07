@@ -74,6 +74,9 @@ Schema validation alone does not establish presentation quality.
 ## Landing Page
 Framework-free, relative links, no CDN, works from `file://`. `index.html` and `docs/` are generated; fix problems in the script, `scripts/render-markdown.mjs` (minimal Markdown renderer; extend it if a doc needs unsupported syntax), `assets/styles.css` or the manifest. Landing-page doc links point at the rendered `docs/*.html`, not the raw `.md`. Do not modify generated Archify HTML to add back-links; diagrams open in new tabs. `node scripts/generate-portfolio.mjs --check` verifies links and that `index.html` and every `docs/` page are current.
 
+## Deployment (GitHub Pages)
+Pushing to `main` deploys via `.github/workflows/pages.yml` (runs `generate-portfolio.mjs --check`, stages the site into `_site/`, publishes; raw `validation/captures`/`receipts` are excluded). After any push that changes site content, verify: `gh run list -R adamkorynta/fiip-dst-field-notes-planning -L 1` shows `success` (use `gh run watch` / `gh run view --log-failed` otherwise). New linked top-level files or folders must be added to the workflow's "Stage site" step. Full procedure in `README.md` ("Publishing to GitHub Pages"). The repo is public.
+
 ## Keeping Docs and These Instructions Current (self-updating)
 Treat documentation as part of every change, not a follow-up. Before ending any turn that changed the repository, walk this table and update whatever the change touched:
 
@@ -83,7 +86,7 @@ Treat documentation as part of every change, not a follow-up. Before ending any 
 | A decision (add, resolve, re-scope) | Manifest `decisions`, `decisionOwners` and affected diagrams' `unresolvedDecisions` (feeds `docs/decisions.html`), plus `architecture-reference.md` §10.3 |
 | A requirement, term, node ID or decision | `architecture-reference.md` first, then every diagram found by `--impact`, each affected diagram README, the manifest `decisions` / `unresolvedDecisions` |
 | Added, removed or renumbered a diagram | Its directory README, manifest, `README.md` index and directory table, `architecture-reference.md` §11 diagram index, this file's numbering range (01–14), validation report |
-| `scripts/`, `assets/` or a workflow/command | `README.md` (authoring commands) and this file's workflow/landing-page sections |
+| `scripts/`, `assets/`, `.github/workflows/` or a workflow/command | `README.md` (authoring commands, Pages publishing) and this file's workflow/landing-page/deployment sections |
 | A convention, invariant, tool or process rule (including one the user states in chat) | This file, in the matching section, in the same turn |
 
 Rules:
