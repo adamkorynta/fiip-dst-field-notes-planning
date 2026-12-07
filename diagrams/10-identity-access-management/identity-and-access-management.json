@@ -1,0 +1,776 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "FIIP DST — Identity and Access Management",
+  "subtitle": "Proposed — identity provider, tenant arrangements, protocol and BIA approval are unconfirmed",
+  "output": "identity-and-access-management.html",
+  "visual_preset": "blueprint",
+  "quality_profile": "standard"
+ },
+ "components": [
+  {
+   "id": "users",
+   "type": "external",
+   "label": "FIIP Users",
+   "sublabel": "roles assigned in DST",
+   "icon": "person",
+   "pos": [
+    40,
+    170
+   ],
+   "size": [
+    150,
+    62
+   ],
+   "explanation": "People who use the DST: FIIP project manager, daily decision participants, authorized administrators and ISO field personnel. What each person may do is decided by DST-specific roles and permissions, not by the identity provider."
+  },
+  {
+   "id": "idp",
+   "type": "security",
+   "label": "Microsoft Entra ID / Organizational SSO Candidate — TBD",
+   "sublabel": "tenant, protocol and BIA approval unconfirmed",
+   "tag": "unconfirmed",
+   "pos": [
+    330,
+    40
+   ],
+   "size": [
+    380,
+    62
+   ],
+   "explanation": "External organizational identity provider. Stakeholders use Microsoft Teams and AQUARIUS WebPortal appears to support Microsoft SSO, but the actual identity provider and tenant arrangements are unconfirmed. No shared Microsoft tenant, finalized authentication protocol, or BIA approval of this provider is assumed."
+  },
+  {
+   "id": "webapp",
+   "type": "frontend",
+   "label": "DST Web Application",
+   "sublabel": "UI only; not an authority",
+   "pos": [
+    445,
+    170
+   ],
+   "size": [
+    150,
+    62
+   ],
+   "explanation": "Interactive web application. Hiding or disabling controls is a usability aid only; the backend makes every authorization decision."
+  },
+  {
+   "id": "session",
+   "type": "security",
+   "label": "Authenticated Session",
+   "sublabel": "interactive users only",
+   "pos": [
+    720,
+    170
+   ],
+   "size": [
+    150,
+    62
+   ],
+   "explanation": "Interactive session established after federated authentication. Carries the authenticated identity only. It is never used by background integrations."
+  },
+  {
+   "id": "api",
+   "type": "backend",
+   "label": "DST Application API",
+   "sublabel": "all requests pass authz",
+   "pos": [
+    1320,
+    170
+   ],
+   "size": [
+    180,
+    62
+   ],
+   "explanation": "Receives requests from authenticated sessions and asks DST authorization for a decision before performing any operation."
+  },
+  {
+   "id": "mappings",
+   "type": "database",
+   "label": "User Identity Mappings",
+   "sublabel": "external subject to DST user",
+   "pos": [
+    1060,
+    300
+   ],
+   "size": [
+    150,
+    62
+   ],
+   "explanation": "Maps the external identity (subject or account from the identity provider) to a DST user. Whatever provider is finally chosen, authorization keys off the DST user, not the provider's groups."
+  },
+  {
+   "id": "authz",
+   "type": "security",
+   "label": "DST-specific Authorization",
+   "sublabel": "backend enforcement point",
+   "tag": "deny by default",
+   "pos": [
+    1320,
+    300
+   ],
+   "size": [
+    180,
+    62
+   ],
+   "explanation": "Backend enforcement point. Resolves the DST user, evaluates roles and permissions for the requested operation, records the decision, and returns allow or deny to the API. Not bypassable from the web application."
+  },
+  {
+   "id": "audit",
+   "type": "database",
+   "label": "Audit Records",
+   "sublabel": "who, what, when, outcome",
+   "pos": [
+    1060,
+    430
+   ],
+   "size": [
+    150,
+    62
+   ],
+   "explanation": "Audit records of authorization decisions and of permission and role administration, including who finalized a decision."
+  },
+  {
+   "id": "roles",
+   "type": "database",
+   "label": "Roles and Permissions",
+   "sublabel": "DST-managed",
+   "pos": [
+    1320,
+    430
+   ],
+   "size": [
+    180,
+    62
+   ],
+   "explanation": "DST-managed assignment of users to roles and of roles to the application permission groups. Role names are not defined here."
+  },
+  {
+   "id": "p_view",
+   "type": "security",
+   "label": "Operational viewing",
+   "pos": [
+    300,
+    660
+   ],
+   "size": [
+    222,
+    62
+   ]
+  },
+  {
+   "id": "p_draft",
+   "type": "security",
+   "label": "Daily draft preparation",
+   "pos": [
+    540,
+    660
+   ],
+   "size": [
+    222,
+    62
+   ]
+  },
+  {
+   "id": "p_manual",
+   "type": "security",
+   "label": "Manual measurements and overrides",
+   "pos": [
+    780,
+    660
+   ],
+   "size": [
+    222,
+    62
+   ]
+  },
+  {
+   "id": "p_refresh",
+   "type": "security",
+   "label": "Data refresh",
+   "pos": [
+    300,
+    750
+   ],
+   "size": [
+    222,
+    62
+   ]
+  },
+  {
+   "id": "p_mb",
+   "type": "security",
+   "label": "Mass balance execution",
+   "pos": [
+    540,
+    750
+   ],
+   "size": [
+    222,
+    62
+   ]
+  },
+  {
+   "id": "p_sched",
+   "type": "security",
+   "label": "Decision schedule preparation",
+   "pos": [
+    780,
+    750
+   ],
+   "size": [
+    222,
+    62
+   ]
+  },
+  {
+   "id": "p_pdf",
+   "type": "security",
+   "label": "PDF instruction generation",
+   "pos": [
+    300,
+    840
+   ],
+   "size": [
+    222,
+    62
+   ]
+  },
+  {
+   "id": "p_annot",
+   "type": "security",
+   "label": "Historical annotations",
+   "pos": [
+    540,
+    840
+   ],
+   "size": [
+    222,
+    62
+   ]
+  },
+  {
+   "id": "p_final",
+   "type": "security",
+   "label": "Decision finalization",
+   "sublabel": "separate authority",
+   "tag": "authority",
+   "pos": [
+    1090,
+    660
+   ],
+   "size": [
+    170,
+    62
+   ],
+   "explanation": "The authority to finalize a daily decision and create its historical snapshot. It is a distinct permission group that must be granted explicitly; holding any administrative privilege does not include it."
+  },
+  {
+   "id": "p_users",
+   "type": "security",
+   "label": "User permission administration",
+   "pos": [
+    1390,
+    660
+   ],
+   "size": [
+    260,
+    62
+   ],
+   "explanation": "May assign users to roles and roles to permission groups. This is administrative; it does not by itself carry decision finalization authority."
+  },
+  {
+   "id": "p_ref",
+   "type": "security",
+   "label": "Compact reference data administration",
+   "pos": [
+    1390,
+    750
+   ],
+   "size": [
+    260,
+    62
+   ]
+  },
+  {
+   "id": "p_wy",
+   "type": "security",
+   "label": "Regional water year administration",
+   "pos": [
+    1390,
+    840
+   ],
+   "size": [
+    260,
+    62
+   ]
+  },
+  {
+   "id": "credtest",
+   "type": "security",
+   "label": "Test Credentials",
+   "sublabel": "test endpoints only",
+   "pos": [
+    110,
+    970
+   ],
+   "size": [
+    150,
+    62
+   ]
+  },
+  {
+   "id": "credprod",
+   "type": "security",
+   "label": "Production Credentials",
+   "sublabel": "production endpoints only",
+   "pos": [
+    110,
+    1120
+   ],
+   "size": [
+    150,
+    62
+   ]
+  },
+  {
+   "id": "svcauth",
+   "type": "security",
+   "label": "Service Authentication",
+   "sublabel": "mechanism TBD",
+   "pos": [
+    380,
+    1060
+   ],
+   "size": [
+    150,
+    62
+   ],
+   "explanation": "Non-interactive authentication of the DST to each integration. The mechanism is not decided and may differ per integration. Test and production credentials are separately authorized and never interchangeable."
+  },
+  {
+   "id": "svcsync",
+   "type": "backend",
+   "label": "Background Synchronization",
+   "sublabel": "scheduled or event-driven; no interactive user session",
+   "pos": [
+    640,
+    1060
+   ],
+   "size": [
+    870,
+    62
+   ],
+   "explanation": "Background integration jobs run under service credentials. They do not depend on, borrow, or wait for any interactive user session or user permission."
+  },
+  {
+   "id": "aqpub",
+   "type": "cloud",
+   "label": "AQUARIUS Publish API",
+   "sublabel": "measurements",
+   "pos": [
+    820,
+    1270
+   ],
+   "size": [
+    150,
+    62
+   ]
+  },
+  {
+   "id": "ticketing",
+   "type": "external",
+   "label": "Water Ticketing",
+   "sublabel": "demand interface",
+   "pos": [
+    1000,
+    1270
+   ],
+   "size": [
+    150,
+    62
+   ]
+  },
+  {
+   "id": "queue",
+   "type": "messagebus",
+   "label": "Message Queue",
+   "sublabel": "proposed",
+   "tag": "proposed",
+   "pos": [
+    640,
+    1270
+   ],
+   "size": [
+    150,
+    62
+   ]
+  },
+  {
+   "id": "gis",
+   "type": "database",
+   "label": "Shared GIS Data",
+   "sublabel": "layers + feature IDs",
+   "pos": [
+    1180,
+    1270
+   ],
+   "size": [
+    150,
+    62
+   ]
+  },
+  {
+   "id": "weather",
+   "type": "external",
+   "label": "Weather Provider",
+   "sublabel": "informational",
+   "pos": [
+    1360,
+    1270
+   ],
+   "size": [
+    150,
+    62
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "External organizational identity provider — unconfirmed, outside DST",
+   "wraps": [
+    "idp"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Interactive user path",
+   "wraps": [
+    "webapp",
+    "session"
+   ]
+  },
+  {
+   "kind": "security-group",
+   "label": "DST backend — server-side authorization enforcement",
+   "wraps": [
+    "api",
+    "authz",
+    "mappings",
+    "audit",
+    "roles"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Operational permission groups",
+   "wraps": [
+    "p_view",
+    "p_draft",
+    "p_manual",
+    "p_refresh",
+    "p_mb",
+    "p_sched",
+    "p_pdf",
+    "p_annot"
+   ]
+  },
+  {
+   "kind": "security-group",
+   "label": "Decision finalization authority",
+   "wraps": [
+    "p_final"
+   ]
+  },
+  {
+   "kind": "security-group",
+   "label": "Administrative privileges",
+   "wraps": [
+    "p_users",
+    "p_ref",
+    "p_wy"
+   ]
+  },
+  {
+   "kind": "security-group",
+   "label": "Test — separately authorized",
+   "wraps": [
+    "credtest"
+   ]
+  },
+  {
+   "kind": "security-group",
+   "label": "Production — separately authorized",
+   "wraps": [
+    "credprod"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Background integration — service path, no interactive session",
+   "wraps": [
+    "svcauth",
+    "svcsync"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Endpoints",
+   "wraps": [
+    "aqpub",
+    "ticketing",
+    "queue",
+    "gis",
+    "weather"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "c-signin",
+   "from": "users",
+   "to": "idp",
+   "label": "sign in (proposed)",
+   "variant": "dashed"
+  },
+  {
+   "id": "c-assert",
+   "from": "idp",
+   "to": "webapp",
+   "label": "federated assertion (protocol TBD)",
+   "variant": "dashed",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "c-use",
+   "from": "users",
+   "to": "webapp",
+   "label": "use DST",
+   "variant": "emphasis"
+  },
+  {
+   "id": "c-session",
+   "from": "webapp",
+   "to": "session",
+   "label": "establishes"
+  },
+  {
+   "id": "c-requests",
+   "from": "session",
+   "to": "api",
+   "label": "requests",
+   "variant": "emphasis"
+  },
+  {
+   "id": "c-authorize",
+   "from": "api",
+   "to": "authz",
+   "label": "authorize request",
+   "variant": "security"
+  },
+  {
+   "id": "c-decision",
+   "from": "authz",
+   "to": "api",
+   "label": "allow or deny",
+   "variant": "security",
+   "labelDx": 70
+  },
+  {
+   "id": "c-resolve",
+   "from": "authz",
+   "to": "mappings",
+   "label": "resolve user"
+  },
+  {
+   "id": "c-evaluate",
+   "from": "authz",
+   "to": "roles",
+   "label": "evaluate"
+  },
+  {
+   "id": "c-audit",
+   "from": "authz",
+   "to": "audit",
+   "label": "record decision"
+  },
+  {
+   "id": "c-grant-ops",
+   "from": "roles",
+   "to": "p_manual",
+   "label": "grants these 8 groups",
+   "fromSide": "bottom",
+   "toSide": "top",
+   "labelAt": [
+    1275,
+    590
+   ]
+  },
+  {
+   "id": "c-grant-final",
+   "from": "roles",
+   "to": "p_final",
+   "label": "explicit grant only",
+   "variant": "security",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "c-grant-admin",
+   "from": "roles",
+   "to": "p_users",
+   "label": "grants these 3 groups",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "c-no-implied",
+   "from": "p_users",
+   "to": "p_final",
+   "label": "does not confer",
+   "variant": "dashed"
+  },
+  {
+   "id": "c-cred-test",
+   "from": "credtest",
+   "to": "svcauth",
+   "label": "test only",
+   "fromSide": "right",
+   "toSide": "top"
+  },
+  {
+   "id": "c-cred-prod",
+   "from": "credprod",
+   "to": "svcauth",
+   "label": "production only",
+   "labelAt": [
+    345,
+    1160
+   ],
+   "fromSide": "right",
+   "toSide": "bottom"
+  },
+  {
+   "id": "c-svcid",
+   "from": "svcauth",
+   "to": "svcsync",
+   "label": "service identity",
+   "variant": "security"
+  },
+  {
+   "id": "c-aq",
+   "from": "svcsync",
+   "to": "aqpub",
+   "label": "pull measurements",
+   "variant": "emphasis",
+   "fromSide": "bottom",
+   "toSide": "top",
+   "labelAt": [
+    895,
+    1196
+   ]
+  },
+  {
+   "id": "c-tk",
+   "from": "svcsync",
+   "to": "ticketing",
+   "label": "pull demand",
+   "variant": "emphasis",
+   "fromSide": "bottom",
+   "toSide": "top",
+   "labelAt": [
+    1075,
+    1196
+   ]
+  },
+  {
+   "id": "c-q",
+   "from": "queue",
+   "to": "svcsync",
+   "label": "notify (proposed)",
+   "variant": "dashed",
+   "fromSide": "top",
+   "toSide": "bottom",
+   "labelAt": [
+    715,
+    1196
+   ]
+  },
+  {
+   "id": "c-gis",
+   "from": "svcsync",
+   "to": "gis",
+   "label": "read layers",
+   "fromSide": "bottom",
+   "toSide": "top",
+   "labelAt": [
+    1255,
+    1196
+   ]
+  },
+  {
+   "id": "c-wx",
+   "from": "svcsync",
+   "to": "weather",
+   "label": "pull forecasts",
+   "variant": "dashed",
+   "fromSide": "bottom",
+   "toSide": "top",
+   "labelAt": [
+    1435,
+    1196
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Scope",
+   "items": [
+    "Proposed; Microsoft Entra ID / SSO is a candidate, not confirmed",
+    "Authorization is DST-specific and backend-enforced; RBAC proposed",
+    "Interactive authentication is separate from service credentials"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Open items",
+   "items": [
+    "D-02 Identity provider, tenant arrangements, federation; BIA approval; no shared Microsoft tenant assumed",
+    "D-05 Actual DST roles and permissions; security authorization requirements",
+    "Authentication protocol unconfirmed"
+   ]
+  },
+  {
+   "dot": "rose",
+   "title": "Authority split",
+   "items": [
+    "Administrative privileges manage users, reference data and water years",
+    "Decision finalization is a separate, explicitly granted authority",
+    "No administrative privilege implies finalization"
+   ]
+  },
+  {
+   "dot": "cyan",
+   "title": "Enforcement",
+   "items": [
+    "Every API request is authorized server-side",
+    "The web application only reflects decisions",
+    "Decisions and permission changes are audited"
+   ]
+  },
+  {
+   "dot": "emerald",
+   "title": "Service path",
+   "items": [
+    "Background sync uses service credentials only",
+    "It never depends on an interactive session",
+    "Test and production credentials are separately authorized"
+   ]
+  }
+ ]
+}

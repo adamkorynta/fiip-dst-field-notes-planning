@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "standard",
+  "specification": {
+    "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\03-aquarius-architecture\\aquarius-functional-architecture.json",
+    "sha256": "42a65a936d4b3bee0a26c9cc0047049e1fad928981537d4600a3aa6134fc67a8",
+    "bytes": 14074
+  },
+  "artifact": {
+    "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\03-aquarius-architecture\\aquarius-functional-architecture.html",
+    "sha256": "2d9ba2ea0ca0e7706f837f536ffee32593cd235ee17ec2b82b86247035dee043",
+    "bytes": 978382
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\03\\aquarius-functional-architecture.finalize.json",
+    "summaryReceipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\03\\aquarius-functional-architecture.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\03\\aquarius-functional-architecture.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-04T17:41:55.051Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 7735,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 2,
+      "routesOverSuggestedBends": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "from": "gages",
+            "to": "intake_cont",
+            "label": "",
+            "collectionIndex": 3,
+            "artifactIndex": 4
+          },
+          "right": {
+            "from": "fieldmeas",
+            "to": "qa_review",
+            "label": "QA/QC input",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "point": [
+            257,
+            426
+          ]
+        },
+        {
+          "left": {
+            "from": "qa_class",
+            "to": "managed",
+            "label": "approved corrections",
+            "collectionIndex": 13,
+            "artifactIndex": 14
+          },
+          "right": {
+            "from": "managed",
+            "to": "webportal",
+            "label": "",
+            "collectionIndex": 14,
+            "artifactIndex": 15
+          },
+          "point": [
+            752.9666295470957,
+            534
+          ],
+          "sharedNode": "managed"
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "from": "fieldmeas",
+            "to": "qa_review",
+            "label": "QA/QC input",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "bends": 4,
+          "stretch": 1
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "gages → intake_cont crosses fieldmeas → qa_review: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "qa_class → managed and managed → webportal cross next to managed: move node qa_class or webportal so the two reach managed from different sides (for example one level with it, one directly above or below it).",
+      "fieldmeas → qa_review needs 4 bends: move node fieldmeas or qa_review so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

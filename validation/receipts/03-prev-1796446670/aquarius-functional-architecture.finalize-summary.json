@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "standard",
+  "specification": {
+    "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\03-aquarius-architecture\\aquarius-functional-architecture.json",
+    "sha256": "9268d6361006c5e1aafcb32daf36651bad9a0dac985585d87ef2b9b4a82b758c",
+    "bytes": 13303
+  },
+  "artifact": {
+    "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\03-aquarius-architecture\\aquarius-functional-architecture.html",
+    "sha256": "06892f5ef5fc4449afc78b9866019a1f5729875a5b86e80d61830f6dcaf1babd",
+    "bytes": 976885
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\03\\aquarius-functional-architecture.finalize.json",
+    "summaryReceipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\03\\aquarius-functional-architecture.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\03\\aquarius-functional-architecture.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-04T17:41:55.051Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 9179,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

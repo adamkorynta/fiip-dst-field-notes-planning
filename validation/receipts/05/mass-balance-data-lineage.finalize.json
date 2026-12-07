@@ -1,0 +1,2898 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "dataflow",
+  "quality": "standard",
+  "startedAt": "2026-12-07T06:02:16.852Z",
+  "specification": {
+    "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\05-mass-balance-dataflow\\mass-balance-data-lineage.json",
+    "sha256": "74a97e56183e51ae039d5a5a31abbee66bade808c1955cb3595105cd64f3c831",
+    "bytes": 14702
+  },
+  "artifact": {
+    "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\05-mass-balance-dataflow\\mass-balance-data-lineage.html",
+    "sha256": "85da0f8bc243856f3a6b0dd4c1f8e6044c30280aa225eae8d3037d1f7b682226",
+    "bytes": 977678
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "dataflow",
+        "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\05-mass-balance-dataflow\\mass-balance-data-lineage.json",
+        "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\05-mass-balance-dataflow\\mass-balance-data-lineage.html",
+        "--quality",
+        "standard",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "74a97e56183e51ae039d5a5a31abbee66bade808c1955cb3595105cd64f3c831",
+          "bytes": 14702
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "standard",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 17,
+          "compositionIssues": [
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "1",
+              "labelRelationship": {
+                "from": "measovr",
+                "to": "oir",
+                "label": "1",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "from": "syncmeas",
+                "to": "oir",
+                "label": "2",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 226,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                147
+              ],
+              "to": [
+                422.5,
+                244
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "1",
+              "labelRelationship": {
+                "from": "measovr",
+                "to": "oir",
+                "label": "1",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "from": "manual",
+                "to": "oir",
+                "label": "3",
+                "collectionIndex": 5,
+                "artifactIndex": 6
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 226,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                197
+              ],
+              "to": [
+                422.5,
+                245.5
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "3",
+              "labelRelationship": {
+                "from": "manual",
+                "to": "oir",
+                "label": "3",
+                "collectionIndex": 5,
+                "artifactIndex": 6
+              },
+              "otherRelationship": {
+                "from": "syncmeas",
+                "to": "oir",
+                "label": "2",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 200.3,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                147
+              ],
+              "to": [
+                422.5,
+                244
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "1",
+              "labelRelationship": {
+                "from": "demovr",
+                "to": "oir",
+                "label": "1",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "otherRelationship": {
+                "from": "syncdemand",
+                "to": "oir",
+                "label": "2",
+                "collectionIndex": 7,
+                "artifactIndex": 8
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 277.5,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                297
+              ],
+              "to": [
+                422.5,
+                248.5
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "2",
+              "labelRelationship": {
+                "from": "syncdemand",
+                "to": "oir",
+                "label": "2",
+                "collectionIndex": 7,
+                "artifactIndex": 8
+              },
+              "otherRelationship": {
+                "from": "demovr",
+                "to": "oir",
+                "label": "1",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 251.8,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                347
+              ],
+              "to": [
+                422.5,
+                250
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "MEF",
+              "labelRelationship": {
+                "from": "mef",
+                "to": "crr",
+                "label": "MEF",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "otherRelationship": {
+                "from": "wyc",
+                "to": "crr",
+                "label": "WY type",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 476,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                447
+              ],
+              "to": [
+                422.5,
+                495
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "RDA",
+              "labelRelationship": {
+                "from": "rda",
+                "to": "crr",
+                "label": "RDA",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "otherRelationship": {
+                "from": "tif",
+                "to": "crr",
+                "label": "TIF",
+                "collectionIndex": 13,
+                "artifactIndex": 14
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 502,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                597
+              ],
+              "to": [
+                422.5,
+                501
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "TIF",
+              "labelRelationship": {
+                "from": "tif",
+                "to": "crr",
+                "label": "TIF",
+                "collectionIndex": 13,
+                "artifactIndex": 14
+              },
+              "otherRelationship": {
+                "from": "rda",
+                "to": "crr",
+                "label": "RDA",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 528,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                547
+              ],
+              "to": [
+                422.5,
+                499
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "rules",
+              "labelRelationship": {
+                "from": "crr",
+                "to": "mb",
+                "label": "rules",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "otherRelationship": {
+                "from": "scenarios",
+                "to": "mb",
+                "label": "scenarios",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 619.3,
+                "y": 427.5,
+                "width": 36.5,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                637.5,
+                597
+              ],
+              "to": [
+                637.5,
+                401
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "topology",
+              "labelRelationship": {
+                "from": "mapping",
+                "to": "mb",
+                "label": "topology",
+                "collectionIndex": 16,
+                "artifactIndex": 17
+              },
+              "otherRelationship": {
+                "from": "oir",
+                "to": "mb",
+                "label": "inputs",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 611.9,
+                "y": 376,
+                "width": 51.2,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                637.5,
+                247
+              ],
+              "to": [
+                637.5,
+                395
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "scenarios",
+              "labelRelationship": {
+                "from": "scenarios",
+                "to": "mb",
+                "label": "scenarios",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "otherRelationship": {
+                "from": "crr",
+                "to": "mb",
+                "label": "rules",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 609.5,
+                "y": 478,
+                "width": 56.1,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                637.5,
+                498
+              ],
+              "to": [
+                637.5,
+                399
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "flows",
+              "labelRelationship": {
+                "from": "mb",
+                "to": "tabular",
+                "label": "flows",
+                "collectionIndex": 19,
+                "artifactIndex": 20
+              },
+              "otherRelationship": {
+                "from": "mb",
+                "to": "records",
+                "label": "persist",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 834.3,
+                "y": 350.8,
+                "width": 36.5,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                852.5,
+                395
+              ],
+              "to": [
+                852.5,
+                247
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "scenarios",
+              "labelRelationship": {
+                "from": "mb",
+                "to": "daily",
+                "label": "scenarios",
+                "collectionIndex": 20,
+                "artifactIndex": 21
+              },
+              "otherRelationship": {
+                "from": "mb",
+                "to": "schematic",
+                "label": "flows",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 824.5,
+                "y": 453,
+                "width": 56.1,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                852.5,
+                399.5
+              ],
+              "to": [
+                852.5,
+                497
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "flows",
+              "labelRelationship": {
+                "from": "mb",
+                "to": "schematic",
+                "label": "flows",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "otherRelationship": {
+                "from": "mb",
+                "to": "daily",
+                "label": "scenarios",
+                "collectionIndex": 20,
+                "artifactIndex": 21
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 834.3,
+                "y": 427.3,
+                "width": 36.5,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                852.5,
+                401
+              ],
+              "to": [
+                852.5,
+                547
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "flows",
+              "labelRelationship": {
+                "from": "mb",
+                "to": "schematic",
+                "label": "flows",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "otherRelationship": {
+                "from": "mb",
+                "to": "gismap",
+                "label": "results",
+                "collectionIndex": 22,
+                "artifactIndex": 23
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 834.3,
+                "y": 427.3,
+                "width": 36.5,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                852.5,
+                398
+              ],
+              "to": [
+                852.5,
+                447
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "results",
+              "labelRelationship": {
+                "from": "mb",
+                "to": "gismap",
+                "label": "results",
+                "collectionIndex": 22,
+                "artifactIndex": 23
+              },
+              "otherRelationship": {
+                "from": "mb",
+                "to": "daily",
+                "label": "scenarios",
+                "collectionIndex": 20,
+                "artifactIndex": 21
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 829.4,
+                "y": 401.5,
+                "width": 46.3,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                852.5,
+                401
+              ],
+              "to": [
+                852.5,
+                547
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "results",
+              "labelRelationship": {
+                "from": "mb",
+                "to": "gismap",
+                "label": "results",
+                "collectionIndex": 22,
+                "artifactIndex": 23
+              },
+              "otherRelationship": {
+                "from": "mb",
+                "to": "schematic",
+                "label": "flows",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 829.4,
+                "y": 401.5,
+                "width": 46.3,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                852.5,
+                399.5
+              ],
+              "to": [
+                852.5,
+                497
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 1179,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "dataflow",
+        "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\05-mass-balance-dataflow\\mass-balance-data-lineage.json",
+        "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\05-mass-balance-dataflow\\mass-balance-data-lineage.html",
+        "--quality",
+        "standard",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "c005e9b9-df17-4b1d-93a0-5aa46a3a7337",
+        "ok": true,
+        "command": "deliver",
+        "type": "dataflow",
+        "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\05-mass-balance-dataflow\\mass-balance-data-lineage.json",
+        "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\05-mass-balance-dataflow\\mass-balance-data-lineage.html",
+        "specification": {
+          "sha256": "74a97e56183e51ae039d5a5a31abbee66bade808c1955cb3595105cd64f3c831",
+          "bytes": 14702
+        },
+        "artifact": {
+          "sha256": "85da0f8bc243856f3a6b0dd4c1f8e6044c30280aa225eae8d3037d1f7b682226",
+          "bytes": 977678
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "standard",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 17,
+          "compositionIssues": [
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "1",
+              "labelRelationship": {
+                "from": "measovr",
+                "to": "oir",
+                "label": "1",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "from": "syncmeas",
+                "to": "oir",
+                "label": "2",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 226,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                147
+              ],
+              "to": [
+                422.5,
+                244
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "1",
+              "labelRelationship": {
+                "from": "measovr",
+                "to": "oir",
+                "label": "1",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "from": "manual",
+                "to": "oir",
+                "label": "3",
+                "collectionIndex": 5,
+                "artifactIndex": 6
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 226,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                197
+              ],
+              "to": [
+                422.5,
+                245.5
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "3",
+              "labelRelationship": {
+                "from": "manual",
+                "to": "oir",
+                "label": "3",
+                "collectionIndex": 5,
+                "artifactIndex": 6
+              },
+              "otherRelationship": {
+                "from": "syncmeas",
+                "to": "oir",
+                "label": "2",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 200.3,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                147
+              ],
+              "to": [
+                422.5,
+                244
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "1",
+              "labelRelationship": {
+                "from": "demovr",
+                "to": "oir",
+                "label": "1",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "otherRelationship": {
+                "from": "syncdemand",
+                "to": "oir",
+                "label": "2",
+                "collectionIndex": 7,
+                "artifactIndex": 8
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 277.5,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                297
+              ],
+              "to": [
+                422.5,
+                248.5
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "2",
+              "labelRelationship": {
+                "from": "syncdemand",
+                "to": "oir",
+                "label": "2",
+                "collectionIndex": 7,
+                "artifactIndex": 8
+              },
+              "otherRelationship": {
+                "from": "demovr",
+                "to": "oir",
+                "label": "1",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 251.8,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                347
+              ],
+              "to": [
+                422.5,
+                250
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "MEF",
+              "labelRelationship": {
+                "from": "mef",
+                "to": "crr",
+                "label": "MEF",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "otherRelationship": {
+                "from": "wyc",
+                "to": "crr",
+                "label": "WY type",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 476,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                447
+              ],
+              "to": [
+                422.5,
+                495
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "RDA",
+              "labelRelationship": {
+                "from": "rda",
+                "to": "crr",
+                "label": "RDA",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "otherRelationship": {
+                "from": "tif",
+                "to": "crr",
+                "label": "TIF",
+                "collectionIndex": 13,
+                "artifactIndex": 14
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 502,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                597
+              ],
+              "to": [
+                422.5,
+                501
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "TIF",
+              "labelRelationship": {
+                "from": "tif",
+                "to": "crr",
+                "label": "TIF",
+                "collectionIndex": 13,
+                "artifactIndex": 14
+              },
+              "otherRelationship": {
+                "from": "rda",
+                "to": "crr",
+                "label": "RDA",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 528,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                547
+              ],
+              "to": [
+                422.5,
+                499
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "rules",
+              "labelRelationship": {
+                "from": "crr",
+                "to": "mb",
+                "label": "rules",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "otherRelationship": {
+                "from": "scenarios",
+                "to": "mb",
+                "label": "scenarios",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 619.3,
+                "y": 427.5,
+                "width": 36.5,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                637.5,
+                597
+              ],
+              "to": [
+                637.5,
+                401
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "topology",
+              "labelRelationship": {
+                "from": "mapping",
+                "to": "mb",
+                "label": "topology",
+                "collectionIndex": 16,
+                "artifactIndex": 17
+              },
+              "otherRelationship": {
+                "from": "oir",
+                "to": "mb",
+                "label": "inputs",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 611.9,
+                "y": 376,
+                "width": 51.2,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                637.5,
+                247
+              ],
+              "to": [
+                637.5,
+                395
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "scenarios",
+              "labelRelationship": {
+                "from": "scenarios",
+                "to": "mb",
+                "label": "scenarios",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "otherRelationship": {
+                "from": "crr",
+                "to": "mb",
+                "label": "rules",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 609.5,
+                "y": 478,
+                "width": 56.1,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                637.5,
+                498
+              ],
+              "to": [
+                637.5,
+                399
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "flows",
+              "labelRelationship": {
+                "from": "mb",
+                "to": "tabular",
+                "label": "flows",
+                "collectionIndex": 19,
+                "artifactIndex": 20
+              },
+              "otherRelationship": {
+                "from": "mb",
+                "to": "records",
+                "label": "persist",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 834.3,
+                "y": 350.8,
+                "width": 36.5,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                852.5,
+                395
+              ],
+              "to": [
+                852.5,
+                247
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "scenarios",
+              "labelRelationship": {
+                "from": "mb",
+                "to": "daily",
+                "label": "scenarios",
+                "collectionIndex": 20,
+                "artifactIndex": 21
+              },
+              "otherRelationship": {
+                "from": "mb",
+                "to": "schematic",
+                "label": "flows",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 824.5,
+                "y": 453,
+                "width": 56.1,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                852.5,
+                399.5
+              ],
+              "to": [
+                852.5,
+                497
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "flows",
+              "labelRelationship": {
+                "from": "mb",
+                "to": "schematic",
+                "label": "flows",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "otherRelationship": {
+                "from": "mb",
+                "to": "daily",
+                "label": "scenarios",
+                "collectionIndex": 20,
+                "artifactIndex": 21
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 834.3,
+                "y": 427.3,
+                "width": 36.5,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                852.5,
+                401
+              ],
+              "to": [
+                852.5,
+                547
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "flows",
+              "labelRelationship": {
+                "from": "mb",
+                "to": "schematic",
+                "label": "flows",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "otherRelationship": {
+                "from": "mb",
+                "to": "gismap",
+                "label": "results",
+                "collectionIndex": 22,
+                "artifactIndex": 23
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 834.3,
+                "y": 427.3,
+                "width": 36.5,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                852.5,
+                398
+              ],
+              "to": [
+                852.5,
+                447
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "results",
+              "labelRelationship": {
+                "from": "mb",
+                "to": "gismap",
+                "label": "results",
+                "collectionIndex": 22,
+                "artifactIndex": 23
+              },
+              "otherRelationship": {
+                "from": "mb",
+                "to": "daily",
+                "label": "scenarios",
+                "collectionIndex": 20,
+                "artifactIndex": 21
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 829.4,
+                "y": 401.5,
+                "width": 46.3,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                852.5,
+                401
+              ],
+              "to": [
+                852.5,
+                547
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "results",
+              "labelRelationship": {
+                "from": "mb",
+                "to": "gismap",
+                "label": "results",
+                "collectionIndex": 22,
+                "artifactIndex": 23
+              },
+              "otherRelationship": {
+                "from": "mb",
+                "to": "schematic",
+                "label": "flows",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 829.4,
+                "y": 401.5,
+                "width": 46.3,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                852.5,
+                399.5
+              ],
+              "to": [
+                852.5,
+                497
+              ]
+            }
+          ]
+        },
+        "updateNotice": {
+          "embedded": true,
+          "installedVersion": "3.3.4",
+          "availableVersion": "3.3.5"
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 501,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\05-mass-balance-dataflow\\mass-balance-data-lineage.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\05-mass-balance-dataflow\\mass-balance-data-lineage.html",
+        "artifact": {
+          "sha256": "85da0f8bc243856f3a6b0dd4c1f8e6044c30280aa225eae8d3037d1f7b682226",
+          "bytes": 977678
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": [
+              "[composition/label-route-clearance] standard label \"1\" on relationship \"measovr\" -> \"oir\" is 0px from relationship \"syncmeas\" -> \"oir\" segment 1 [422.5, 147] -> [422.5, 244] with 16px hidden by the mask (minimum 2px) — use renderer-supported label controls (message y for sequence; otherwise labelAt, labelDx, labelDy, or labelSegment), or adjust the other relationship route/via/channel.",
+              "[composition/label-route-clearance] standard label \"1\" on relationship \"measovr\" -> \"oir\" is 0px from relationship \"manual\" -> \"oir\" segment 1 [422.5, 197] -> [422.5, 245.5] with 16px hidden by the mask (minimum 2px) — use renderer-supported label controls (message y for sequence; otherwise labelAt, labelDx, labelDy, or labelSegment), or adjust the other relationship route/via/channel.",
+              "[composition/label-route-clearance] standard label \"3\" on relationship \"manual\" -> \"oir\" is 0px from relationship \"syncmeas\" -> \"oir\" segment 1 [422.5, 147] -> [422.5, 244] with 16px hidden by the mask (minimum 2px) — use renderer-supported label controls (message y for sequence; otherwise labelAt, labelDx, labelDy, or labelSegment), or adjust the other relationship route/via/channel.",
+              "[composition/label-route-clearance] standard label \"1\" on relationship \"demovr\" -> \"oir\" is 0px from relationship \"syncdemand\" -> \"oir\" segment 1 [422.5, 297] -> [422.5, 248.5] with 16px hidden by the mask (minimum 2px) — use renderer-supported label controls (message y for sequence; otherwise labelAt, labelDx, labelDy, or labelSegment), or adjust the other relationship route/via/channel.",
+              "[composition/label-route-clearance] standard label \"2\" on relationship \"syncdemand\" -> \"oir\" is 0px from relationship \"demovr\" -> \"oir\" segment 1 [422.5, 347] -> [422.5, 250] with 16px hidden by the mask (minimum 2px) — use renderer-supported label controls (message y for sequence; otherwise labelAt, labelDx, labelDy, or labelSegment), or adjust the other relationship route/via/channel.",
+              "[composition/label-route-clearance] standard label \"MEF\" on relationship \"mef\" -> \"crr\" is 0px from relationship \"wyc\" -> \"crr\" segment 1 [422.5, 447] -> [422.5, 495] with 16px hidden by the mask (minimum 2px) — use renderer-supported label controls (message y for sequence; otherwise labelAt, labelDx, labelDy, or labelSegment), or adjust the other relationship route/via/channel.",
+              "[composition/label-route-clearance] standard label \"RDA\" on relationship \"rda\" -> \"crr\" is 0px from relationship \"tif\" -> \"crr\" segment 1 [422.5, 597] -> [422.5, 501] with 16px hidden by the mask (minimum 2px) — use renderer-supported label controls (message y for sequence; otherwise labelAt, labelDx, labelDy, or labelSegment), or adjust the other relationship route/via/channel.",
+              "[composition/label-route-clearance] standard label \"TIF\" on relationship \"tif\" -> \"crr\" is 0px from relationship \"rda\" -> \"crr\" segment 1 [422.5, 547] -> [422.5, 499] with 16px hidden by the mask (minimum 2px) — use renderer-supported label controls (message y for sequence; otherwise labelAt, labelDx, labelDy, or labelSegment), or adjust the other relationship route/via/channel.",
+              "[composition/label-route-clearance] standard label \"rules\" on relationship \"crr\" -> \"mb\" is 0px from relationship \"scenarios\" -> \"mb\" segment 1 [637.5, 597] -> [637.5, 401] with 16px hidden by the mask (minimum 2px) — use renderer-supported label controls (message y for sequence; otherwise labelAt, labelDx, labelDy, or labelSegment), or adjust the other relationship route/via/channel.",
+              "[composition/label-route-clearance] standard label \"topology\" on relationship \"mapping\" -> \"mb\" is 0px from relationship \"oir\" -> \"mb\" segment 1 [637.5, 247] -> [637.5, 395] with 16px hidden by the mask (minimum 2px) — use renderer-supported label controls (message y for sequence; otherwise labelAt, labelDx, labelDy, or labelSegment), or adjust the other relationship route/via/channel.",
+              "[composition/label-route-clearance] standard label \"scenarios\" on relationship \"scenarios\" -> \"mb\" is 0px from relationship \"crr\" -> \"mb\" segment 1 [637.5, 498] -> [637.5, 399] with 16px hidden by the mask (minimum 2px) — use renderer-supported label controls (message y for sequence; otherwise labelAt, labelDx, labelDy, or labelSegment), or adjust the other relationship route/via/channel.",
+              "[composition/label-route-clearance] standard label \"flows\" on relationship \"mb\" -> \"tabular\" is 0px from relationship \"mb\" -> \"records\" segment 1 [852.5, 395] -> [852.5, 247] with 16px hidden by the mask (minimum 2px) — use renderer-supported label controls (message y for sequence; otherwise labelAt, labelDx, labelDy, or labelSegment), or adjust the other relationship route/via/channel.",
+              "[composition/label-route-clearance] standard label \"scenarios\" on relationship \"mb\" -> \"daily\" is 0px from relationship \"mb\" -> \"schematic\" segment 1 [852.5, 399.5] -> [852.5, 497] with 16px hidden by the mask (minimum 2px) — use renderer-supported label controls (message y for sequence; otherwise labelAt, labelDx, labelDy, or labelSegment), or adjust the other relationship route/via/channel.",
+              "[composition/label-route-clearance] standard label \"flows\" on relationship \"mb\" -> \"schematic\" is 0px from relationship \"mb\" -> \"daily\" segment 1 [852.5, 401] -> [852.5, 547] with 16px hidden by the mask (minimum 2px) — use renderer-supported label controls (message y for sequence; otherwise labelAt, labelDx, labelDy, or labelSegment), or adjust the other relationship route/via/channel.",
+              "[composition/label-route-clearance] standard label \"flows\" on relationship \"mb\" -> \"schematic\" is 0px from relationship \"mb\" -> \"gismap\" segment 1 [852.5, 398] -> [852.5, 447] with 16px hidden by the mask (minimum 2px) — use renderer-supported label controls (message y for sequence; otherwise labelAt, labelDx, labelDy, or labelSegment), or adjust the other relationship route/via/channel.",
+              "[composition/label-route-clearance] standard label \"results\" on relationship \"mb\" -> \"gismap\" is 0px from relationship \"mb\" -> \"daily\" segment 1 [852.5, 401] -> [852.5, 547] with 16px hidden by the mask (minimum 2px) — use renderer-supported label controls (message y for sequence; otherwise labelAt, labelDx, labelDy, or labelSegment), or adjust the other relationship route/via/channel.",
+              "[composition/label-route-clearance] standard label \"results\" on relationship \"mb\" -> \"gismap\" is 0px from relationship \"mb\" -> \"schematic\" segment 1 [852.5, 399.5] -> [852.5, 497] with 16px hidden by the mask (minimum 2px) — use renderer-supported label controls (message y for sequence; otherwise labelAt, labelDx, labelDy, or labelSegment), or adjust the other relationship route/via/channel."
+            ]
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "standard",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 17
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 17,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 0,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 6.027777777777779,
+            "maxBends": 2,
+            "routesOverSuggestedBends": 0,
+            "maxStretch": 1.118,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 42.5,
+            "minInteriorSegmentPx": 48,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": []
+          },
+          "leadingSpace": {
+            "measured": false,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": null,
+            "requestedTargetMet": null,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "weather"
+            },
+            "minimumSourceTextPx": 7,
+            "minimumProjectedTextPx": 6.027777777777779,
+            "semanticTextCount": 75
+          },
+          "issues": [
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "1",
+              "labelRelationship": {
+                "from": "measovr",
+                "to": "oir",
+                "label": "1",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "from": "syncmeas",
+                "to": "oir",
+                "label": "2",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 226,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                147
+              ],
+              "to": [
+                422.5,
+                244
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "1",
+              "labelRelationship": {
+                "from": "measovr",
+                "to": "oir",
+                "label": "1",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "from": "manual",
+                "to": "oir",
+                "label": "3",
+                "collectionIndex": 5,
+                "artifactIndex": 6
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 226,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                197
+              ],
+              "to": [
+                422.5,
+                245.5
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "3",
+              "labelRelationship": {
+                "from": "manual",
+                "to": "oir",
+                "label": "3",
+                "collectionIndex": 5,
+                "artifactIndex": 6
+              },
+              "otherRelationship": {
+                "from": "syncmeas",
+                "to": "oir",
+                "label": "2",
+                "collectionIndex": 4,
+                "artifactIndex": 5
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 200.3,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                147
+              ],
+              "to": [
+                422.5,
+                244
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "1",
+              "labelRelationship": {
+                "from": "demovr",
+                "to": "oir",
+                "label": "1",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "otherRelationship": {
+                "from": "syncdemand",
+                "to": "oir",
+                "label": "2",
+                "collectionIndex": 7,
+                "artifactIndex": 8
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 277.5,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                297
+              ],
+              "to": [
+                422.5,
+                248.5
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "2",
+              "labelRelationship": {
+                "from": "syncdemand",
+                "to": "oir",
+                "label": "2",
+                "collectionIndex": 7,
+                "artifactIndex": 8
+              },
+              "otherRelationship": {
+                "from": "demovr",
+                "to": "oir",
+                "label": "1",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 251.8,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                347
+              ],
+              "to": [
+                422.5,
+                250
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "MEF",
+              "labelRelationship": {
+                "from": "mef",
+                "to": "crr",
+                "label": "MEF",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "otherRelationship": {
+                "from": "wyc",
+                "to": "crr",
+                "label": "WY type",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 476,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                447
+              ],
+              "to": [
+                422.5,
+                495
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "RDA",
+              "labelRelationship": {
+                "from": "rda",
+                "to": "crr",
+                "label": "RDA",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "otherRelationship": {
+                "from": "tif",
+                "to": "crr",
+                "label": "TIF",
+                "collectionIndex": 13,
+                "artifactIndex": 14
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 502,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                597
+              ],
+              "to": [
+                422.5,
+                501
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "TIF",
+              "labelRelationship": {
+                "from": "tif",
+                "to": "crr",
+                "label": "TIF",
+                "collectionIndex": 13,
+                "artifactIndex": 14
+              },
+              "otherRelationship": {
+                "from": "rda",
+                "to": "crr",
+                "label": "RDA",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 405.5,
+                "y": 528,
+                "width": 34,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                422.5,
+                547
+              ],
+              "to": [
+                422.5,
+                499
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "rules",
+              "labelRelationship": {
+                "from": "crr",
+                "to": "mb",
+                "label": "rules",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "otherRelationship": {
+                "from": "scenarios",
+                "to": "mb",
+                "label": "scenarios",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 619.3,
+                "y": 427.5,
+                "width": 36.5,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                637.5,
+                597
+              ],
+              "to": [
+                637.5,
+                401
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "topology",
+              "labelRelationship": {
+                "from": "mapping",
+                "to": "mb",
+                "label": "topology",
+                "collectionIndex": 16,
+                "artifactIndex": 17
+              },
+              "otherRelationship": {
+                "from": "oir",
+                "to": "mb",
+                "label": "inputs",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 611.9,
+                "y": 376,
+                "width": 51.2,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                637.5,
+                247
+              ],
+              "to": [
+                637.5,
+                395
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "scenarios",
+              "labelRelationship": {
+                "from": "scenarios",
+                "to": "mb",
+                "label": "scenarios",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "otherRelationship": {
+                "from": "crr",
+                "to": "mb",
+                "label": "rules",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 609.5,
+                "y": 478,
+                "width": 56.1,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                637.5,
+                498
+              ],
+              "to": [
+                637.5,
+                399
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "flows",
+              "labelRelationship": {
+                "from": "mb",
+                "to": "tabular",
+                "label": "flows",
+                "collectionIndex": 19,
+                "artifactIndex": 20
+              },
+              "otherRelationship": {
+                "from": "mb",
+                "to": "records",
+                "label": "persist",
+                "collectionIndex": 18,
+                "artifactIndex": 19
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 834.3,
+                "y": 350.8,
+                "width": 36.5,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                852.5,
+                395
+              ],
+              "to": [
+                852.5,
+                247
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "scenarios",
+              "labelRelationship": {
+                "from": "mb",
+                "to": "daily",
+                "label": "scenarios",
+                "collectionIndex": 20,
+                "artifactIndex": 21
+              },
+              "otherRelationship": {
+                "from": "mb",
+                "to": "schematic",
+                "label": "flows",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 824.5,
+                "y": 453,
+                "width": 56.1,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                852.5,
+                399.5
+              ],
+              "to": [
+                852.5,
+                497
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "flows",
+              "labelRelationship": {
+                "from": "mb",
+                "to": "schematic",
+                "label": "flows",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "otherRelationship": {
+                "from": "mb",
+                "to": "daily",
+                "label": "scenarios",
+                "collectionIndex": 20,
+                "artifactIndex": 21
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 834.3,
+                "y": 427.3,
+                "width": 36.5,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                852.5,
+                401
+              ],
+              "to": [
+                852.5,
+                547
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "flows",
+              "labelRelationship": {
+                "from": "mb",
+                "to": "schematic",
+                "label": "flows",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "otherRelationship": {
+                "from": "mb",
+                "to": "gismap",
+                "label": "results",
+                "collectionIndex": 22,
+                "artifactIndex": 23
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 834.3,
+                "y": 427.3,
+                "width": 36.5,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                852.5,
+                398
+              ],
+              "to": [
+                852.5,
+                447
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "results",
+              "labelRelationship": {
+                "from": "mb",
+                "to": "gismap",
+                "label": "results",
+                "collectionIndex": 22,
+                "artifactIndex": 23
+              },
+              "otherRelationship": {
+                "from": "mb",
+                "to": "daily",
+                "label": "scenarios",
+                "collectionIndex": 20,
+                "artifactIndex": 21
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 829.4,
+                "y": 401.5,
+                "width": 46.3,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                852.5,
+                401
+              ],
+              "to": [
+                852.5,
+                547
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/label-route-clearance",
+              "label": "results",
+              "labelRelationship": {
+                "from": "mb",
+                "to": "gismap",
+                "label": "results",
+                "collectionIndex": 22,
+                "artifactIndex": 23
+              },
+              "otherRelationship": {
+                "from": "mb",
+                "to": "schematic",
+                "label": "flows",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "segmentIndex": 1,
+              "labelRect": {
+                "x": 829.4,
+                "y": 401.5,
+                "width": 46.3,
+                "height": 16
+              },
+              "clearance": 0,
+              "intersectionLength": 16,
+              "threshold": 2,
+              "from": [
+                852.5,
+                399.5
+              ],
+              "to": [
+                852.5,
+                497
+              ]
+            }
+          ]
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "c005e9b9-df17-4b1d-93a0-5aa46a3a7337"
+      }
+    },
+    "browser-check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 4417,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "browser-check",
+        "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\05-mass-balance-dataflow\\mass-balance-data-lineage.html",
+        "--json",
+        "--require-provenance",
+        "--out-dir",
+        "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\05"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "pass",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "c005e9b9-df17-4b1d-93a0-5aa46a3a7337",
+        "artifact": {
+          "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\05-mass-balance-dataflow\\mass-balance-data-lineage.html",
+          "sha256": "85da0f8bc243856f3a6b0dd4c1f8e6044c30280aa225eae8d3037d1f7b682226",
+          "bytes": 977678
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe"
+        },
+        "diagnostics": [],
+        "containment": {
+          "status": "pass",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1089,
+              "diagramWidth": 1059,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 115,
+                "diagramChromePx": 78,
+                "svgPx": 682,
+                "cardsPx": 0,
+                "viewBoxHeight": 696
+              },
+              "viewBoxWidth": 1080,
+              "minimumProjectedNodeTextPx": 6.863888888888889,
+              "minimumProjectedNonEdgeTextPx": 6.863888888888889,
+              "minimumProjectedEdgeTextPx": 7.844444444444444,
+              "minimumProjectedNodeText": "info only",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "weather"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1142,
+              "diagramWidth": 1112,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 123,
+                "diagramChromePx": 84,
+                "svgPx": 717,
+                "cardsPx": 0,
+                "viewBoxHeight": 696
+              },
+              "viewBoxWidth": 1080,
+              "minimumProjectedNodeTextPx": 7,
+              "minimumProjectedNonEdgeTextPx": 7,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "info only",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "weather"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1325,
+              "diagramWidth": 1295,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 86,
+                "diagramChromePx": 84,
+                "svgPx": 835,
+                "cardsPx": 0,
+                "viewBoxHeight": 696
+              },
+              "viewBoxWidth": 1080,
+              "minimumProjectedNodeTextPx": 7,
+              "minimumProjectedNonEdgeTextPx": 7,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "info only",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "weather"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1689,
+              "diagramWidth": 1639,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 94,
+                "diagramChromePx": 94,
+                "svgPx": 1056,
+                "cardsPx": 0,
+                "viewBoxHeight": 696
+              },
+              "viewBoxWidth": 1080,
+              "minimumProjectedNodeTextPx": 7,
+              "minimumProjectedNonEdgeTextPx": 7,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "info only",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "weather"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "themeStates": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            }
+          ]
+        },
+        "readability": {
+          "status": "pass",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1089,
+              "diagramWidth": 1059,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 115,
+                "diagramChromePx": 78,
+                "svgPx": 682,
+                "cardsPx": 0,
+                "viewBoxHeight": 696
+              },
+              "viewBoxWidth": 1080,
+              "minimumProjectedNodeTextPx": 6.863888888888889,
+              "minimumProjectedNonEdgeTextPx": 6.863888888888889,
+              "minimumProjectedEdgeTextPx": 7.844444444444444,
+              "minimumProjectedNodeText": "info only",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "weather"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1142,
+              "diagramWidth": 1112,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 123,
+                "diagramChromePx": 84,
+                "svgPx": 717,
+                "cardsPx": 0,
+                "viewBoxHeight": 696
+              },
+              "viewBoxWidth": 1080,
+              "minimumProjectedNodeTextPx": 7,
+              "minimumProjectedNonEdgeTextPx": 7,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "info only",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "weather"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1325,
+              "diagramWidth": 1295,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 86,
+                "diagramChromePx": 84,
+                "svgPx": 835,
+                "cardsPx": 0,
+                "viewBoxHeight": 696
+              },
+              "viewBoxWidth": 1080,
+              "minimumProjectedNodeTextPx": 7,
+              "minimumProjectedNonEdgeTextPx": 7,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "info only",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "weather"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1689,
+              "diagramWidth": 1639,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 94,
+                "diagramChromePx": 94,
+                "svgPx": 1056,
+                "cardsPx": 0,
+                "viewBoxHeight": 696
+              },
+              "viewBoxWidth": 1080,
+              "minimumProjectedNodeTextPx": 7,
+              "minimumProjectedNonEdgeTextPx": 7,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "info only",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "weather"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "viewerChrome": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1089,
+              "diagramWidth": 1059,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 115,
+                "diagramChromePx": 78,
+                "svgPx": 682,
+                "cardsPx": 0,
+                "viewBoxHeight": 696
+              },
+              "viewBoxWidth": 1080,
+              "minimumProjectedNodeTextPx": 6.863888888888889,
+              "minimumProjectedNonEdgeTextPx": 6.863888888888889,
+              "minimumProjectedEdgeTextPx": 7.844444444444444,
+              "minimumProjectedNodeText": "info only",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "weather"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1142,
+              "diagramWidth": 1112,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 123,
+                "diagramChromePx": 84,
+                "svgPx": 717,
+                "cardsPx": 0,
+                "viewBoxHeight": 696
+              },
+              "viewBoxWidth": 1080,
+              "minimumProjectedNodeTextPx": 7,
+              "minimumProjectedNonEdgeTextPx": 7,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "info only",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "weather"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1325,
+              "diagramWidth": 1295,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 86,
+                "diagramChromePx": 84,
+                "svgPx": 835,
+                "cardsPx": 0,
+                "viewBoxHeight": 696
+              },
+              "viewBoxWidth": 1080,
+              "minimumProjectedNodeTextPx": 7,
+              "minimumProjectedNonEdgeTextPx": 7,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "info only",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "weather"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": null,
+              "ok": true,
+              "readerWidth": 1689,
+              "diagramWidth": 1639,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 94,
+                "diagramChromePx": 94,
+                "svgPx": 1056,
+                "cardsPx": 0,
+                "viewBoxHeight": 696
+              },
+              "viewBoxWidth": 1080,
+              "minimumProjectedNodeTextPx": 7,
+              "minimumProjectedNonEdgeTextPx": 7,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "info only",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "weather"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "directory": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\05",
+          "receipt": "mass-balance-data-lineage.browser-check.json",
+          "files": []
+        }
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\05\\mass-balance-data-lineage.finalize.json",
+    "summaryReceipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\05\\mass-balance-data-lineage.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\05\\mass-balance-data-lineage.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2026-12-07T06:02:24.620Z",
+  "durationMs": 7767,
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-07T05:55:12.077Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-07T05:55:12.077Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
+  }
+}

@@ -1,0 +1,978 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "FIIP DST — Test and Production Deployment Architecture",
+  "subtitle": "Proposed GEI-hosted test and potential BIA-hosted production - hosting subject to approval",
+  "output": "test-production-deployment.html",
+  "visual_preset": "blueprint",
+  "quality_profile": "standard",
+  "viewBox": [
+   1740,
+   900
+  ],
+  "views": [
+   {
+    "id": "test",
+    "label": "Test environment",
+    "focus": [
+     "dev",
+     "stk",
+     "t_web",
+     "t_api",
+     "t_wrk",
+     "t_db",
+     "t_cfg",
+     "t_crd",
+     "aq",
+     "wd"
+    ],
+    "note": "GEI-hosted, reviewed by FIIP stakeholders; approved datasets, test interfaces, fixtures or simulators only."
+   },
+   {
+    "id": "prod",
+    "label": "Production environment",
+    "focus": [
+     "ops",
+     "p_web",
+     "p_api",
+     "p_wrk",
+     "p_db",
+     "p_hist",
+     "p_crd",
+     "aq",
+     "wd"
+    ],
+    "note": "Subject to approval; separately authorized integrations, independent of GEI infrastructure."
+   },
+   {
+    "id": "release",
+    "label": "Release deployment",
+    "focus": [
+     "rel",
+     "t_web",
+     "p_web"
+    ],
+    "note": "Software artifacts only. No test data flows into production."
+   },
+   {
+    "id": "external",
+    "label": "External dependencies",
+    "focus": [
+     "idp",
+     "aq",
+     "wd",
+     "wsys",
+     "wq",
+     "gis",
+     "wx"
+    ],
+    "note": "Shared dependencies; the Water Ticketing System is a separate application."
+   }
+  ]
+ },
+ "components": [
+  {
+   "id": "t_web",
+   "type": "frontend",
+   "label": "DST Web Application",
+   "sublabel": "views + workspace",
+   "explanation": "DST web application: data views, decision workspace, historical browser and PDF exports. Same logical component in both environments. Open: network connectivity to users (VPN, firewall, public exposure) is undecided.",
+   "pos": [
+    140,
+    150
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "GEI (proposed)"
+  },
+  {
+   "id": "t_iam",
+   "type": "security",
+   "label": "Identity + Access",
+   "sublabel": "roles, permissions",
+   "explanation": "Identity and Access Management: authenticates and applies roles and permissions. Open: authentication arrangements - the organizational identity provider is proposed and unconfirmed, so local accounts may be needed. Security authorization for each environment is unresolved.",
+   "pos": [
+    520,
+    150
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "GEI (proposed)"
+  },
+  {
+   "id": "t_api",
+   "type": "backend",
+   "label": "Application API",
+   "sublabel": "coordinates requests",
+   "explanation": "Application API coordinates frontend requests, synchronization, calculations, decisions, history and reports. A logical component, not necessarily a separate service.",
+   "pos": [
+    40,
+    270
+   ],
+   "size": [
+    380,
+    62
+   ],
+   "tag": "GEI (proposed)"
+  },
+  {
+   "id": "t_mb",
+   "type": "backend",
+   "label": "Mass Balance API",
+   "sublabel": "calculations",
+   "explanation": "Mass Balance API: runs the mass balance from resolved inputs, rules and topology.",
+   "pos": [
+    40,
+    380
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "GEI (proposed)"
+  },
+  {
+   "id": "t_ddm",
+   "type": "backend",
+   "label": "Daily Decisions",
+   "sublabel": "drafts + finalization",
+   "explanation": "Daily Decision Management: drafts, scenarios, review and authorized finalization.",
+   "pos": [
+    200,
+    380
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "GEI (proposed)"
+  },
+  {
+   "id": "t_rep",
+   "type": "backend",
+   "label": "Reporting + PDF",
+   "sublabel": "instructions",
+   "explanation": "Reporting and PDF generation from finalized decisions for ISO field personnel.",
+   "pos": [
+    360,
+    380
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "GEI (proposed)"
+  },
+  {
+   "id": "t_hdm",
+   "type": "backend",
+   "label": "Historical Decisions",
+   "sublabel": "snapshots + annotations",
+   "explanation": "Historical Decision Management: finalized decisions, snapshots, actual actions and annotations.",
+   "pos": [
+    200,
+    480
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "GEI (proposed)"
+  },
+  {
+   "id": "t_wrk",
+   "type": "backend",
+   "label": "Integration Workers",
+   "sublabel": "scheduled + event-driven",
+   "explanation": "Integration and synchronization workers: retrieve AQUARIUS measurements, Water Ticketing demand, GIS layers and weather, and persist them locally. Each environment has its own separately authorized integration paths; neither inherits the other's access.",
+   "pos": [
+    530,
+    240
+   ],
+   "size": [
+    140,
+    560
+   ],
+   "tag": "GEI (proposed)"
+  },
+  {
+   "id": "p_web",
+   "type": "frontend",
+   "label": "DST Web Application",
+   "sublabel": "views + workspace",
+   "explanation": "DST web application: data views, decision workspace, historical browser and PDF exports. Same logical component in both environments. Open: network connectivity to users (VPN, firewall, public exposure) is undecided.",
+   "pos": [
+    1460,
+    150
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "BIA (pending approval)"
+  },
+  {
+   "id": "p_iam",
+   "type": "security",
+   "label": "Identity + Access",
+   "sublabel": "roles, permissions",
+   "explanation": "Identity and Access Management: authenticates and applies roles and permissions. Open: authentication arrangements - the organizational identity provider is proposed and unconfirmed, so local accounts may be needed. Security authorization for each environment is unresolved.",
+   "pos": [
+    1080,
+    150
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "BIA (pending approval)"
+  },
+  {
+   "id": "p_api",
+   "type": "backend",
+   "label": "Application API",
+   "sublabel": "coordinates requests",
+   "explanation": "Application API coordinates frontend requests, synchronization, calculations, decisions, history and reports. A logical component, not necessarily a separate service.",
+   "pos": [
+    1320,
+    270
+   ],
+   "size": [
+    380,
+    62
+   ],
+   "tag": "BIA (pending approval)"
+  },
+  {
+   "id": "p_mb",
+   "type": "backend",
+   "label": "Mass Balance API",
+   "sublabel": "calculations",
+   "explanation": "Mass Balance API: runs the mass balance from resolved inputs, rules and topology.",
+   "pos": [
+    1560,
+    380
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "BIA (pending approval)"
+  },
+  {
+   "id": "p_ddm",
+   "type": "backend",
+   "label": "Daily Decisions",
+   "sublabel": "drafts + finalization",
+   "explanation": "Daily Decision Management: drafts, scenarios, review and authorized finalization.",
+   "pos": [
+    1400,
+    380
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "BIA (pending approval)"
+  },
+  {
+   "id": "p_rep",
+   "type": "backend",
+   "label": "Reporting + PDF",
+   "sublabel": "instructions",
+   "explanation": "Reporting and PDF generation from finalized decisions for ISO field personnel.",
+   "pos": [
+    1240,
+    380
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "BIA (pending approval)"
+  },
+  {
+   "id": "p_hdm",
+   "type": "backend",
+   "label": "Historical Decisions",
+   "sublabel": "snapshots + annotations",
+   "explanation": "Historical Decision Management: finalized decisions, snapshots, actual actions and annotations.",
+   "pos": [
+    1400,
+    480
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "BIA (pending approval)"
+  },
+  {
+   "id": "p_wrk",
+   "type": "backend",
+   "label": "Integration Workers",
+   "sublabel": "scheduled + event-driven",
+   "explanation": "Integration and synchronization workers: retrieve AQUARIUS measurements, Water Ticketing demand, GIS layers and weather, and persist them locally. Each environment has its own separately authorized integration paths; neither inherits the other's access.",
+   "pos": [
+    1070,
+    240
+   ],
+   "size": [
+    140,
+    560
+   ],
+   "tag": "BIA (pending approval)"
+  },
+  {
+   "id": "t_db",
+   "type": "database",
+   "label": "Test Database",
+   "sublabel": "approved datasets + fixtures",
+   "explanation": "Test database. Seeded from approved datasets, test interfaces, fixtures or simulators; never populated by replication from or to production. Open: monitoring and backups for the GEI-hosted test environment.",
+   "pos": [
+    360,
+    580
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "GEI (proposed)"
+  },
+  {
+   "id": "t_cfg",
+   "type": "database",
+   "label": "Test Configuration",
+   "sublabel": "endpoints, rules, flags",
+   "explanation": "Test configuration, pointing only at approved test interfaces. Open: test interface availability.",
+   "pos": [
+    360,
+    670
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "GEI (proposed)"
+  },
+  {
+   "id": "t_crd",
+   "type": "security",
+   "label": "Test Credentials",
+   "sublabel": "test-scoped secrets",
+   "explanation": "Test credentials scoped to test interfaces only. Never production credentials. Open: external API permissions and security authorization.",
+   "pos": [
+    360,
+    760
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "GEI (proposed)"
+  },
+  {
+   "id": "p_hist",
+   "type": "database",
+   "label": "Historical Records",
+   "sublabel": "operational records",
+   "explanation": "Historical operational records held in the production environment. Finalized records are independent of later source changes. Open: long-term retention and maintenance responsibility.",
+   "pos": [
+    1240,
+    480
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "BIA (pending approval)"
+  },
+  {
+   "id": "p_db",
+   "type": "database",
+   "label": "Production Database",
+   "sublabel": "operational data",
+   "explanation": "Production database. Independent of the test database; there is no replication from test into production. Open: monitoring and backups, and disaster recovery, are unresolved.",
+   "pos": [
+    1240,
+    580
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "BIA (pending approval)"
+  },
+  {
+   "id": "p_cfg",
+   "type": "database",
+   "label": "Production Config",
+   "sublabel": "endpoints, rules, flags",
+   "explanation": "Production configuration. Open: production hosting approval and network connectivity.",
+   "pos": [
+    1240,
+    670
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "BIA (pending approval)"
+  },
+  {
+   "id": "p_crd",
+   "type": "security",
+   "label": "Production Credentials",
+   "sublabel": "production secrets",
+   "explanation": "Production credentials held and managed in the production environment, not by GEI. Open: external API permissions, authentication arrangements, security authorization.",
+   "pos": [
+    1240,
+    760
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "BIA (pending approval)"
+  },
+  {
+   "id": "dev",
+   "type": "external",
+   "label": "GEI Developers",
+   "sublabel": "build + debug",
+   "explanation": "GEI developers access the test environment for development and debugging. They do not access production.",
+   "pos": [
+    60,
+    30
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "GEI"
+  },
+  {
+   "id": "stk",
+   "type": "external",
+   "label": "FIIP Stakeholders",
+   "sublabel": "review + acceptance",
+   "explanation": "FIIP stakeholders access the test environment for review and acceptance before any production use.",
+   "pos": [
+    300,
+    30
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "FIIP"
+  },
+  {
+   "id": "ops",
+   "type": "external",
+   "label": "FIIP Operational Users",
+   "sublabel": "daily decisions",
+   "explanation": "FIIP operational users access the production environment for daily operational decisions.",
+   "pos": [
+    1300,
+    30
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "FIIP"
+  },
+  {
+   "id": "rel",
+   "type": "cloud",
+   "label": "GEI Release Artifacts",
+   "sublabel": "versioned builds",
+   "explanation": "Versioned DST software release artifacts built by GEI and deployed into both environments. After handoff, production runs independently of GEI infrastructure. Open: long-term maintenance and update responsibility for production.",
+   "pos": [
+    800,
+    30
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "GEI"
+  },
+  {
+   "id": "idp",
+   "type": "security",
+   "label": "Identity Provider",
+   "sublabel": "Entra ID / SSO (proposed)",
+   "explanation": "Proposed organizational identity provider. Not confirmed. Open: authentication arrangements, and separate trust configuration for test and production.",
+   "pos": [
+    800,
+    150
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "proposed"
+  },
+  {
+   "id": "aq",
+   "type": "cloud",
+   "label": "AQUARIUS Publish API",
+   "sublabel": "AQUARIUS Cloud",
+   "explanation": "AQUARIUS Cloud Publish API, hosted by Aquatic Informatics and contracted through CSKT. Production access requires explicit permission. Test access must use approved datasets or a test interface. Open: external API permissions.",
+   "pos": [
+    800,
+    240
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "CSKT"
+  },
+  {
+   "id": "wd",
+   "type": "external",
+   "label": "Demand Retrieval",
+   "sublabel": "Water Ticketing interface",
+   "explanation": "Water Ticketing demand retrieval interface. Open: whether a test interface exists (test interface availability) and what production permissions BIA will grant.",
+   "pos": [
+    800,
+    350
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "BIA"
+  },
+  {
+   "id": "wsys",
+   "type": "external",
+   "label": "BIA Water Ticketing",
+   "sublabel": "existing, separate app",
+   "explanation": "Existing BIA Water Ticketing System (ArcGIS and Python based). A separate application, not part of the DST. Shown only as the owner of the demand interface and the proposed queue.",
+   "pos": [
+    800,
+    450
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "BIA"
+  },
+  {
+   "id": "wq",
+   "type": "messagebus",
+   "label": "Message Queue",
+   "sublabel": "proposed",
+   "explanation": "Proposed Water Ticketing message queue for notifying the DST that demand changed. Unconfirmed; the DST must still be able to refresh demand by retrieval.",
+   "pos": [
+    800,
+    550
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "BIA (proposed)"
+  },
+  {
+   "id": "gis",
+   "type": "database",
+   "label": "Shared GIS Data",
+   "sublabel": "layers + feature IDs",
+   "explanation": "Shared GIS source for spatial layers and feature identifiers. Open: network connectivity and access arrangements for each environment.",
+   "pos": [
+    800,
+    650
+   ],
+   "size": [
+    140,
+    62
+   ]
+  },
+  {
+   "id": "wx",
+   "type": "external",
+   "label": "Weather Provider",
+   "sublabel": "informational only",
+   "explanation": "Weather observations and forecasts, informational only. Open: external API permissions and any licensing for production.",
+   "pos": [
+    800,
+    740
+   ],
+   "size": [
+    140,
+    62
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "GEI-hosted test environment - proposed",
+   "wraps": [
+    "t_web",
+    "t_iam",
+    "t_api",
+    "t_mb",
+    "t_ddm",
+    "t_rep",
+    "t_hdm",
+    "t_wrk",
+    "t_db",
+    "t_cfg",
+    "t_crd"
+   ],
+   "pad": 22
+  },
+  {
+   "kind": "security-group",
+   "label": "Test data + secrets",
+   "wraps": [
+    "t_db",
+    "t_cfg",
+    "t_crd"
+   ],
+   "pad": 12
+  },
+  {
+   "kind": "region",
+   "label": "Potential BIA-hosted production - subject to approval",
+   "wraps": [
+    "p_web",
+    "p_iam",
+    "p_api",
+    "p_mb",
+    "p_ddm",
+    "p_rep",
+    "p_hdm",
+    "p_wrk",
+    "p_hist",
+    "p_db",
+    "p_cfg",
+    "p_crd"
+   ],
+   "pad": 22
+  },
+  {
+   "kind": "security-group",
+   "label": "Production data + secrets",
+   "wraps": [
+    "p_hist",
+    "p_db",
+    "p_cfg",
+    "p_crd"
+   ],
+   "pad": 12
+  },
+  {
+   "kind": "region",
+   "label": "Shared external dependencies - not part of the DST",
+   "wraps": [
+    "idp",
+    "aq",
+    "wd",
+    "wsys",
+    "wq",
+    "gis",
+    "wx"
+   ],
+   "pad": 18
+  },
+  {
+   "kind": "security-group",
+   "label": "Existing Water Ticketing System (separate)",
+   "wraps": [
+    "wd",
+    "wsys",
+    "wq"
+   ],
+   "pad": 10
+  }
+ ],
+ "connections": [
+  {
+   "from": "dev",
+   "to": "t_web",
+   "label": "develop + debug",
+   "labelAt": [
+    156,
+    106
+   ]
+  },
+  {
+   "from": "stk",
+   "to": "t_web",
+   "label": "review + accept",
+   "labelAt": [
+    330,
+    120
+   ]
+  },
+  {
+   "from": "ops",
+   "to": "p_web",
+   "label": "daily operations",
+   "variant": "emphasis"
+  },
+  {
+   "from": "t_web",
+   "to": "t_api",
+   "label": "HTTPS",
+   "labelAt": [
+    210,
+    241
+   ]
+  },
+  {
+   "from": "t_web",
+   "to": "t_iam",
+   "label": "sign-in",
+   "variant": "security",
+   "labelDy": 16
+  },
+  {
+   "from": "t_api",
+   "to": "t_mb"
+  },
+  {
+   "from": "t_api",
+   "to": "t_ddm"
+  },
+  {
+   "from": "t_api",
+   "to": "t_rep"
+  },
+  {
+   "from": "t_ddm",
+   "to": "t_hdm",
+   "label": "finalize",
+   "variant": "emphasis",
+   "labelAt": [
+    270,
+    461
+   ]
+  },
+  {
+   "from": "t_hdm",
+   "to": "t_rep"
+  },
+  {
+   "from": "t_api",
+   "to": "t_wrk",
+   "label": "coordinate"
+  },
+  {
+   "from": "p_web",
+   "to": "p_api",
+   "label": "HTTPS",
+   "labelAt": [
+    1530,
+    241
+   ]
+  },
+  {
+   "from": "p_web",
+   "to": "p_iam",
+   "label": "sign-in",
+   "variant": "security",
+   "labelDy": 16
+  },
+  {
+   "from": "p_api",
+   "to": "p_mb"
+  },
+  {
+   "from": "p_api",
+   "to": "p_ddm"
+  },
+  {
+   "from": "p_api",
+   "to": "p_rep"
+  },
+  {
+   "from": "p_ddm",
+   "to": "p_hdm",
+   "label": "finalize",
+   "variant": "emphasis",
+   "labelAt": [
+    1470,
+    461
+   ]
+  },
+  {
+   "from": "p_hdm",
+   "to": "p_rep"
+  },
+  {
+   "from": "p_api",
+   "to": "p_wrk",
+   "label": "coordinate"
+  },
+  {
+   "from": "t_hdm",
+   "to": "t_db",
+   "label": "persist"
+  },
+  {
+   "from": "t_wrk",
+   "to": "t_db",
+   "label": "sync"
+  },
+  {
+   "from": "t_cfg",
+   "to": "t_wrk"
+  },
+  {
+   "from": "t_crd",
+   "to": "t_wrk"
+  },
+  {
+   "from": "p_hdm",
+   "to": "p_hist",
+   "label": "archive",
+   "variant": "emphasis"
+  },
+  {
+   "from": "p_hdm",
+   "to": "p_db",
+   "label": "persist"
+  },
+  {
+   "from": "p_wrk",
+   "to": "p_db",
+   "label": "sync"
+  },
+  {
+   "from": "p_cfg",
+   "to": "p_wrk"
+  },
+  {
+   "from": "p_crd",
+   "to": "p_wrk"
+  },
+  {
+   "from": "t_wrk",
+   "to": "aq",
+   "label": "approved data",
+   "variant": "dashed"
+  },
+  {
+   "from": "t_wrk",
+   "to": "wd",
+   "label": "test interface",
+   "variant": "dashed"
+  },
+  {
+   "from": "t_wrk",
+   "to": "wq",
+   "label": "simulated",
+   "variant": "dashed"
+  },
+  {
+   "from": "t_wrk",
+   "to": "gis",
+   "label": "approved copy",
+   "variant": "dashed"
+  },
+  {
+   "from": "t_wrk",
+   "to": "wx",
+   "label": "recorded",
+   "variant": "dashed"
+  },
+  {
+   "from": "p_wrk",
+   "to": "aq",
+   "label": "authorized",
+   "variant": "emphasis"
+  },
+  {
+   "from": "p_wrk",
+   "to": "wd",
+   "label": "authorized",
+   "variant": "emphasis"
+  },
+  {
+   "from": "p_wrk",
+   "to": "wq",
+   "label": "subscribe",
+   "variant": "dashed"
+  },
+  {
+   "from": "p_wrk",
+   "to": "gis",
+   "label": "authorized",
+   "variant": "emphasis"
+  },
+  {
+   "from": "p_wrk",
+   "to": "wx",
+   "label": "authorized",
+   "variant": "emphasis"
+  },
+  {
+   "from": "t_iam",
+   "to": "idp",
+   "label": "federate (proposed)",
+   "variant": "dashed"
+  },
+  {
+   "from": "p_iam",
+   "to": "idp",
+   "label": "federate (proposed)",
+   "variant": "dashed"
+  },
+  {
+   "from": "wsys",
+   "to": "wd"
+  },
+  {
+   "from": "wsys",
+   "to": "wq"
+  },
+  {
+   "from": "rel",
+   "to": "t_web",
+   "label": "deploy",
+   "variant": "emphasis"
+  },
+  {
+   "from": "rel",
+   "to": "p_web",
+   "label": "deploy",
+   "variant": "emphasis"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Scope",
+   "items": [
+    "Proposed GEI-hosted test and potential BIA-hosted production",
+    "Separate test and production; no replication from test to production",
+    "Production runs without GEI infrastructure"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Open items",
+   "items": [
+    "D-01 Production hosting approval; network connectivity",
+    "D-03 / D-06 External API permissions; test interface availability",
+    "D-02 / D-05 Authentication arrangements; security authorization",
+    "D-04 / D-22 Test hosting; production deployment technology",
+    "D-23 / D-24 Monitoring, backups, DR; long-term maintenance"
+   ]
+  }
+ ]
+}

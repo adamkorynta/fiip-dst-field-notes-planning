@@ -1,0 +1,412 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "layout": {
+  "mode": "grid",
+  "cols": 6,
+  "gapX": 76,
+  "gapY": 70,
+  "cellW": 128,
+  "cellH": 60
+ },
+ "meta": {
+  "title": "FIIP DST — Organizational Ownership and Hosting",
+  "quality_profile": "showcase",
+  "locale": "en",
+  "output": "organizational-ownership-and-hosting.html",
+  "visual_preset": "blueprint"
+ },
+ "components": [
+  {
+   "id": "cskt-contract",
+   "type": "external",
+   "label": "AQUARIUS Contract",
+   "sublabel": "CSKT contracts for service",
+   "tag": "CSKT",
+   "explanation": "CSKT contracts with Aquatic Informatics for AQUARIUS Cloud. This is the contractual relationship; CSKT does not develop or host the platform.",
+   "row": 0,
+   "col": 4
+  },
+  {
+   "id": "cskt-team",
+   "type": "external",
+   "label": "Water Measurement Team",
+   "sublabel": "data steward",
+   "tag": "CSKT",
+   "explanation": "Manages measurement data, QA/QC, corrections, and approvals in AQUARIUS. Data stewardship for measurement data rests here.",
+   "row": 0,
+   "col": 5,
+   "size": [
+    160,
+    62
+   ]
+  },
+  {
+   "id": "aquarius",
+   "type": "cloud",
+   "label": "AQUARIUS Cloud",
+   "sublabel": "Time-Series, QA/QC, WebPortal",
+   "tag": "Aquatic",
+   "explanation": "Developed and hosted by Aquatic Informatics. Provides Time-Series, QA/QC capabilities, and a WebPortal, contracted by CSKT.",
+   "row": 1,
+   "col": 5
+  },
+  {
+   "id": "publish-api",
+   "type": "backend",
+   "label": "Publish API",
+   "sublabel": "authorized access",
+   "tag": "Aquatic",
+   "explanation": "Aquatic Informatics Publish API: the authorized integration point through which the DST reads observed data from AQUARIUS.",
+   "row": 1,
+   "col": 4
+  },
+  {
+   "id": "ticketing",
+   "type": "backend",
+   "label": "Water Ticketing",
+   "sublabel": "ArcGIS + Python; canal demand",
+   "tag": "BIA",
+   "explanation": "Developed and hosted by BIA. Uses ArcGIS and Python and provides canal demand to the DST.",
+   "row": 2,
+   "col": 3
+  },
+  {
+   "id": "notify",
+   "type": "backend",
+   "label": "Demand Notification",
+   "sublabel": "proposed capability",
+   "tag": "proposed",
+   "explanation": "Proposed BIA capability that would notify the DST when canal demand is updated. Not yet confirmed.",
+   "row": 1,
+   "col": 3
+  },
+  {
+   "id": "bia-infra",
+   "type": "cloud",
+   "label": "BIA Host",
+   "sublabel": "potential production host",
+   "tag": "not approved",
+   "explanation": "BIA is a potential production hosting environment for the FIIP DST. BIA production hosting is NOT approved.",
+   "row": 3,
+   "col": 3
+  },
+  {
+   "id": "gis",
+   "type": "database",
+   "label": "Shared GIS Data",
+   "sublabel": "owner + hosting TBD",
+   "tag": "TBD",
+   "explanation": "GIS ownership and hosting remain TBD. Shown outside every organizational boundary until resolved.",
+   "row": 3,
+   "col": 4
+  },
+  {
+   "id": "weather",
+   "type": "external",
+   "label": "Weather Provider",
+   "sublabel": "informational feed",
+   "tag": "external",
+   "row": 2,
+   "col": 4
+  },
+  {
+   "id": "idp",
+   "type": "security",
+   "label": "Identity Provider",
+   "sublabel": "proposed",
+   "tag": "unconfirmed",
+   "explanation": "Proposed identity provider for DST sign-in. Not yet confirmed.",
+   "row": 4,
+   "col": 4
+  },
+  {
+   "id": "gei-team",
+   "type": "external",
+   "label": "GEI DST Team",
+   "sublabel": "engineering + testing",
+   "tag": "GEI",
+   "explanation": "Develops the DST: software engineering, integration development, testing, and release preparation. Proposes hosting the complete DST test environment until production readiness.",
+   "row": 3,
+   "col": 0
+  },
+  {
+   "id": "release",
+   "type": "backend",
+   "label": "Release Package",
+   "sublabel": "prepared by GEI",
+   "tag": "GEI",
+   "explanation": "Software release prepared by GEI for deployment into the production environment.",
+   "row": 3,
+   "col": 1
+  },
+  {
+   "id": "test-app",
+   "type": "backend",
+   "label": "DST (Test)",
+   "sublabel": "GEI-hosted, proposed",
+   "tag": "test",
+   "explanation": "Complete DST test application stack hosted by GEI (proposed) until production readiness. Used by FIIP stakeholders for development and acceptance testing.",
+   "row": 2,
+   "col": 0
+  },
+  {
+   "id": "test-db",
+   "type": "database",
+   "label": "Test Database",
+   "sublabel": "GEI-hosted, proposed",
+   "tag": "test",
+   "row": 2,
+   "col": 1
+  },
+  {
+   "id": "prod-app",
+   "type": "backend",
+   "label": "DST (Production)",
+   "sublabel": "FIIP-owned, proposed BIA host",
+   "tag": "production",
+   "explanation": "Eventual production DST, owned by FIIP and used operationally. Proposed to be hosted at BIA; that hosting is not approved. Long-term application maintenance is TBD.",
+   "row": 2,
+   "col": 2
+  },
+  {
+   "id": "prod-db",
+   "type": "database",
+   "label": "Production Database",
+   "sublabel": "FIIP-owned, proposed BIA host",
+   "tag": "production",
+   "row": 3,
+   "col": 2
+  },
+  {
+   "id": "fiip-owner",
+   "type": "external",
+   "label": "FIIP Owner",
+   "sublabel": "business owner (intended)",
+   "tag": "FIIP",
+   "explanation": "FIIP is the intended DST owner and the operational business owner.",
+   "row": 0,
+   "col": 3
+  },
+  {
+   "id": "fiip-stake",
+   "type": "external",
+   "label": "FIIP Stakeholders",
+   "sublabel": "PM, meeting, admins",
+   "tag": "FIIP",
+   "explanation": "Program manager, daily meeting participants, authorized decision finalizers, and administrators. They test the DST on GEI servers and later use production operationally.",
+   "row": 0,
+   "col": 2
+  },
+  {
+   "id": "iso",
+   "type": "external",
+   "label": "ISO Field Personnel",
+   "sublabel": "operational users",
+   "tag": "FIIP",
+   "row": 0,
+   "col": 0
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Aquatic Informatics — develops + hosts AQUARIUS Cloud",
+   "wraps": [
+    "aquarius",
+    "publish-api"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "CSKT — AQUARIUS contract holder",
+   "wraps": [
+    "cskt-contract",
+    "cskt-team"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "BIA — Water Ticketing; production hosting NOT approved",
+   "wraps": [
+    "ticketing",
+    "notify",
+    "bia-infra",
+    "prod-app",
+    "prod-db"
+   ]
+  },
+  {
+   "kind": "security-group",
+   "label": "PROPOSED production hosting at BIA — not approved",
+   "wraps": [
+    "prod-app",
+    "prod-db"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "GEI Consultants — develops the DST",
+   "wraps": [
+    "gei-team",
+    "release",
+    "test-app",
+    "test-db"
+   ]
+  },
+  {
+   "kind": "security-group",
+   "label": "PROPOSED test hosting at GEI — until production readiness",
+   "wraps": [
+    "test-app",
+    "test-db"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "FIIP — intended owner + operational users",
+   "wraps": [
+    "fiip-owner",
+    "fiip-stake",
+    "iso"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "from": "cskt-contract",
+   "to": "aquarius",
+   "label": "Contract"
+  },
+  {
+   "from": "cskt-team",
+   "to": "aquarius",
+   "label": "Data stewardship"
+  },
+  {
+   "from": "aquarius",
+   "to": "publish-api",
+   "label": "exposes"
+  },
+  {
+   "from": "gei-team",
+   "to": "test-app",
+   "label": "Develops + hosts (proposed)",
+   "variant": "emphasis"
+  },
+  {
+   "from": "test-app",
+   "to": "test-db",
+   "label": "persists"
+  },
+  {
+   "from": "fiip-stake",
+   "to": "test-app",
+   "label": "Dev + acceptance testing"
+  },
+  {
+   "from": "gei-team",
+   "to": "release",
+   "label": "Prepares release",
+   "variant": "emphasis"
+  },
+  {
+   "from": "release",
+   "to": "prod-app",
+   "label": "Release deployment",
+   "variant": "emphasis"
+  },
+  {
+   "from": "bia-infra",
+   "to": "prod-app",
+   "label": "Hosting (not approved)",
+   "variant": "dashed"
+  },
+  {
+   "from": "prod-app",
+   "to": "prod-db",
+   "label": "persists"
+  },
+  {
+   "from": "fiip-owner",
+   "to": "prod-app",
+   "label": "Application ownership (intended)"
+  },
+  {
+   "from": "fiip-stake",
+   "to": "prod-app",
+   "label": "Operational use"
+  },
+  {
+   "from": "prod-app",
+   "to": "iso",
+   "label": "Operational use: instructions"
+  },
+  {
+   "from": "publish-api",
+   "to": "prod-app",
+   "label": "Time-series (authorized)"
+  },
+  {
+   "from": "ticketing",
+   "to": "prod-app",
+   "label": "Canal demand"
+  },
+  {
+   "from": "notify",
+   "to": "prod-app",
+   "label": "Demand updated (proposed)",
+   "variant": "dashed"
+  },
+  {
+   "from": "gis",
+   "to": "prod-app",
+   "label": "Shared GIS data"
+  },
+  {
+   "from": "weather",
+   "to": "prod-app",
+   "label": "Weather",
+   "variant": "dashed"
+  },
+  {
+   "from": "idp",
+   "to": "prod-app",
+   "label": "Sign-in (proposed)",
+   "variant": "security"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Scope",
+   "items": [
+    "Proposed responsibilities and hosting; FIIP is intended owner",
+    "GEI develops and proposes test hosting; BIA production hosting proposed",
+    "CSKT manages measurement data and QA/QC"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Open items",
+   "items": [
+    "D-01 BIA production hosting not approved",
+    "D-04 Final GEI test hosting arrangement",
+    "D-12 GIS ownership and hosting TBD",
+    "D-24 Long-term DST maintenance TBD"
+   ]
+  },
+  {
+   "dot": "cyan",
+   "title": "Relationship kinds",
+   "items": [
+    "Contractual: CSKT to AQUARIUS",
+    "Ownership: FIIP to production DST",
+    "Development: GEI; releases deployed to production",
+    "Data stewardship: CSKT Water Measurement Team",
+    "Hosting: proposed GEI test, proposed BIA production",
+    "Operational use: FIIP users"
+   ]
+  }
+ ]
+}

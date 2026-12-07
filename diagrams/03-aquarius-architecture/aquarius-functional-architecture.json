@@ -1,0 +1,593 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "AQUARIUS Cloud — Functional Architecture and DST Integration",
+  "subtitle": "Reconstructed functional view, not a verified proprietary implementation or physical deployment",
+  "output": "aquarius-functional-architecture.html",
+  "visual_preset": "blueprint",
+  "quality_profile": "standard",
+  "viewBox": [
+   1680,
+   720
+  ],
+  "views": [
+   {
+    "id": "intake",
+    "label": "Data to managed observations",
+    "focus": [
+     "stations",
+     "gages",
+     "fieldmeas",
+     "imports",
+     "intake_cont",
+     "intake_field",
+     "intake_prog",
+     "managed"
+    ],
+    "note": "Sources, intake, time-series."
+   },
+   {
+    "id": "qaqc",
+    "label": "Steward QA/QC",
+    "focus": [
+     "team",
+     "qa_auto",
+     "qa_review",
+     "qa_rating",
+     "qa_class",
+     "qa_audit",
+     "managed"
+    ],
+    "note": "CSKT team reviews and corrects."
+   },
+   {
+    "id": "dst",
+    "label": "DST integration",
+    "focus": [
+     "managed",
+     "publish",
+     "sync",
+     "repo",
+     "quality",
+     "oir",
+     "recon"
+    ],
+    "note": "Polling, local copy, proposed reconciliation."
+   }
+  ]
+ },
+ "components": [
+  {
+   "id": "csktorg",
+   "type": "external",
+   "label": "CSKT",
+   "sublabel": "contracting organization",
+   "explanation": "CSKT contracts for AQUARIUS Cloud (stated project context). The terms of the contract are not described here and are not assumed.",
+   "pos": [
+    30,
+    30
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "CSKT"
+  },
+  {
+   "id": "team",
+   "type": "external",
+   "label": "Water Measurement Team",
+   "sublabel": "hydrologic data steward",
+   "explanation": "CSKT Water Measurement Team acts as hydrologic data steward and interacts with QA/QC functions. Inferred functional relationship (reconstructed, not verified). Which individual roles perform review, correction and approval is a CSKT-specific unknown.",
+   "pos": [
+    435,
+    30
+   ],
+   "size": [
+    140,
+    62
+   ],
+   "tag": "CSKT"
+  },
+  {
+   "id": "stations",
+   "type": "external",
+   "label": "Monitoring Stations",
+   "sublabel": "field locations",
+   "explanation": "Monitoring stations. Inferred functional relationship (reconstructed, not verified). Station inventory and instrumentation at CSKT are unknown.",
+   "pos": [
+    30,
+    280
+   ],
+   "size": [
+    140,
+    62
+   ]
+  },
+  {
+   "id": "gages",
+   "type": "external",
+   "label": "Gages + Telemetry",
+   "sublabel": "continuous sensors",
+   "explanation": "Gages and telemetry that supply continuous measurements. Inferred functional relationship (reconstructed, not verified). Telemetry methods at CSKT are unknown.",
+   "pos": [
+    30,
+    395
+   ],
+   "size": [
+    140,
+    62
+   ]
+  },
+  {
+   "id": "fieldmeas",
+   "type": "external",
+   "label": "Field Measurements",
+   "sublabel": "QA/QC input",
+   "explanation": "Field measurements collected on site. They are an input to the hydrologist review within the 3-step QA/QC process, which runs at a monthly cadence (stated project context); they are not a separate step. They are used to check logger data and are not manually entered as primary data for locations without telemetry. Inferred functional relationship (reconstructed, not verified). Other CSKT field procedures are unknown.",
+   "pos": [
+    30,
+    510
+   ],
+   "size": [
+    140,
+    62
+   ]
+  },
+  {
+   "id": "imports",
+   "type": "external",
+   "label": "External Data Imports",
+   "sublabel": "other systems",
+   "explanation": "Data from external sources. Inferred functional relationship (reconstructed, not verified). Which external sources CSKT imports is unknown.",
+   "pos": [
+    30,
+    625
+   ],
+   "size": [
+    140,
+    62
+   ]
+  },
+  {
+   "id": "intake_cont",
+   "type": "cloud",
+   "label": "Continuous Acquisition",
+   "sublabel": "measurement intake",
+   "explanation": "Documented product capability (Aquatic Informatics product description). AQUARIUS ingests continuous measurements. Specific mechanisms used by CSKT are unknown.",
+   "pos": [
+    260,
+    395
+   ],
+   "size": [
+    140,
+    62
+   ]
+  },
+  {
+   "id": "intake_field",
+   "type": "cloud",
+   "label": "Field Data Ingestion",
+   "sublabel": "field data intake",
+   "explanation": "Documented product capability (Aquatic Informatics product description). AQUARIUS supports ingesting field data. CSKT does not manually enter data into AQUARIUS for locations that lack telemetry (stated project context); that gap is the reason the DST requires manual entry for mass balance. Other details of how CSKT enters field data are unknown.",
+   "pos": [
+    260,
+    510
+   ],
+   "size": [
+    140,
+    62
+   ]
+  },
+  {
+   "id": "intake_prog",
+   "type": "cloud",
+   "label": "Programmatic Ingestion",
+   "sublabel": "API / import",
+   "explanation": "Documented product capability (Aquatic Informatics product description). AQUARIUS supports programmatic ingestion. Whether CSKT uses it is unknown.",
+   "pos": [
+    260,
+    625
+   ],
+   "size": [
+    140,
+    62
+   ]
+  },
+  {
+   "id": "managed",
+   "type": "database",
+   "label": "Managed Observations",
+   "sublabel": "original + corrected",
+   "explanation": "Documented product capability (Aquatic Informatics product description). AQUARIUS Time-Series holds managed observations, including original and corrected measurements, quality grades and qualifiers, and approval metadata. Exact internal data model is proprietary and not assumed.",
+   "pos": [
+    435,
+    510
+   ],
+   "size": [
+    140,
+    62
+   ]
+  },
+  {
+   "id": "locmeta",
+   "type": "database",
+   "label": "Location Metadata",
+   "sublabel": "monitoring locations",
+   "explanation": "Documented product capability (Aquatic Informatics product description). Monitoring location metadata is held with the time-series. Specific schema is not assumed. CSKT location setup is unknown.",
+   "pos": [
+    435,
+    625
+   ],
+   "size": [
+    140,
+    62
+   ]
+  },
+  {
+   "id": "qa_auto",
+   "type": "security",
+   "label": "Automated Screening",
+   "sublabel": "where available",
+   "explanation": "Documented product capability (Aquatic Informatics product description). Automated screening is available in AQUARIUS. Which checks CSKT enables is unknown. HydroCorrect licensing or installation is not assumed.",
+   "pos": [
+    260,
+    165
+   ],
+   "size": [
+    140,
+    62
+   ]
+  },
+  {
+   "id": "qa_review",
+   "type": "security",
+   "label": "Hydrologist Review",
+   "sublabel": "review + corrections",
+   "explanation": "Documented product capability (Aquatic Informatics product description). Manual hydrologist review and corrections, performed at a monthly cadence (stated project context). Field measurements inform the review, and missing data is backfilled from the logger. Inferred functional relationship (reconstructed, not verified). Corrections made here are applied to managed observations only when the full QA/QC process completes (see Quality + Approval); originals are retained alongside corrected values.",
+   "pos": [
+    435,
+    165
+   ],
+   "size": [
+    140,
+    62
+   ]
+  },
+  {
+   "id": "qa_rating",
+   "type": "security",
+   "label": "Rating + Derived",
+   "sublabel": "where applicable",
+   "explanation": "Documented product capability (Aquatic Informatics product description). Rating curves and derived measurements where applicable. Whether CSKT uses derived series is unknown.",
+   "pos": [
+    610,
+    165
+   ],
+   "size": [
+    140,
+    62
+   ]
+  },
+  {
+   "id": "qa_class",
+   "type": "security",
+   "label": "Quality + Approval",
+   "sublabel": "3-step QA/QC review",
+   "explanation": "Documented product capability (Aquatic Informatics product description). Quality classification (grades and qualifiers) and approval workflows. CSKT follows a 3-step QA/QC process, one more level of review than the USGS two-step QA/QC process (stated project context). The individual steps and which roles perform each are not described here and are not assumed.",
+   "pos": [
+    785,
+    165
+   ],
+   "size": [
+    140,
+    62
+   ]
+  },
+  {
+   "id": "qa_audit",
+   "type": "security",
+   "label": "Audit + History",
+   "sublabel": "corrections trail",
+   "explanation": "Documented product capability (Aquatic Informatics product description). Audit and correction history. Whether historical changes can be retrieved through the Publish API is NOT verified.",
+   "pos": [
+    960,
+    165
+   ],
+   "size": [
+    140,
+    62
+   ]
+  },
+  {
+   "id": "webportal",
+   "type": "frontend",
+   "label": "AQUARIUS WebPortal",
+   "sublabel": "stakeholder visualization",
+   "explanation": "Documented product capability (Aquatic Informatics product description). Existing web interface for stakeholder visualization. The DST does not integrate with it.",
+   "pos": [
+    785,
+    510
+   ],
+   "size": [
+    140,
+    62
+   ]
+  },
+  {
+   "id": "publish",
+   "type": "backend",
+   "label": "Publish REST API",
+   "sublabel": "external integration",
+   "explanation": "Documented product capability (Aquatic Informatics product description). REST API for external system integration; the DST integrates here. Observations and quality metadata are the expected payload. No native webhooks are assumed, so the DST polls. Historical change retrieval is unverified.",
+   "pos": [
+    785,
+    625
+   ],
+   "size": [
+    140,
+    62
+   ]
+  },
+  {
+   "id": "recon",
+   "type": "backend",
+   "label": "Correction Reconciliation",
+   "sublabel": "proposed",
+   "explanation": "Proposed synchronization capability: reconcile historical corrections made in AQUARIUS after initial sync. Depends on unverified historical change retrieval; may require periodic re-read of past windows instead.",
+   "pos": [
+    1185,
+    510
+   ],
+   "size": [
+    190,
+    62
+   ],
+   "tag": "proposed"
+  },
+  {
+   "id": "sync",
+   "type": "backend",
+   "label": "Time-Series Sync",
+   "sublabel": "periodic polling",
+   "explanation": "Periodically polls the Publish API for observations and quality metadata and writes them to the local repository. Polling interval is a design decision (TBD). Proposed design.",
+   "pos": [
+    1185,
+    625
+   ],
+   "size": [
+    190,
+    62
+   ],
+   "tag": "proposed"
+  },
+  {
+   "id": "repo",
+   "type": "database",
+   "label": "Local Measurement Repository",
+   "sublabel": "synchronized copy",
+   "explanation": "Local synchronized measurement repository: persisted copy of observations and quality metadata inside the DST database. Proposed design.",
+   "pos": [
+    1405,
+    625
+   ],
+   "size": [
+    190,
+    62
+   ],
+   "tag": "proposed"
+  },
+  {
+   "id": "quality",
+   "type": "backend",
+   "label": "Quality + Freshness",
+   "sublabel": "tracking",
+   "explanation": "Tracks measurement quality and freshness (how recent data is, quality grades) so users and the resolver can see data status. Proposed design.",
+   "pos": [
+    1405,
+    510
+   ],
+   "size": [
+    190,
+    62
+   ],
+   "tag": "proposed"
+  },
+  {
+   "id": "oir",
+   "type": "backend",
+   "label": "Operational Input Resolver",
+   "sublabel": "resolved inputs",
+   "explanation": "Combines synchronized source data, manual entries and overrides into resolved operational inputs. Proposed design.",
+   "pos": [
+    1405,
+    395
+   ],
+   "size": [
+    190,
+    62
+   ],
+   "tag": "proposed"
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "CSKT",
+   "wraps": [
+    "csktorg",
+    "team"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Monitoring + data sources",
+   "wraps": [
+    "stations",
+    "gages",
+    "fieldmeas",
+    "imports"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "AQUARIUS Cloud - Aquatic Informatics hosting boundary (reconstructed functional view)",
+   "wraps": [
+    "intake_cont",
+    "intake_field",
+    "intake_prog",
+    "managed",
+    "locmeta",
+    "qa_auto",
+    "qa_review",
+    "qa_rating",
+    "qa_class",
+    "qa_audit",
+    "webportal",
+    "publish"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "FIIP DST (proposed)",
+   "wraps": [
+    "recon",
+    "sync",
+    "repo",
+    "quality",
+    "oir"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "from": "csktorg",
+   "to": "team"
+  },
+  {
+   "from": "team",
+   "to": "qa_review",
+   "label": "reviews",
+   "variant": "emphasis",
+   "labelAt": [
+    505,
+    128
+   ]
+  },
+  {
+   "from": "stations",
+   "to": "gages"
+  },
+  {
+   "from": "gages",
+   "to": "intake_cont"
+  },
+  {
+   "from": "fieldmeas",
+   "to": "qa_review",
+   "label": "QA/QC input",
+   "labelAt": [
+    240,
+    330
+   ]
+  },
+  {
+   "from": "imports",
+   "to": "intake_prog"
+  },
+  {
+   "from": "intake_cont",
+   "to": "managed"
+  },
+  {
+   "from": "intake_field",
+   "to": "managed"
+  },
+  {
+   "from": "intake_prog",
+   "to": "managed"
+  },
+  {
+   "from": "qa_auto",
+   "to": "qa_review"
+  },
+  {
+   "from": "qa_review",
+   "to": "qa_rating"
+  },
+  {
+   "from": "qa_rating",
+   "to": "qa_class"
+  },
+  {
+   "from": "qa_class",
+   "to": "qa_audit"
+  },
+  {
+   "from": "qa_class",
+   "to": "managed",
+   "label": "approved corrections",
+   "labelAt": [
+    752,
+    400
+   ]
+  },
+  {
+   "from": "managed",
+   "to": "webportal"
+  },
+  {
+   "from": "managed",
+   "to": "publish"
+  },
+  {
+   "from": "locmeta",
+   "to": "publish",
+   "label": "metadata"
+  },
+  {
+   "from": "sync",
+   "to": "publish",
+   "label": "polls periodically",
+   "variant": "emphasis"
+  },
+  {
+   "from": "sync",
+   "to": "repo"
+  },
+  {
+   "from": "repo",
+   "to": "quality"
+  },
+  {
+   "from": "quality",
+   "to": "oir"
+  },
+  {
+   "from": "recon",
+   "to": "sync",
+   "variant": "dashed"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Scope",
+   "items": [
+    "Reconstructed functional view, not a verified implementation",
+    "DST integrates through the Publish API, not WebPortal",
+    "Aquatic Informatics hosts; CSKT manages data and QA/QC"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Open items",
+   "items": [
+    "D-03 AQUARIUS API permissions and historical revision capabilities",
+    "D-09 Measurement freshness and quality acceptance rules",
+    "No native webhooks; optional modules not assumed"
+   ]
+  }
+ ]
+}

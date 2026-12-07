@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "89daaea0-4f52-45c0-acc0-4b818eff51ff",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\13-deployment-architecture\\test-production-deployment.json",
+  "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\13-deployment-architecture\\test-production-deployment.html",
+  "specification": {
+    "sha256": "e8458f326bda72b5552dda00b40f508f905424ff99af3498c8be8c9224578bf3",
+    "bytes": 20258
+  },
+  "artifact": {
+    "sha256": "7d3db52f50fd34b5cb14dbdcd2d6bbef429a1eac28ddbbb2e665bab10e40582c",
+    "bytes": 1027534
+  }
+}

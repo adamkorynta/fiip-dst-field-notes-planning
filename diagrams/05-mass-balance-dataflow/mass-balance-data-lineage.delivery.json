@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "c005e9b9-df17-4b1d-93a0-5aa46a3a7337",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\05-mass-balance-dataflow\\mass-balance-data-lineage.json",
+  "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\05-mass-balance-dataflow\\mass-balance-data-lineage.html",
+  "specification": {
+    "sha256": "74a97e56183e51ae039d5a5a31abbee66bade808c1955cb3595105cd64f3c831",
+    "bytes": 14702
+  },
+  "artifact": {
+    "sha256": "85da0f8bc243856f3a6b0dd4c1f8e6044c30280aa225eae8d3037d1f7b682226",
+    "bytes": 977678
+  }
+}

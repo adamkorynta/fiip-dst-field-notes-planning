@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "80105701-7160-4958-ac5a-7356359a231f",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\12-development-to-production\\development-to-production-workflow.json",
+  "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\12-development-to-production\\development-to-production-workflow.html",
+  "specification": {
+    "sha256": "386dbc5419eb1d62141fa7ecb9dde126fe11f3622dea05b1d901582b03ab62ac",
+    "bytes": 10420
+  },
+  "artifact": {
+    "sha256": "3c7a603a314533a9510d2022205f5572bb5953d5b28063d85c7b029983c123a5",
+    "bytes": 975292
+  }
+}

@@ -1,0 +1,373 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "FIIP — Operational Instruction Distribution and Implementation",
+  "subtitle": "Human-in-the-loop handoff. The DST produces documents; ISOs act manually. No direct DST control of gates or SCADA. Report content and email automation TBD.",
+  "output": "operational-instruction-distribution.html",
+  "visual_preset": "blueprint",
+  "animation": "trace",
+  "quality_profile": "showcase",
+  "legend": {
+   "mode": "auto",
+   "entries": {
+    "backend": {
+     "label": "DST application activity"
+    },
+    "external": {
+     "label": "Human action"
+    },
+    "security": {
+     "label": "Decision / approval"
+    },
+    "messagebus": {
+     "label": "Document / printout"
+    },
+    "cloud": {
+     "label": "Physical infrastructure & conditions"
+    },
+    "database": {
+     "label": "Monitoring data (AQUARIUS)"
+    }
+   }
+  }
+ },
+ "lanes": [
+  {
+   "id": "auth",
+   "label": "Authorized DST user"
+  },
+  {
+   "id": "dst",
+   "label": "DST application"
+  },
+  {
+   "id": "docs",
+   "label": "Documents"
+  },
+  {
+   "id": "iso",
+   "label": "ISO field personnel"
+  },
+  {
+   "id": "phys",
+   "label": "Physical system",
+   "variant": "exception"
+  },
+  {
+   "id": "aq",
+   "label": "AQUARIUS"
+  }
+ ],
+ "mainPath": [
+  "finalize",
+  "retrieve",
+  "select",
+  "pdf",
+  "pdfdoc",
+  "dist",
+  "print",
+  "receive",
+  "implement",
+  "feedback",
+  "notes"
+ ],
+ "nodes": [
+  {
+   "id": "finalize",
+   "lane": "auth",
+   "col": 0,
+   "type": "security",
+   "icon": "decision",
+   "label": "Finalize Schedule",
+   "sublabel": "daily decisions",
+   "tag": "approval",
+   "explanation": "Step 1. An authorized user finalizes the daily decision schedule. This is the human approval that starts operational distribution."
+  },
+  {
+   "id": "retrieve",
+   "lane": "dst",
+   "col": 0,
+   "type": "backend",
+   "label": "Retrieve Decision Record",
+   "sublabel": "Reporting + Instructions",
+   "explanation": "Step 2. DST Reporting and Instruction Generation retrieves the finalized decision record."
+  },
+  {
+   "id": "select",
+   "lane": "auth",
+   "col": 1,
+   "type": "external",
+   "icon": "person",
+   "label": "Select Actions + Filters",
+   "sublabel": "ISO, region, canal, headworks",
+   "explanation": "Step 3. The authorized user selects the relevant operational actions. Possible filters: ISO assignment, region, canal, headworks, operational responsibility, selected actions."
+  },
+  {
+   "id": "pdf",
+   "lane": "dst",
+   "col": 2,
+   "type": "backend",
+   "label": "Generate PDF",
+   "sublabel": "selected instructions",
+   "explanation": "Step 4. The DST generates a PDF of the selected instructions. PDF export is required. Representative contents: operational date, decision ID and revision, assigned area, canal and headworks IDs, current and target flows, required adjustments, instructions and notes, optional GIS location map. Exact content and grouping are TBD."
+  },
+  {
+   "id": "pdfdoc",
+   "lane": "docs",
+   "col": 2,
+   "type": "messagebus",
+   "icon": "flag",
+   "label": "Instruction PDF",
+   "sublabel": "report document",
+   "explanation": "The generated instruction report (PDF). Final content and grouping are TBD."
+  },
+  {
+   "id": "dist",
+   "lane": "auth",
+   "col": 3,
+   "type": "security",
+   "icon": "decision",
+   "label": "Distribute How?",
+   "sublabel": "email or printout",
+   "tag": "human choice",
+   "explanation": "Step 5. Instructions are distributed electronically or physically printed. The two paths are alternatives."
+  },
+  {
+   "id": "email",
+   "lane": "dst",
+   "col": 3,
+   "type": "backend",
+   "label": "Email Distribution",
+   "sublabel": "automation not confirmed",
+   "explanation": "Alternative path A: electronic distribution by email. Automated email delivery from the DST is not confirmed; it may be sent manually."
+  },
+  {
+   "id": "print",
+   "lane": "docs",
+   "col": 3,
+   "type": "messagebus",
+   "icon": "briefcase",
+   "label": "Physical Printout",
+   "sublabel": "paper copy",
+   "explanation": "Alternative path B: the PDF is printed and handed to field personnel."
+  },
+  {
+   "id": "receive",
+   "lane": "iso",
+   "col": 4,
+   "type": "external",
+   "icon": "person",
+   "label": "Receive Instructions",
+   "sublabel": "applicable to ISO",
+   "explanation": "Step 6. ISO field personnel receive the instructions that apply to them."
+  },
+  {
+   "id": "implement",
+   "lane": "phys",
+   "col": 5,
+   "type": "cloud",
+   "label": "Manual Gate Changes",
+   "sublabel": "headworks + structures",
+   "explanation": "Step 7. ISOs manually implement operational changes at canal headworks and hydraulic structures. The DST has no direct control of gates or SCADA equipment."
+  },
+  {
+   "id": "feedback",
+   "lane": "iso",
+   "col": 5,
+   "type": "external",
+   "icon": "person",
+   "label": "Report Actions + Deviations",
+   "sublabel": "back to DST users",
+   "explanation": "Step 8. Actual implemented actions and deviations are communicated back to authorized DST users."
+  },
+  {
+   "id": "notes",
+   "lane": "auth",
+   "col": 5,
+   "type": "external",
+   "icon": "person",
+   "label": "Append Notes + Actuals",
+   "sublabel": "historical record",
+   "explanation": "Step 9. Authorized users append historical notes and actual action records to the decision record."
+  },
+  {
+   "id": "hydro",
+   "lane": "phys",
+   "col": 4,
+   "type": "cloud",
+   "icon": "moon",
+   "label": "Hydrologic Conditions",
+   "sublabel": "flows + levels change",
+   "explanation": "Physical changes alter hydrologic conditions in the canal network. This is indirect, observational influence."
+  },
+  {
+   "id": "monitor",
+   "lane": "phys",
+   "col": 3,
+   "type": "cloud",
+   "icon": "clock",
+   "label": "Monitoring Stations",
+   "sublabel": "measure conditions",
+   "explanation": "Monitoring stations measure the resulting conditions."
+  },
+  {
+   "id": "aquarius",
+   "lane": "aq",
+   "col": 2,
+   "type": "database",
+   "label": "AQUARIUS",
+   "sublabel": "subsequent measurements",
+   "explanation": "Step 10. Subsequent measurements become available through AQUARIUS."
+  },
+  {
+   "id": "future",
+   "lane": "dst",
+   "col": 1,
+   "type": "backend",
+   "label": "Future DST Planning",
+   "sublabel": "informed by measurements",
+   "explanation": "Step 10. Measurements retrieved from AQUARIUS inform future DST planning. Influence is indirect."
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "finalize",
+   "to": "retrieve",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e2",
+   "from": "retrieve",
+   "to": "select",
+   "variant": "default"
+  },
+  {
+   "id": "e3",
+   "from": "select",
+   "to": "pdf",
+   "label": "selection",
+   "variant": "default"
+  },
+  {
+   "id": "e4",
+   "from": "pdf",
+   "to": "pdfdoc",
+   "variant": "default"
+  },
+  {
+   "id": "e5",
+   "from": "pdfdoc",
+   "to": "dist",
+   "variant": "default"
+  },
+  {
+   "id": "e6",
+   "from": "dist",
+   "to": "email",
+   "label": "electronic",
+   "variant": "dashed",
+   "role": "branch"
+  },
+  {
+   "id": "e7",
+   "from": "dist",
+   "to": "print",
+   "label": "printed",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e8",
+   "from": "email",
+   "to": "receive",
+   "variant": "dashed",
+   "role": "branch"
+  },
+  {
+   "id": "e9",
+   "from": "print",
+   "to": "receive",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e10",
+   "from": "receive",
+   "to": "implement",
+   "label": "act",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e11",
+   "from": "implement",
+   "to": "feedback",
+   "label": "what was done",
+   "variant": "default",
+   "role": "return"
+  },
+  {
+   "id": "e12",
+   "from": "feedback",
+   "to": "notes",
+   "variant": "default",
+   "role": "return"
+  },
+  {
+   "id": "e13",
+   "from": "implement",
+   "to": "hydro",
+   "label": "alters",
+   "variant": "dashed"
+  },
+  {
+   "id": "e14",
+   "from": "hydro",
+   "to": "monitor",
+   "label": "observed",
+   "variant": "dashed"
+  },
+  {
+   "id": "e15",
+   "from": "monitor",
+   "to": "aquarius",
+   "label": "measurements",
+   "variant": "dashed"
+  },
+  {
+   "id": "e16",
+   "from": "aquarius",
+   "to": "future",
+   "label": "informs",
+   "variant": "dashed",
+   "role": "return"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Scope",
+   "items": [
+    "PDF instructions originate from finalized decisions",
+    "People finalize, distribute and act; ISOs implement manually",
+    "No direct DST control of gates, SCADA or infrastructure"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Open items",
+   "items": [
+    "D-19 Report grouping and contents",
+    "D-20 Electronic vs physical distribution",
+    "D-21 Automated email delivery unconfirmed"
+   ]
+  },
+  {
+   "dot": "rose",
+   "title": "Boundary",
+   "items": [
+    "People finalize, select, distribute and act",
+    "No direct DST control of gates or SCADA"
+   ]
+  }
+ ]
+}

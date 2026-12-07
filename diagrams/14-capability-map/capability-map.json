@@ -1,0 +1,623 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "FIIP DST - Proposed Feature Capability Map",
+    "subtitle": "Proposed inventory: each feature belongs to one capability area. Links show containment, not data flow.",
+    "visual_preset": "blueprint",
+    "quality_profile": "showcase",
+    "output": "capability-map.html",
+    "views": [
+      {
+        "id": "initial",
+        "label": "Initial scope",
+        "focus": [
+          "f01",
+          "f03",
+          "f04",
+          "f06",
+          "f07",
+          "f09",
+          "f10",
+          "f11",
+          "f12",
+          "f13",
+          "f14",
+          "f16",
+          "f18",
+          "f19",
+          "f20",
+          "f21",
+          "f22",
+          "f28",
+          "f29",
+          "f30",
+          "f35",
+          "f36",
+          "f37",
+          "f42",
+          "f43",
+          "f44",
+          "f46",
+          "f47",
+          "f48",
+          "f50",
+          "f51",
+          "f52",
+          "f54",
+          "f55",
+          "f56",
+          "f57",
+          "f58",
+          "f60",
+          "f61"
+        ],
+        "note": "Features in the proposed daily decision loop; Initial is a proposal, not an agreed phase."
+      },
+      {
+        "id": "notes-only",
+        "label": "Heard in the field only",
+        "focus": [
+          "f05",
+          "f08",
+          "f15",
+          "f16",
+          "f17",
+          "f24",
+          "f27",
+          "f33",
+          "f34",
+          "f38",
+          "f39",
+          "f41",
+          "f49",
+          "f53",
+          "f59"
+        ],
+        "note": "In the field notes but in no diagram yet; candidates for the reference and diagrams."
+      },
+      {
+        "id": "diagrams-only",
+        "label": "Designed, not yet heard",
+        "focus": [
+          "f02",
+          "f13",
+          "f14",
+          "f28",
+          "f44",
+          "f45",
+          "f46",
+          "f47",
+          "f50",
+          "f52",
+          "f56",
+          "f57",
+          "f58",
+          "f60",
+          "f62",
+          "f63"
+        ],
+        "note": "Shown in diagrams but not raised in the field notes; to be validated with users."
+      },
+      {
+        "id": "later",
+        "label": "Year 2 and later",
+        "focus": [
+          "f05",
+          "f17",
+          "f26",
+          "f41"
+        ],
+        "note": "Deferred in the notes: scheduled orders (year 2), trended losses, secretarial ditches, optional layers."
+      }
+    ]
+  },
+  "layout": {
+    "direction": "right"
+  },
+  "nodes": [
+    {
+      "id": "dst",
+      "label": "FIIP DST feature inventory",
+      "sublabel": "PROPOSED - 63 features, 10 capability areas"
+    },
+    {
+      "id": "ca1",
+      "label": "CA-1 Data integration",
+      "parent": "dst",
+      "sublabel": "11 features"
+    },
+    {
+      "id": "ca2",
+      "label": "CA-2 Manual data and inputs",
+      "parent": "dst",
+      "sublabel": "6 features"
+    },
+    {
+      "id": "ca3",
+      "label": "CA-3 Reference data and rules",
+      "parent": "dst",
+      "sublabel": "10 features"
+    },
+    {
+      "id": "ca4",
+      "label": "CA-4 Calculation and analysis",
+      "parent": "dst",
+      "sublabel": "7 features"
+    },
+    {
+      "id": "ca5",
+      "label": "CA-5 Operational views",
+      "parent": "dst",
+      "sublabel": "7 features"
+    },
+    {
+      "id": "ca6",
+      "label": "CA-6 Daily decision",
+      "parent": "dst",
+      "sublabel": "4 features"
+    },
+    {
+      "id": "ca7",
+      "label": "CA-7 History and records",
+      "parent": "dst",
+      "sublabel": "4 features"
+    },
+    {
+      "id": "ca8",
+      "label": "CA-8 Instructions and reporting",
+      "parent": "dst",
+      "sublabel": "4 features"
+    },
+    {
+      "id": "ca9",
+      "label": "CA-9 Identity, access and audit",
+      "parent": "dst",
+      "sublabel": "6 features"
+    },
+    {
+      "id": "ca10",
+      "label": "CA-10 Platform and delivery",
+      "parent": "dst",
+      "sublabel": "4 features"
+    },
+    {
+      "id": "f01",
+      "label": "F-01 AQUARIUS measurement sync",
+      "parent": "ca1",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f02",
+      "label": "F-02 Historical correction reconciliation",
+      "parent": "ca1",
+      "sublabel": "Unphased - diagrams only"
+    },
+    {
+      "id": "f03",
+      "label": "F-03 Demand sync from Water Ticketing",
+      "parent": "ca1",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f04",
+      "label": "F-04 Demand order states",
+      "parent": "ca1",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f05",
+      "label": "F-05 Scheduled demand tier",
+      "parent": "ca1",
+      "sublabel": "Year 2 - notes only"
+    },
+    {
+      "id": "f06",
+      "label": "F-06 Shared GIS integration",
+      "parent": "ca1",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f07",
+      "label": "F-07 Weather and forecast information",
+      "parent": "ca1",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f08",
+      "label": "F-08 Snowpack data (SNOTEL, SWE)",
+      "parent": "ca1",
+      "sublabel": "Unphased - notes only"
+    },
+    {
+      "id": "f09",
+      "label": "F-09 Location mapping across systems",
+      "parent": "ca1",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f10",
+      "label": "F-10 Data status and freshness",
+      "parent": "ca1",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f11",
+      "label": "F-11 On-demand refresh",
+      "parent": "ca1",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f12",
+      "label": "F-12 Manual measurement entry",
+      "parent": "ca2",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f13",
+      "label": "F-13 Overrides with precedence",
+      "parent": "ca2",
+      "sublabel": "Initial - diagrams only"
+    },
+    {
+      "id": "f14",
+      "label": "F-14 Input resolution and missing-data warnings",
+      "parent": "ca2",
+      "sublabel": "Initial - diagrams only"
+    },
+    {
+      "id": "f15",
+      "label": "F-15 Derived flows from reservoir elevation change",
+      "parent": "ca2",
+      "sublabel": "Unphased - notes only"
+    },
+    {
+      "id": "f16",
+      "label": "F-16 Default losses and travel times",
+      "parent": "ca2",
+      "sublabel": "Initial - notes only"
+    },
+    {
+      "id": "f17",
+      "label": "F-17 Trended losses and gains",
+      "parent": "ca2",
+      "sublabel": "Later - notes only"
+    },
+    {
+      "id": "f18",
+      "label": "F-18 MEF administration",
+      "parent": "ca3",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f19",
+      "label": "F-19 TIF administration",
+      "parent": "ca3",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f20",
+      "label": "F-20 RDA administration",
+      "parent": "ca3",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f21",
+      "label": "F-21 Regional water year classification",
+      "parent": "ca3",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f22",
+      "label": "F-22 Hydraulic network topology",
+      "parent": "ca3",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f23",
+      "label": "F-23 Reservoir reference data",
+      "parent": "ca3",
+      "sublabel": "Unphased - diagrams + notes"
+    },
+    {
+      "id": "f24",
+      "label": "F-24 Canal and ditch capacity",
+      "parent": "ca3",
+      "sublabel": "Unphased - notes only"
+    },
+    {
+      "id": "f25",
+      "label": "F-25 BiOp nodes and flow schedule",
+      "parent": "ca3",
+      "sublabel": "Unphased - diagrams + notes"
+    },
+    {
+      "id": "f26",
+      "label": "F-26 Secretarial ditch handling",
+      "parent": "ca3",
+      "sublabel": "Later - diagrams + notes"
+    },
+    {
+      "id": "f27",
+      "label": "F-27 Diversion-period rule sets",
+      "parent": "ca3",
+      "sublabel": "Unphased - notes only"
+    },
+    {
+      "id": "f28",
+      "label": "F-28 Mass balance",
+      "parent": "ca4",
+      "sublabel": "Initial - diagrams only"
+    },
+    {
+      "id": "f29",
+      "label": "F-29 Compact requirement evaluation",
+      "parent": "ca4",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f30",
+      "label": "F-30 Scenario evaluation and comparison",
+      "parent": "ca4",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f31",
+      "label": "F-31 Reservoir fill projection",
+      "parent": "ca4",
+      "sublabel": "Unphased - diagrams + notes"
+    },
+    {
+      "id": "f32",
+      "label": "F-32 RDA burn-down and equity by division",
+      "parent": "ca4",
+      "sublabel": "Unphased - diagrams + notes"
+    },
+    {
+      "id": "f33",
+      "label": "F-33 Quota tracking and proration",
+      "parent": "ca4",
+      "sublabel": "Unphased - notes only"
+    },
+    {
+      "id": "f34",
+      "label": "F-34 Travel-time-aware decisions",
+      "parent": "ca4",
+      "sublabel": "Unphased - notes only"
+    },
+    {
+      "id": "f35",
+      "label": "F-35 Tabular view",
+      "parent": "ca5",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f36",
+      "label": "F-36 GIS view",
+      "parent": "ca5",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f37",
+      "label": "F-37 Schematic view",
+      "parent": "ca5",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f38",
+      "label": "F-38 Color-coded status",
+      "parent": "ca5",
+      "sublabel": "Unphased - notes only"
+    },
+    {
+      "id": "f39",
+      "label": "F-39 Red flags with known-and-accepted markers",
+      "parent": "ca5",
+      "sublabel": "Unphased - notes only"
+    },
+    {
+      "id": "f40",
+      "label": "F-40 Instream flow status view",
+      "parent": "ca5",
+      "sublabel": "Unphased - diagrams + notes"
+    },
+    {
+      "id": "f41",
+      "label": "F-41 Optional map layers",
+      "parent": "ca5",
+      "sublabel": "Later - notes only"
+    },
+    {
+      "id": "f42",
+      "label": "F-42 Daily working draft",
+      "parent": "ca6",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f43",
+      "label": "F-43 Decision workspace with notes",
+      "parent": "ca6",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f44",
+      "label": "F-44 Authorized finalization",
+      "parent": "ca6",
+      "sublabel": "Initial - diagrams only"
+    },
+    {
+      "id": "f45",
+      "label": "F-45 Decision amendment",
+      "parent": "ca6",
+      "sublabel": "Unphased - diagrams only"
+    },
+    {
+      "id": "f46",
+      "label": "F-46 Decision snapshot",
+      "parent": "ca7",
+      "sublabel": "Initial - diagrams only"
+    },
+    {
+      "id": "f47",
+      "label": "F-47 Actual actions and annotations",
+      "parent": "ca7",
+      "sublabel": "Initial - diagrams only"
+    },
+    {
+      "id": "f48",
+      "label": "F-48 Historical browser and comparison",
+      "parent": "ca7",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f49",
+      "label": "F-49 Post-mortems and retention",
+      "parent": "ca7",
+      "sublabel": "Unphased - notes only"
+    },
+    {
+      "id": "f50",
+      "label": "F-50 PDF instructions",
+      "parent": "ca8",
+      "sublabel": "Initial - diagrams only"
+    },
+    {
+      "id": "f51",
+      "label": "F-51 Instruction distribution",
+      "parent": "ca8",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f52",
+      "label": "F-52 ISO feedback of actual actions",
+      "parent": "ca8",
+      "sublabel": "Initial - diagrams only"
+    },
+    {
+      "id": "f53",
+      "label": "F-53 Printable decision summary",
+      "parent": "ca8",
+      "sublabel": "Unphased - notes only"
+    },
+    {
+      "id": "f54",
+      "label": "F-54 Sign-in to every view",
+      "parent": "ca9",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f55",
+      "label": "F-55 DST-specific role-based access",
+      "parent": "ca9",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f56",
+      "label": "F-56 Audit history",
+      "parent": "ca9",
+      "sublabel": "Initial - diagrams only"
+    },
+    {
+      "id": "f57",
+      "label": "F-57 User and permission administration",
+      "parent": "ca9",
+      "sublabel": "Initial - diagrams only"
+    },
+    {
+      "id": "f58",
+      "label": "F-58 Service credentials for integrations",
+      "parent": "ca9",
+      "sublabel": "Initial - diagrams only"
+    },
+    {
+      "id": "f59",
+      "label": "F-59 Read-only or partial access for partners",
+      "parent": "ca9",
+      "sublabel": "Unphased - notes only"
+    },
+    {
+      "id": "f60",
+      "label": "F-60 Test and production separation",
+      "parent": "ca10",
+      "sublabel": "Initial - diagrams only"
+    },
+    {
+      "id": "f61",
+      "label": "F-61 Hosting",
+      "parent": "ca10",
+      "sublabel": "Initial - diagrams + notes",
+      "emphasis": true
+    },
+    {
+      "id": "f62",
+      "label": "F-62 Monitoring, backup and recovery",
+      "parent": "ca10",
+      "sublabel": "Unphased - diagrams only"
+    },
+    {
+      "id": "f63",
+      "label": "F-63 Long-term maintenance",
+      "parent": "ca10",
+      "sublabel": "Unphased - diagrams only"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed feature inventory, not approved requirements",
+        "Built from diagrams 01-13, the architecture reference and the 2026-12-01 to 03 field notes",
+        "Bold = Initial and supported by both diagrams and notes; sublabel shows phase and evidence",
+        "Phase is conservative: only the notes set Year 2 or Later; priorities are still to be set",
+        "Full catalog, user stories and traceability matrix: feature-inventory.md"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Open items",
+      "items": [
+        "D-05 DST roles and permissions not defined",
+        "D-07 Water Ticketing demand retrieval interface",
+        "D-09 Measurement freshness and quality rules",
+        "D-11 Exact compact applicability rules",
+        "D-12 GIS ownership, hosting and access",
+        "D-13 Weather provider",
+        "D-14 Mass balance methodology",
+        "D-15 Automatic vs manual calculation triggers",
+        "D-17 Decision amendment procedures",
+        "D-19 ISO report grouping and contents",
+        "D-20 Electronic vs physical distribution",
+        "D-21 Automated email delivery",
+        "D-25 Historical retention",
+        "D-26 Source and update process for reservoir and BiOp reference data",
+        "D-27 Secretarial ditch accounting approach"
+      ]
+    }
+  ]
+}

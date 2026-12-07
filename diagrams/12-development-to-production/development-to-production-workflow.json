@@ -1,0 +1,508 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "FIIP DST — Development-to-Production Workflow",
+  "output": "development-to-production-workflow.html",
+  "animation": "trace",
+  "quality_profile": "standard",
+  "visual_preset": "blueprint"
+ },
+ "lanes": [
+  {
+   "id": "eng",
+   "label": "GEI software engineering"
+  },
+  {
+   "id": "test",
+   "label": "GEI-hosted DST test environment (proposed)"
+  },
+  {
+   "id": "sh",
+   "label": "FIIP stakeholders"
+  },
+  {
+   "id": "ready",
+   "label": "Production readiness review"
+  },
+  {
+   "id": "rel",
+   "label": "GEI release preparation"
+  },
+  {
+   "id": "prod",
+   "label": "Eventual production environment (FIIP-owned)"
+  },
+  {
+   "id": "tres",
+   "label": "Test resources (GEI-hosted)"
+  },
+  {
+   "id": "pres",
+   "label": "Production resources (separate)"
+  }
+ ],
+ "mainPath": [
+  "design",
+  "scm",
+  "dev",
+  "build",
+  "tests",
+  "pass"
+ ],
+ "nodes": [
+  {
+   "id": "design",
+   "lane": "eng",
+   "col": 0,
+   "type": "backend",
+   "label": "Architecture + Design",
+   "explanation": "GEI software engineering begins with architecture and design."
+  },
+  {
+   "id": "scm",
+   "lane": "eng",
+   "col": 1,
+   "type": "backend",
+   "label": "Source Control"
+  },
+  {
+   "id": "dev",
+   "lane": "eng",
+   "col": 2,
+   "type": "backend",
+   "label": "Development",
+   "sublabel": "app · integrations · mass balance",
+   "explanation": "Application development, external integration development and mass balance implementation."
+  },
+  {
+   "id": "build",
+   "lane": "eng",
+   "col": 3,
+   "type": "backend",
+   "label": "Automated Build",
+   "sublabel": "per source change",
+   "explanation": "Automated builds. No specific CI/CD platform is assumed."
+  },
+  {
+   "id": "tests",
+   "lane": "eng",
+   "col": 4,
+   "type": "backend",
+   "label": "Unit + Integration Tests"
+  },
+  {
+   "id": "pass",
+   "lane": "eng",
+   "col": 5,
+   "type": "security",
+   "label": "Tests pass?",
+   "sublabel": "validation gate",
+   "explanation": "Validation gate. Failing automated tests return to development; passing builds are deployed to the GEI-hosted DST test environment.",
+   "icon": "decision",
+   "tag": "gate"
+  },
+  {
+   "id": "deploytest",
+   "lane": "test",
+   "col": 0,
+   "type": "cloud",
+   "label": "Deploy to Test",
+   "sublabel": "passing builds only",
+   "explanation": "Passing software builds are deployed to the proposed GEI-hosted DST test environment."
+  },
+  {
+   "id": "func",
+   "lane": "test",
+   "col": 1,
+   "type": "backend",
+   "label": "Functional Testing"
+  },
+  {
+   "id": "extint",
+   "lane": "test",
+   "col": 2,
+   "type": "backend",
+   "label": "External Integration Testing",
+   "width": 240
+  },
+  {
+   "id": "demo",
+   "lane": "test",
+   "col": 3,
+   "type": "external",
+   "label": "Stakeholder Demos",
+   "sublabel": "FIIP stakeholders",
+   "icon": "person"
+  },
+  {
+   "id": "wfval",
+   "lane": "test",
+   "col": 4,
+   "type": "backend",
+   "label": "Workflow Validation"
+  },
+  {
+   "id": "uat",
+   "lane": "test",
+   "col": 5,
+   "type": "backend",
+   "label": "User Acceptance Testing"
+  },
+  {
+   "id": "changes",
+   "lane": "sh",
+   "col": 5,
+   "type": "security",
+   "label": "Changes required?",
+   "sublabel": "stakeholder feedback",
+   "explanation": "Feedback gate. If stakeholder feedback requires changes, work returns to GEI development; otherwise the production readiness review begins.",
+   "icon": "decision",
+   "tag": "gate"
+  },
+  {
+   "id": "review",
+   "lane": "ready",
+   "col": 0,
+   "type": "security",
+   "label": "Readiness Review",
+   "sublabel": "7 criteria (see card)",
+   "explanation": "Production readiness review covering functional acceptance, hosting arrangements, security requirements, authentication configuration, production integration permissions, deployment documentation and operational support arrangements.",
+   "icon": "decision",
+   "tag": "review"
+  },
+  {
+   "id": "ready",
+   "lane": "ready",
+   "col": 1,
+   "type": "security",
+   "label": "Requirements satisfied?",
+   "sublabel": "approval gate",
+   "explanation": "Approval gate. Who approves is not specified in this diagram.",
+   "icon": "decision",
+   "tag": "approval gate"
+  },
+  {
+   "id": "remain",
+   "lane": "ready",
+   "col": 2,
+   "type": "external",
+   "label": "Remain in Test + Preparation",
+   "sublabel": "requirements not satisfied",
+   "explanation": "Production readiness requirements are not satisfied, so work remains in the test and preparation phase.",
+   "width": 240
+  },
+  {
+   "id": "relart",
+   "lane": "rel",
+   "col": 0,
+   "type": "backend",
+   "label": "Prepare Release Artifacts",
+   "sublabel": "GEI"
+  },
+  {
+   "id": "relcfg",
+   "lane": "rel",
+   "col": 1,
+   "type": "backend",
+   "label": "Deployment Config",
+   "sublabel": "environment-specific"
+  },
+  {
+   "id": "proddeploy",
+   "lane": "prod",
+   "col": 0,
+   "type": "cloud",
+   "label": "Deploy Approved Release",
+   "sublabel": "into production"
+  },
+  {
+   "id": "proddst",
+   "lane": "prod",
+   "col": 1,
+   "type": "backend",
+   "label": "Production DST",
+   "sublabel": "owned + operated by FIIP",
+   "tag": "FIIP"
+  },
+  {
+   "id": "host",
+   "lane": "prod",
+   "col": 2,
+   "type": "external",
+   "label": "Production Host",
+   "sublabel": "BIA candidate · subject to approval",
+   "explanation": "BIA is a potential production infrastructure host, subject to approval. Hosting is not approved."
+  },
+  {
+   "id": "t_0",
+   "lane": "tres",
+   "col": 0,
+   "type": "database",
+   "label": "Test Database"
+  },
+  {
+   "id": "t_1",
+   "lane": "tres",
+   "col": 1,
+   "type": "security",
+   "label": "Test Credentials"
+  },
+  {
+   "id": "t_2",
+   "lane": "tres",
+   "col": 2,
+   "type": "backend",
+   "label": "Test Configuration"
+  },
+  {
+   "id": "t_3",
+   "lane": "tres",
+   "col": 3,
+   "type": "security",
+   "label": "Test Integration Permissions",
+   "width": 240
+  },
+  {
+   "id": "p_0",
+   "lane": "pres",
+   "col": 0,
+   "type": "database",
+   "label": "Production Database"
+  },
+  {
+   "id": "p_1",
+   "lane": "pres",
+   "col": 1,
+   "type": "security",
+   "label": "Production Credentials"
+  },
+  {
+   "id": "p_2",
+   "lane": "pres",
+   "col": 2,
+   "type": "backend",
+   "label": "Production Configuration"
+  },
+  {
+   "id": "p_3",
+   "lane": "pres",
+   "col": 3,
+   "type": "security",
+   "label": "Production Integration Permissions",
+   "width": 240
+  }
+ ],
+ "edges": [
+  {
+   "id": "design-scm",
+   "from": "design",
+   "to": "scm",
+   "variant": "emphasis"
+  },
+  {
+   "id": "scm-dev",
+   "from": "scm",
+   "to": "dev",
+   "variant": "emphasis"
+  },
+  {
+   "id": "dev-build",
+   "from": "dev",
+   "to": "build",
+   "variant": "emphasis"
+  },
+  {
+   "id": "build-tests",
+   "from": "build",
+   "to": "tests",
+   "variant": "emphasis"
+  },
+  {
+   "id": "tests-pass",
+   "from": "tests",
+   "to": "pass",
+   "variant": "emphasis"
+  },
+  {
+   "id": "pass-deploytest",
+   "from": "pass",
+   "to": "deploytest",
+   "variant": "emphasis",
+   "label": "yes: deploy"
+  },
+  {
+   "id": "pass-dev",
+   "from": "pass",
+   "to": "dev",
+   "variant": "security",
+   "label": "no: fix",
+   "role": "error"
+  },
+  {
+   "id": "deploytest-func",
+   "from": "deploytest",
+   "to": "func",
+   "variant": "emphasis"
+  },
+  {
+   "id": "func-extint",
+   "from": "func",
+   "to": "extint",
+   "variant": "emphasis"
+  },
+  {
+   "id": "extint-demo",
+   "from": "extint",
+   "to": "demo",
+   "variant": "emphasis"
+  },
+  {
+   "id": "demo-wfval",
+   "from": "demo",
+   "to": "wfval",
+   "variant": "emphasis"
+  },
+  {
+   "id": "wfval-uat",
+   "from": "wfval",
+   "to": "uat",
+   "variant": "emphasis"
+  },
+  {
+   "id": "uat-changes",
+   "from": "uat",
+   "to": "changes",
+   "variant": "emphasis",
+   "label": "feedback"
+  },
+  {
+   "id": "changes-dev",
+   "from": "changes",
+   "to": "dev",
+   "variant": "security",
+   "label": "yes: return to development",
+   "role": "error"
+  },
+  {
+   "id": "changes-review",
+   "from": "changes",
+   "to": "review",
+   "variant": "emphasis",
+   "label": "no"
+  },
+  {
+   "id": "review-ready",
+   "from": "review",
+   "to": "ready",
+   "variant": "emphasis"
+  },
+  {
+   "id": "ready-relart",
+   "from": "ready",
+   "to": "relart",
+   "variant": "emphasis",
+   "label": "approved"
+  },
+  {
+   "id": "ready-remain",
+   "from": "ready",
+   "to": "remain",
+   "variant": "security",
+   "label": "no",
+   "role": "error"
+  },
+  {
+   "id": "remain-func",
+   "from": "remain",
+   "to": "func",
+   "variant": "dashed",
+   "label": "address gaps",
+   "role": "return"
+  },
+  {
+   "id": "relart-relcfg",
+   "from": "relart",
+   "to": "relcfg",
+   "variant": "emphasis"
+  },
+  {
+   "id": "relcfg-proddeploy",
+   "from": "relcfg",
+   "to": "proddeploy",
+   "variant": "emphasis"
+  },
+  {
+   "id": "proddeploy-proddst",
+   "from": "proddeploy",
+   "to": "proddst",
+   "variant": "emphasis"
+  },
+  {
+   "id": "host-proddst",
+   "from": "host",
+   "to": "proddst",
+   "variant": "dashed",
+   "label": "hosts, if approved",
+   "role": "branch"
+  },
+  {
+   "id": "deploytest-t_0",
+   "from": "deploytest",
+   "to": "t_0",
+   "variant": "dashed",
+   "role": "branch"
+  },
+  {
+   "id": "proddst-p_0",
+   "from": "proddst",
+   "to": "p_0",
+   "variant": "dashed",
+   "label": "owns",
+   "role": "branch"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Scope",
+   "items": [
+    "Proposed path; releases are promoted as artifacts",
+    "Test and production are separate; production is independent of GEI test infrastructure",
+    "FIIP owns and operates the production DST"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Open items",
+   "items": [
+    "D-01 BIA production hosting not approved",
+    "D-04 Final GEI test hosting arrangement",
+    "D-22 Production deployment technology",
+    "D-24 Long-term maintenance responsibility"
+   ]
+  },
+  {
+   "dot": "cyan",
+   "title": "Readiness criteria",
+   "items": [
+    "Functional acceptance",
+    "Hosting arrangements",
+    "Security requirements",
+    "Authentication configuration",
+    "Production integration permissions",
+    "Deployment documentation",
+    "Operational support arrangements"
+   ]
+  },
+  {
+   "dot": "rose",
+   "title": "Test and production are separate",
+   "items": [
+    "Separate databases, credentials, configuration and integration permissions",
+    "Production operates independently of GEI test infrastructure",
+    "FIIP owns and operates the production DST; BIA hosting is not approved"
+   ]
+  }
+ ]
+}

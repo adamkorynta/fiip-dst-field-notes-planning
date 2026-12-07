@@ -1,0 +1,199 @@
+{
+ "schema_version": 3,
+ "diagram_type": "lifecycle",
+ "meta": {
+  "title": "FIIP DST — Daily Decision Record Lifecycle",
+  "subtitle": "Proposed application design, not a confirmed implementation. Formal amendment / reopening of finalized decisions is TBD.",
+  "output": "daily-decision-record-lifecycle.html",
+  "visual_preset": "blueprint",
+  "animation": "trace",
+  "quality_profile": "standard"
+ },
+ "mainPath": [
+  "notstarted",
+  "draft",
+  "prep",
+  "review"
+ ],
+ "states": [
+  {
+   "id": "notstarted",
+   "type": "start",
+   "label": "Not Started",
+   "sublabel": "no record yet",
+   "tag": "editable",
+   "explanation": "Proposed application design. No daily workspace exists yet for the day.",
+   "step": "01"
+  },
+  {
+   "id": "draft",
+   "type": "active",
+   "label": "Draft Created",
+   "sublabel": "editable: prepopulated",
+   "tag": "editable",
+   "explanation": "Proposed application design. The program manager creates the daily workspace; the DST prepopulates available data. The record is an editable working draft.",
+   "step": "02"
+  },
+  {
+   "id": "prep",
+   "type": "active",
+   "label": "Pre-Meeting Preparation",
+   "sublabel": "editable: inputs adjusted",
+   "tag": "editable",
+   "explanation": "Proposed application design. The program manager reviews and adjusts working inputs before the meeting. Editable.",
+   "step": "03"
+  },
+  {
+   "id": "review",
+   "type": "decision",
+   "label": "Under Meeting Review",
+   "sublabel": "editable: revise + evaluate",
+   "tag": "editable",
+   "explanation": "Proposed application design. Participants revise inputs, scenarios, calculations and proposed decisions. Remains editable; each pass loops here.",
+   "step": "04"
+  },
+  {
+   "id": "ready",
+   "type": "waiting",
+   "label": "Ready for Finalization",
+   "sublabel": "editable: schedule agreed",
+   "tag": "editable",
+   "explanation": "Proposed application design. Participants have agreed the proposed decision schedule; awaiting an authorized user. Still editable; further revisions return it to review.",
+   "step": "05"
+  },
+  {
+   "id": "finalized",
+   "type": "success",
+   "label": "Finalized",
+   "sublabel": "preserved: data snapshot",
+   "tag": "preserved",
+   "explanation": "Proposed application design. An authorized user finalizes the schedule. The decision-time data snapshot is preserved and independent of later source updates. Finalization captures: decisions; supporting measurements and demands; manual entries and overrides; compact requirements; regional water year classifications; weather context; network configuration; calculation results; meeting notes; user attribution. Later source updates do not change it. Historically accessible without any report generation. Formal amendment or reopening of finalized decisions is TBD; no process is assumed.",
+   "step": "06"
+  },
+  {
+   "id": "instructions",
+   "type": "success",
+   "label": "Instructions Generated",
+   "sublabel": "preserved: PDFs exported",
+   "tag": "preserved",
+   "explanation": "Proposed application design. Selected operational actions exported as PDFs. Further reports may be generated from the same finalized decision revision. Not required for a finalized record to be historically accessible.",
+   "step": "07"
+  },
+  {
+   "id": "historical",
+   "type": "neutral",
+   "label": "Historical Record",
+   "sublabel": "preserved: notes append",
+   "tag": "preserved",
+   "explanation": "Proposed application design. Finalized record retained as history. Authorized personnel append actual actions, field observations, deviations or notes; annotations do not alter the finalized snapshot.",
+   "step": "08"
+  }
+ ],
+ "transitions": [
+  {
+   "from": "notstarted",
+   "to": "draft",
+   "label": "create + prepopulate"
+  },
+  {
+   "from": "draft",
+   "to": "prep",
+   "label": "review + adjust"
+  },
+  {
+   "from": "prep",
+   "to": "review",
+   "label": "meeting begins"
+  },
+  {
+   "from": "review",
+   "to": "review",
+   "label": "revise",
+   "variant": "dashed"
+  },
+  {
+   "from": "review",
+   "to": "ready",
+   "label": "schedule agreed"
+  },
+  {
+   "from": "ready",
+   "to": "review",
+   "label": "more revisions",
+   "variant": "dashed"
+  },
+  {
+   "from": "ready",
+   "to": "finalized",
+   "label": "finalize",
+   "variant": "security"
+  },
+  {
+   "from": "finalized",
+   "to": "instructions",
+   "label": "export"
+  },
+  {
+   "from": "instructions",
+   "to": "instructions",
+   "label": "more",
+   "variant": "dashed"
+  },
+  {
+   "from": "finalized",
+   "to": "historical",
+   "label": "annotate",
+   "variant": "dashed"
+  },
+  {
+   "from": "instructions",
+   "to": "historical",
+   "label": "annotate",
+   "variant": "dashed"
+  },
+  {
+   "from": "historical",
+   "to": "historical",
+   "label": "append",
+   "variant": "dashed"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Scope",
+   "items": [
+    "Proposed record states, not a confirmed implementation",
+    "Finalization requires an authorized user",
+    "Finalized snapshot is preserved; annotations append"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Open items",
+   "items": [
+    "D-16 New source data during active meetings",
+    "D-17 Amendment / reopening of finalized decisions; no process assumed",
+    "D-18 Historical snapshot implementation"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Editable states",
+   "items": [
+    "Draft, preparation, meeting review and ready-for-finalization can still change",
+    "Finalization requires an authorized user"
+   ]
+  },
+  {
+   "dot": "emerald",
+   "title": "Preserved states",
+   "items": [
+    "Finalized snapshot is independent of later source updates",
+    "Historical access does not depend on report generation",
+    "Annotations append; they do not change the snapshot",
+    "Amendment / reopening: TBD, no process assumed"
+   ]
+  }
+ ]
+}

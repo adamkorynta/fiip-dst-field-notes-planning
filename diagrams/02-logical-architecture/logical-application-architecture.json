@@ -1,0 +1,919 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "FIIP DST — Logical Application Architecture",
+    "subtitle": "Proposed logical architecture — groupings are logical, not deployed services",
+    "output": "logical-application-architecture.html",
+    "visual_preset": "blueprint",
+    "quality_profile": "standard",
+    "viewBox": [
+      1620,
+      930
+    ],
+    "views": [
+      {
+        "id": "ingest",
+        "label": "Measurement ingestion",
+        "focus": [
+          "stations",
+          "aqts",
+          "publishapi",
+          "aqsync",
+          "dbsource"
+        ],
+        "note": "AQUARIUS to local DST database via the Publish API."
+      },
+      {
+        "id": "demand",
+        "label": "Demand refresh",
+        "focus": [
+          "tprocess",
+          "tdemand",
+          "tqueue",
+          "demandsync",
+          "dbsource"
+        ],
+        "note": "Retrieval, with a proposed queue notification."
+      },
+      {
+        "id": "massbalance",
+        "label": "Mass balance execution",
+        "focus": [
+          "dbsource",
+          "dbmanual",
+          "oir",
+          "dbrules",
+          "crr",
+          "dbtopo",
+          "mb",
+          "ddm"
+        ],
+        "note": "Resolved inputs and rules feed the calculation."
+      },
+      {
+        "id": "finalize",
+        "label": "Decision finalization",
+        "focus": [
+          "ddm",
+          "hdm",
+          "dbweather",
+          "rep",
+          "ui_pdf"
+        ],
+        "note": "Finalization creates snapshots; reporting consumes them."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "stations",
+      "type": "external",
+      "label": "Monitoring Stations",
+      "sublabel": "telemetry + acquisition",
+      "explanation": "Physical monitoring stations and telemetry. Data acquisition delivers raw observations into AQUARIUS Time-Series. Managed by the CSKT Water Measurement Team.",
+      "pos": [
+        205,
+        160
+      ],
+      "size": [
+        140,
+        62
+      ],
+      "tag": "CSKT"
+    },
+    {
+      "id": "aqts",
+      "type": "cloud",
+      "label": "AQUARIUS Time-Series",
+      "sublabel": "QA/QC + review",
+      "explanation": "Holds the time-series. Automated and manual QA/QC and hydrologist review and corrections produce managed measurements and quality metadata. Hosted by Aquatic Informatics, contracted through CSKT.",
+      "pos": [
+        205,
+        30
+      ],
+      "size": [
+        140,
+        62
+      ],
+      "tag": "CSKT"
+    },
+    {
+      "id": "publishapi",
+      "type": "cloud",
+      "label": "Publish REST API",
+      "sublabel": "DST integrates here",
+      "explanation": "The interface the DST integrates with to read managed measurements and quality metadata. The DST does not integrate with the AQUARIUS WebPortal. No AQUARIUS webhooks are assumed.",
+      "pos": [
+        380,
+        30
+      ],
+      "size": [
+        140,
+        62
+      ],
+      "tag": "CSKT"
+    },
+    {
+      "id": "tdemand",
+      "type": "external",
+      "label": "Demand Retrieval",
+      "sublabel": "interface",
+      "explanation": "Interface through which canal-level demand records can be retrieved from Water Ticketing.",
+      "pos": [
+        730,
+        30
+      ],
+      "size": [
+        140,
+        62
+      ],
+      "tag": "BIA"
+    },
+    {
+      "id": "tprocess",
+      "type": "external",
+      "label": "ArcGIS / Python",
+      "sublabel": "tickets + demand records",
+      "explanation": "BIA-developed and hosted processing. Produces water tickets and canal demand records from the ArcGIS-based Water Ticketing System.",
+      "pos": [
+        905,
+        30
+      ],
+      "size": [
+        140,
+        62
+      ],
+      "tag": "BIA"
+    },
+    {
+      "id": "tqueue",
+      "type": "messagebus",
+      "label": "Message Queue",
+      "sublabel": "proposed",
+      "explanation": "Proposed mechanism for notifying the DST that demand has been updated. Not confirmed; the DST must be able to refresh demand without it.",
+      "pos": [
+        1080,
+        30
+      ],
+      "size": [
+        140,
+        62
+      ],
+      "tag": "BIA (proposed)"
+    },
+    {
+      "id": "gis",
+      "type": "database",
+      "label": "Shared GIS Data",
+      "sublabel": "layers + feature IDs",
+      "explanation": "Spatial layers and feature identifiers (canal geometry, structures, monitoring locations, regional boundaries). Consumed independently by Water Ticketing and by the DST.",
+      "pos": [
+        1255,
+        30
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "weather",
+      "type": "external",
+      "label": "Weather Provider",
+      "sublabel": "informational only",
+      "explanation": "Observations and forecasts. Informational only: used for display and historical snapshots, not for mass balance.",
+      "pos": [
+        1430,
+        30
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "idp",
+      "type": "security",
+      "label": "Identity Provider",
+      "sublabel": "Entra ID / SSO candidate",
+      "explanation": "Organizational identity provider. Microsoft Entra ID / SSO is a candidate and is not confirmed.",
+      "pos": [
+        30,
+        550
+      ],
+      "size": [
+        140,
+        62
+      ],
+      "tag": "unconfirmed"
+    },
+    {
+      "id": "webportal",
+      "type": "external",
+      "label": "AQUARIUS WebPortal",
+      "sublabel": "not integrated",
+      "explanation": "AQUARIUS user interface for people. Shown for completeness only; the DST does not use it.",
+      "pos": [
+        30,
+        30
+      ],
+      "size": [
+        140,
+        62
+      ],
+      "tag": "CSKT"
+    },
+    {
+      "id": "aqsync",
+      "type": "backend",
+      "label": "AQUARIUS Sync",
+      "sublabel": "time-series",
+      "explanation": "AQUARIUS Time-Series Synchronization. Pulls measurements and quality metadata through the Publish API and persists them in the DST database.",
+      "pos": [
+        555,
+        160
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "demandsync",
+      "type": "backend",
+      "label": "Demand Sync",
+      "sublabel": "Water Ticketing demand",
+      "explanation": "Water Ticketing Demand Synchronization. Retrieves canal demands and persists them locally. Works by retrieval; a queue notification is proposed only.",
+      "pos": [
+        905,
+        160
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "mapping",
+      "type": "backend",
+      "label": "Location Mapping",
+      "sublabel": "canonical",
+      "explanation": "Canonical Location Mapping. Maps external identifiers (AQUARIUS locations, ticketing canals, GIS feature IDs) to canonical DST locations.",
+      "pos": [
+        1080,
+        160
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "gisint",
+      "type": "backend",
+      "label": "GIS Integration",
+      "sublabel": "layers + IDs",
+      "explanation": "Reads shared GIS layers and feature identifiers and persists network topology inputs locally.",
+      "pos": [
+        1255,
+        160
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "weatherint",
+      "type": "backend",
+      "label": "Weather Integration",
+      "sublabel": "obs + forecasts",
+      "explanation": "Retrieves weather observations and forecasts and persists them locally for informational use.",
+      "pos": [
+        1430,
+        160
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "dbmanual",
+      "type": "database",
+      "label": "Manual + Overrides",
+      "sublabel": "manual measurements",
+      "explanation": "Manual measurements and overrides. Stored separately from synchronized source data. Proposed (P-11): also holds secretarial ditch diversions and C-acre demand entered by operators; accounting approach TBD (D-27).",
+      "pos": [
+        555,
+        290
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "dbsource",
+      "type": "database",
+      "label": "Synchronized Data",
+      "sublabel": "measurements, demands",
+      "explanation": "Synchronized measurements and quality metadata, plus canal demands, as received from the sources.",
+      "pos": [
+        730,
+        290
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "dbtopo",
+      "type": "database",
+      "label": "Topology + Mappings",
+      "sublabel": "network + external IDs",
+      "explanation": "Network topology and external mappings.",
+      "pos": [
+        1080,
+        290
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "dbrules",
+      "type": "database",
+      "label": "Rules + Water Year",
+      "sublabel": "MEFs, RDAs, TIFs",
+      "explanation": "MEFs, RDAs and TIFs, plus regional water year classifications. Proposed from field notes (P-08, P-09): also reservoir reference data (CITT capacity tables, seasonal target and minimum pool elevations) and BiOp nodes with an adjustable flow schedule, kept separate from MEFs and TIFs. Source and update process TBD (D-26).",
+      "pos": [
+        380,
+        290
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "dbdecisions",
+      "type": "database",
+      "label": "Decisions",
+      "sublabel": "drafts to history",
+      "explanation": "Daily working drafts and scenarios; finalized decisions and historical snapshots; actual actions and subsequent annotations. Finalized records are independent of later source changes.",
+      "pos": [
+        1255,
+        290
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "dbweather",
+      "type": "database",
+      "label": "Weather Information",
+      "sublabel": "observations + forecasts",
+      "explanation": "Locally stored weather information.",
+      "pos": [
+        1430,
+        290
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "dbadmin",
+      "type": "database",
+      "label": "Access + Audit",
+      "sublabel": "roles, audit, reports",
+      "explanation": "Roles, permissions, audit records and report metadata.",
+      "pos": [
+        30,
+        290
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "oir",
+      "type": "backend",
+      "label": "Input Resolver",
+      "sublabel": "operational inputs",
+      "explanation": "Operational Input Resolver. Combines synchronized source data, manual entries and overrides into resolved operational inputs.",
+      "pos": [
+        642,
+        420
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "crr",
+      "type": "backend",
+      "label": "Rule Resolver",
+      "sublabel": "compact rules",
+      "explanation": "Compact Rule Resolver. Selects the applicable MEFs, RDAs and TIFs. RDA selection depends on the regional water year type. Proposed (P-09): also applies the BiOp node list and flow schedule, treated separately from MEFs.",
+      "pos": [
+        380,
+        420
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "mb",
+      "type": "backend",
+      "label": "Mass Balance API",
+      "sublabel": "calculations",
+      "explanation": "Mass Balance API. Runs the mass balance from resolved inputs, applicable rules and network topology and returns results. Proposed (P-12): analysis outputs also include reservoir fill projection and RDA burn-down by division, from the same resolved local inputs.",
+      "pos": [
+        730,
+        550
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "ddm",
+      "type": "backend",
+      "label": "Daily Decisions",
+      "sublabel": "working drafts",
+      "explanation": "Daily Decision Management. Drafts, scenarios and review of daily decisions. Authorized finalization creates a historical snapshot.",
+      "pos": [
+        1080,
+        550
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "hdm",
+      "type": "backend",
+      "label": "Historical Decisions",
+      "sublabel": "snapshots",
+      "explanation": "Historical Decision Management. Holds finalized decisions and snapshots (including weather at the time), and later actual actions and annotations.",
+      "pos": [
+        1255,
+        550
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "rep",
+      "type": "backend",
+      "label": "Reporting",
+      "sublabel": "PDF instructions",
+      "explanation": "Reporting and Instruction Generation. Consumes finalized decisions to produce PDF instructions for ISO field personnel.",
+      "pos": [
+        1430,
+        550
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "iam",
+      "type": "security",
+      "label": "Identity + Access",
+      "sublabel": "roles, permissions",
+      "explanation": "Identity and Access Management. Authenticates through the identity provider (if confirmed) and applies roles and permissions.",
+      "pos": [
+        205,
+        550
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Application API",
+      "sublabel": "coordinates requests, sync, calculations, decisions, admin, history, reports",
+      "explanation": "Coordinates authorized frontend requests, synchronization, calculations, decision workflows, administrative edits, historical retrieval and reporting. A logical component, not necessarily a separately deployed service.",
+      "pos": [
+        205,
+        680
+      ],
+      "size": [
+        1365,
+        62
+      ]
+    },
+    {
+      "id": "ui_data",
+      "type": "frontend",
+      "label": "Data Views",
+      "sublabel": "tabular, GIS map, schematic",
+      "explanation": "Tabular data entry, GIS map and hydraulic network schematic. Proposed (P-13): includes an instream-flow status view of every site against its MEF or TIF.",
+      "pos": [
+        118,
+        810
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "ui_status",
+      "type": "frontend",
+      "label": "Weather + Data Status",
+      "sublabel": "informational",
+      "explanation": "Weather and data status views. Weather is informational only.",
+      "pos": [
+        380,
+        810
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "ui_work",
+      "type": "frontend",
+      "label": "Decision Workspace",
+      "sublabel": "daily decisions",
+      "explanation": "Daily decision workspace for review, scenarios and finalization by authorized users.",
+      "pos": [
+        642,
+        810
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "ui_hist",
+      "type": "frontend",
+      "label": "Historical Browser",
+      "sublabel": "past decisions",
+      "explanation": "Historical browser for finalized decisions, snapshots, actions and annotations.",
+      "pos": [
+        905,
+        810
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "ui_pdf",
+      "type": "frontend",
+      "label": "PDF Exports",
+      "sublabel": "instructions",
+      "explanation": "PDF exports of finalized decisions for ISO field personnel.",
+      "pos": [
+        1168,
+        810
+      ],
+      "size": [
+        140,
+        62
+      ]
+    },
+    {
+      "id": "ui_admin",
+      "type": "frontend",
+      "label": "Administration",
+      "sublabel": "users, rules, mappings",
+      "explanation": "Administration of roles, permissions and reference data by authorized administrators.",
+      "pos": [
+        1430,
+        810
+      ],
+      "size": [
+        140,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "AQUARIUS Cloud (external) - Publish API used, WebPortal not",
+      "wraps": [
+        "stations",
+        "aqts",
+        "publishapi",
+        "webportal"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Water Ticketing System (external, BIA)",
+      "wraps": [
+        "tdemand",
+        "tprocess",
+        "tqueue"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "DST integration components",
+      "wraps": [
+        "aqsync",
+        "demandsync",
+        "mapping",
+        "gisint",
+        "weatherint"
+      ]
+    },
+    {
+      "kind": "security-group",
+      "label": "One logical DST database",
+      "wraps": [
+        "dbmanual",
+        "dbsource",
+        "dbtopo",
+        "dbrules",
+        "dbdecisions",
+        "dbweather",
+        "dbadmin"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Business logic",
+      "wraps": [
+        "oir",
+        "crr",
+        "mb",
+        "ddm",
+        "hdm",
+        "rep",
+        "iam"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Application API",
+      "wraps": [
+        "api"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Web application - views share common application state",
+      "wraps": [
+        "ui_data",
+        "ui_status",
+        "ui_work",
+        "ui_hist",
+        "ui_pdf",
+        "ui_admin"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "stations",
+      "to": "aqts"
+    },
+    {
+      "from": "aqts",
+      "to": "publishapi"
+    },
+    {
+      "from": "aqts",
+      "to": "webportal",
+      "variant": "dashed"
+    },
+    {
+      "from": "tprocess",
+      "to": "tdemand"
+    },
+    {
+      "from": "tprocess",
+      "to": "tqueue",
+      "variant": "dashed"
+    },
+    {
+      "from": "publishapi",
+      "to": "aqsync",
+      "label": "measurements",
+      "variant": "emphasis"
+    },
+    {
+      "from": "tdemand",
+      "to": "demandsync",
+      "label": "demand",
+      "variant": "emphasis"
+    },
+    {
+      "from": "tqueue",
+      "to": "demandsync",
+      "label": "notify (proposed)",
+      "variant": "dashed"
+    },
+    {
+      "from": "gis",
+      "to": "gisint"
+    },
+    {
+      "from": "weather",
+      "to": "weatherint",
+      "label": "informational",
+      "variant": "dashed",
+      "labelAt": [
+        1500,
+        106
+      ]
+    },
+    {
+      "from": "gis",
+      "to": "mapping",
+      "label": "feature IDs"
+    },
+    {
+      "from": "aqsync",
+      "to": "dbsource",
+      "label": "persist"
+    },
+    {
+      "from": "demandsync",
+      "to": "dbsource"
+    },
+    {
+      "from": "mapping",
+      "to": "dbtopo"
+    },
+    {
+      "from": "gisint",
+      "to": "dbtopo"
+    },
+    {
+      "from": "weatherint",
+      "to": "dbweather"
+    },
+    {
+      "from": "dbsource",
+      "to": "oir"
+    },
+    {
+      "from": "dbmanual",
+      "to": "oir"
+    },
+    {
+      "from": "dbrules",
+      "to": "crr",
+      "label": "water year type",
+      "labelAt": [
+        450,
+        366
+      ]
+    },
+    {
+      "from": "oir",
+      "to": "mb",
+      "label": "resolved inputs",
+      "variant": "emphasis"
+    },
+    {
+      "from": "crr",
+      "to": "mb",
+      "label": "rules"
+    },
+    {
+      "from": "dbtopo",
+      "to": "mb",
+      "label": "topology"
+    },
+    {
+      "from": "mb",
+      "to": "ddm",
+      "label": "results",
+      "variant": "emphasis"
+    },
+    {
+      "from": "dbdecisions",
+      "to": "ddm",
+      "label": "drafts"
+    },
+    {
+      "from": "ddm",
+      "to": "hdm",
+      "label": "finalize -> snapshot",
+      "variant": "emphasis"
+    },
+    {
+      "from": "dbweather",
+      "to": "hdm",
+      "label": "weather",
+      "variant": "dashed"
+    },
+    {
+      "from": "hdm",
+      "to": "rep",
+      "label": "finalized decisions"
+    },
+    {
+      "from": "dbadmin",
+      "to": "iam",
+      "toSide": "top"
+    },
+    {
+      "from": "idp",
+      "to": "iam",
+      "variant": "dashed",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "from": "iam",
+      "to": "api"
+    },
+    {
+      "from": "mb",
+      "to": "api",
+      "label": "calculate"
+    },
+    {
+      "from": "ddm",
+      "to": "api"
+    },
+    {
+      "from": "hdm",
+      "to": "api"
+    },
+    {
+      "from": "rep",
+      "to": "api"
+    },
+    {
+      "from": "api",
+      "to": "ui_data"
+    },
+    {
+      "from": "api",
+      "to": "ui_status"
+    },
+    {
+      "from": "api",
+      "to": "ui_work"
+    },
+    {
+      "from": "api",
+      "to": "ui_hist"
+    },
+    {
+      "from": "api",
+      "to": "ui_pdf"
+    },
+    {
+      "from": "api",
+      "to": "ui_admin"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Logical groupings, not deployed services",
+        "Proposed DST structure and external integrations",
+        "Mass balance uses locally resolved inputs only; weather is informational"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Open items",
+      "items": [
+        "D-02 Identity provider and tenant arrangements",
+        "D-03 AQUARIUS API permissions and revision history",
+        "D-07 / D-08 Demand retrieval interface; queue technology and event schema",
+        "D-12 / D-13 GIS ownership; weather provider",
+        "D-14 / D-15 Calculation methodology; automatic vs manual triggers",
+        "D-26 Source and update process for reservoir and BiOp reference data",
+        "D-27 Secretarial ditch accounting approach"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,491 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "FIIP DST — System Context",
+  "subtitle": "Proposed system under development — human-in-the-loop decision support, no automated gate control",
+  "visual_preset": "blueprint",
+  "quality_profile": "showcase",
+  "viewBox": [
+   1340,
+   690
+  ],
+  "views": [
+   {
+    "id": "data-in",
+    "label": "Data coming in",
+    "focus": [
+     "aquarius",
+     "ticketing",
+     "gis",
+     "weather",
+     "integration",
+     "massbalance"
+    ],
+    "note": "External data feeds into integration and mass balance."
+   },
+   {
+    "id": "decision",
+    "label": "Daily decision",
+    "focus": [
+     "pm",
+     "participants",
+     "visualization",
+     "decision",
+     "records"
+    ],
+    "note": "People review conditions and finalize decisions."
+   },
+   {
+    "id": "field",
+    "label": "Decision to field",
+    "focus": [
+     "decision",
+     "pdf",
+     "iso",
+     "headworks",
+     "stations",
+     "aquarius"
+    ],
+    "note": "Manual adjustment, then indirect observation feedback."
+   }
+  ],
+  "output": "system-context.html"
+ },
+ "components": [
+  {
+   "id": "pm",
+   "type": "external",
+   "label": "FIIP Program Manager",
+   "sublabel": "human role",
+   "tag": "FIIP",
+   "pos": [
+    20,
+    150
+   ],
+   "size": [
+    170,
+    62
+   ]
+  },
+  {
+   "id": "participants",
+   "type": "external",
+   "label": "Decision Participants",
+   "sublabel": "daily meeting",
+   "tag": "human role",
+   "pos": [
+    20,
+    290
+   ],
+   "size": [
+    170,
+    62
+   ]
+  },
+  {
+   "id": "admins",
+   "type": "external",
+   "label": "Authorized Admins",
+   "sublabel": "human role",
+   "tag": "FIIP",
+   "pos": [
+    460,
+    20
+   ],
+   "size": [
+    150,
+    62
+   ]
+  },
+  {
+   "id": "visualization",
+   "type": "frontend",
+   "label": "Tabular + GIS Views",
+   "sublabel": "visualization",
+   "pos": [
+    240,
+    150
+   ],
+   "size": [
+    150,
+    62
+   ]
+  },
+  {
+   "id": "administration",
+   "type": "frontend",
+   "label": "Administration",
+   "sublabel": "configuration view",
+   "pos": [
+    460,
+    150
+   ],
+   "size": [
+    150,
+    62
+   ]
+  },
+  {
+   "id": "integration",
+   "type": "backend",
+   "label": "Data Integration",
+   "sublabel": "ingest + sync",
+   "pos": [
+    680,
+    290
+   ],
+   "size": [
+    150,
+    62
+   ]
+  },
+  {
+   "id": "massbalance",
+   "type": "backend",
+   "label": "Mass Balance",
+   "sublabel": "calculations",
+   "pos": [
+    460,
+    290
+   ],
+   "size": [
+    150,
+    62
+   ]
+  },
+  {
+   "id": "decision",
+   "type": "frontend",
+   "label": "Daily Decision Mgmt",
+   "sublabel": "review + finalize view",
+   "pos": [
+    240,
+    290
+   ],
+   "size": [
+    150,
+    62
+   ]
+  },
+  {
+   "id": "pdf",
+   "type": "frontend",
+   "label": "PDF Instructions",
+   "sublabel": "export view",
+   "pos": [
+    240,
+    430
+   ],
+   "size": [
+    150,
+    62
+   ]
+  },
+  {
+   "id": "records",
+   "type": "database",
+   "label": "Decision Records",
+   "sublabel": "historical",
+   "pos": [
+    460,
+    430
+   ],
+   "size": [
+    150,
+    62
+   ]
+  },
+  {
+   "id": "idp",
+   "type": "security",
+   "label": "Identity Provider",
+   "sublabel": "Entra ID / SSO candidate",
+   "tag": "unconfirmed",
+   "pos": [
+    240,
+    20
+   ],
+   "size": [
+    170,
+    62
+   ],
+   "explanation": "Candidate identity provider (Entra ID / SSO), not confirmed. Sign-in applies to every DST web view (data, decision, PDF export, administration), not only administration. Open decision D-02: whether it is the same provider used by AQUARIUS Cloud and Water Ticketing is not yet identified."
+  },
+  {
+   "id": "ticketing",
+   "type": "external",
+   "label": "Water Ticketing",
+   "sublabel": "BIA — ArcGIS + Python",
+   "tag": "BIA",
+   "pos": [
+    900,
+    150
+   ],
+   "size": [
+    170,
+    62
+   ]
+  },
+  {
+   "id": "gis",
+   "type": "database",
+   "label": "Shared GIS Data",
+   "sublabel": "canals, structures, sites",
+   "pos": [
+    900,
+    270
+   ],
+   "size": [
+    170,
+    62
+   ]
+  },
+  {
+   "id": "weather",
+   "type": "external",
+   "label": "Weather Provider",
+   "sublabel": "informational only",
+   "pos": [
+    900,
+    390
+   ],
+   "size": [
+    170,
+    62
+   ]
+  },
+  {
+   "id": "aquarius",
+   "type": "cloud",
+   "label": "AQUARIUS Cloud",
+   "sublabel": "Aquatic Informatics",
+   "tag": "CSKT contract",
+   "pos": [
+    900,
+    510
+   ],
+   "size": [
+    170,
+    62
+   ]
+  },
+  {
+   "id": "team",
+   "type": "external",
+   "label": "CSKT Water Meas. Team",
+   "sublabel": "human role",
+   "tag": "CSKT",
+   "pos": [
+    1140,
+    510
+   ],
+   "size": [
+    170,
+    62
+   ]
+  },
+  {
+   "id": "iso",
+   "type": "external",
+   "label": "ISO Field Personnel",
+   "sublabel": "human role",
+   "tag": "field",
+   "pos": [
+    240,
+    610
+   ],
+   "size": [
+    150,
+    62
+   ]
+  },
+  {
+   "id": "headworks",
+   "type": "external",
+   "label": "Canal Headworks",
+   "sublabel": "manual adjustment",
+   "pos": [
+    460,
+    610
+   ],
+   "size": [
+    150,
+    62
+   ]
+  },
+  {
+   "id": "stations",
+   "type": "external",
+   "label": "Monitoring Stations",
+   "sublabel": "observe canal",
+   "pos": [
+    680,
+    610
+   ],
+   "size": [
+    150,
+    62
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "FIIP DST — proposed; GEI-developed, FIIP-owned",
+   "wraps": [
+    "visualization",
+    "administration",
+    "integration",
+    "massbalance",
+    "decision",
+    "pdf",
+    "records"
+   ],
+   "pad": 24
+  }
+ ],
+ "connections": [
+  {
+   "from": "aquarius",
+   "to": "integration",
+   "label": "observed time-series",
+   "variant": "emphasis",
+   "labelAt": [
+    865,
+    470
+   ]
+  },
+  {
+   "from": "ticketing",
+   "to": "integration",
+   "label": "canal demand"
+  },
+  {
+   "from": "gis",
+   "to": "integration"
+  },
+  {
+   "from": "weather",
+   "to": "integration",
+   "variant": "dashed"
+  },
+  {
+   "from": "idp",
+   "to": "administration",
+   "variant": "dashed"
+  },
+  {
+   "from": "idp",
+   "to": "visualization",
+   "variant": "dashed",
+   "label": "sign-in, all DST views (TBD)"
+  },
+  {
+   "from": "integration",
+   "to": "massbalance",
+   "label": "inputs",
+   "variant": "emphasis"
+  },
+  {
+   "from": "massbalance",
+   "to": "decision",
+   "label": "results",
+   "variant": "emphasis"
+  },
+  {
+   "from": "decision",
+   "to": "visualization",
+   "label": "shown in"
+  },
+  {
+   "from": "decision",
+   "to": "records",
+   "label": "archive"
+  },
+  {
+   "from": "decision",
+   "to": "pdf",
+   "label": "finalized",
+   "variant": "emphasis",
+   "labelAt": [
+    315,
+    366
+   ]
+  },
+  {
+   "from": "admins",
+   "to": "administration",
+   "label": "manage",
+   "labelAt": [
+    535,
+    96
+   ]
+  },
+  {
+   "from": "pm",
+   "to": "visualization",
+   "label": "review"
+  },
+  {
+   "from": "participants",
+   "to": "decision",
+   "label": "decide"
+  },
+  {
+   "from": "pdf",
+   "to": "iso",
+   "label": "PDF instructions",
+   "variant": "emphasis",
+   "labelAt": [
+    315,
+    506
+   ]
+  },
+  {
+   "from": "iso",
+   "to": "headworks",
+   "label": "manual adjust",
+   "variant": "emphasis"
+  },
+  {
+   "from": "headworks",
+   "to": "stations",
+   "label": "canal change",
+   "variant": "dashed"
+  },
+  {
+   "from": "stations",
+   "to": "aquarius",
+   "label": "measurements",
+   "variant": "dashed"
+  },
+  {
+   "from": "team",
+   "to": "aquarius",
+   "label": "manages"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Scope",
+   "items": [
+    "Proposed system under development",
+    "Decision support only; people decide and act",
+    "No automated gate control; shows boundaries and external dependencies"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Open items",
+   "items": [
+    "D-01 Production hosting not approved",
+    "D-02 Identity provider not confirmed; sign-in applies to every DST view; same provider as AQUARIUS / Water Ticketing not yet identified",
+    "D-07 Demand-updated notification from Water Ticketing is proposed",
+    "D-12 GIS ownership and hosting TBD",
+    "D-13 Weather provider TBD"
+   ]
+  }
+ ]
+}

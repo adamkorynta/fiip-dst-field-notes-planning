@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "standard",
+  "specification": {
+    "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\13-deployment-architecture\\test-production-deployment.json",
+    "sha256": "e8458f326bda72b5552dda00b40f508f905424ff99af3498c8be8c9224578bf3",
+    "bytes": 20258
+  },
+  "artifact": {
+    "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\13-deployment-architecture\\test-production-deployment.html",
+    "sha256": "7d3db52f50fd34b5cb14dbdcd2d6bbef429a1eac28ddbbb2e665bab10e40582c",
+    "bytes": 1027534
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\13\\test-production-deployment.finalize.json",
+    "summaryReceipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\13\\test-production-deployment.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\13\\test-production-deployment.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-04T17:41:55.051Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 12450,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 1,
+      "routesOverSuggestedBends": 2
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "from": "p_web",
+            "to": "p_api",
+            "label": "HTTPS",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "right": {
+            "from": "p_web",
+            "to": "p_iam",
+            "label": "sign-in",
+            "collectionIndex": 12,
+            "artifactIndex": 13
+          },
+          "point": [
+            1530,
+            215
+          ],
+          "sharedNode": "p_web"
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "from": "p_web",
+            "to": "p_iam",
+            "label": "sign-in",
+            "collectionIndex": 12,
+            "artifactIndex": 13
+          },
+          "bends": 4,
+          "stretch": 1.305
+        },
+        {
+          "relationship": {
+            "from": "rel",
+            "to": "t_web",
+            "label": "deploy",
+            "collectionIndex": 42,
+            "artifactIndex": 43
+          },
+          "bends": 4,
+          "stretch": 1.248
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "p_web → p_api and p_web → p_iam cross next to p_web: move node p_api or p_iam so the two reach p_web from different sides (for example one level with it, one directly above or below it).",
+      "p_web → p_iam needs 4 bends: move node p_web or p_iam so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+      "rel → t_web needs 4 bends: move node rel or t_web so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

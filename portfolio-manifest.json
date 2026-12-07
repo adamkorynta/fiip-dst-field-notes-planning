@@ -1,0 +1,735 @@
+{
+  "title": "FIIP Decision Support Tool — Architecture Portfolio",
+  "subtitle": "System Architecture, Operational Workflows, and Deployment Design",
+  "status": "Proposed architecture under development. Nothing in this portfolio is a verified, approved or contractually established implementation.",
+  "introduction": "GEI Consultants is developing the FIIP Decision Support Tool (DST) to support daily irrigation operations on the Flathead Indian Irrigation Project: integrating hydrologic measurements and canal irrigation demand, running mass balance calculations, evaluating operational alternatives, recording the daily operational decision, distributing instructions to ISO field personnel, and keeping a historical record of every decision. People decide and act; the DST supports and records.",
+  "archify": {
+    "version": "3.3.4",
+    "skill": "~/.claude/skills/archify"
+  },
+  "sections": [
+    {
+      "id": "system-architecture",
+      "title": "System Architecture",
+      "description": "Boundaries, external dependencies, and the logical structure of the DST."
+    },
+    {
+      "id": "data-integration",
+      "title": "Data Integration",
+      "description": "How external demand and measurements become locally resolved calculation inputs."
+    },
+    {
+      "id": "operational-workflows",
+      "title": "Operational Workflows",
+      "description": "The daily decision, its record, its provenance, and its physical implementation."
+    },
+    {
+      "id": "security-deployment",
+      "title": "Security and Deployment",
+      "description": "Identity, organizational ownership and hosting, and the path from development to production."
+    }
+  ],
+  "docs": [
+    {
+      "label": "Architecture reference",
+      "path": "architecture-reference.md",
+      "description": "Terminology, responsibilities, established requirements, proposed approaches, unresolved decisions."
+    },
+    {
+      "label": "Feature inventory",
+      "path": "feature-inventory.md",
+      "description": "Proposed DST features: catalog, user stories by role and traceability matrix against the diagrams and field notes."
+    },
+    {
+      "label": "Prioritization worksheet",
+      "path": "prioritization-worksheet.md",
+      "description": "Printable worksheet for FIIP and CITT reviewers to set priority on the 22 features heard on the field trip."
+    },
+    {
+      "label": "Project README",
+      "path": "README.md",
+      "description": "How to view, edit and regenerate the portfolio."
+    },
+    {
+      "label": "Validation report",
+      "path": "validation/validation-report.md",
+      "description": "Per-diagram validation results and known limitations."
+    },
+    {
+      "label": "Agent instructions",
+      "path": "CLAUDE.md",
+      "description": "Maintenance conventions for Claude Code sessions."
+    }
+  ],
+  "fieldNotes": {
+    "title": "Field-trip notes",
+    "description": "Notes taken on the FIIP field trip, 2026-12-01 to 2026-12-03, used to build these diagrams. The processed notes merge two note-takers' raw notes; the raw notes are kept unedited; images carry GPS data read from their EXIF metadata. These record what was heard and seen, not confirmed requirements: see architecture-reference.md for established requirements.",
+    "groups": [
+      {
+        "title": "Processed",
+        "items": [
+          {
+            "label": "Processed field notes",
+            "path": "field-notes/processed-field-notes.md",
+            "description": "Both note sets merged by theme, with sources tagged, conflicts listed and possible architecture effects flagged (none applied)."
+          }
+        ]
+      },
+      {
+        "title": "Raw notes (unedited)",
+        "items": [
+          {
+            "label": "Adam Korynta — Teams notes",
+            "path": "field-notes/raw/adam-teams-notes-2026-12-01_to_03.md",
+            "description": "Notes-to-self messages, 2026-12-01 to 2026-12-03, verbatim."
+          },
+          {
+            "label": "Bryan Thoreson — handwritten (PDF)",
+            "path": "field-notes/raw/bryan-thoreson-remarkable-CSKT-handwritten.pdf",
+            "description": "Original reMarkable handwriting. The authoritative record of Bryan's notes."
+          },
+          {
+            "label": "Bryan Thoreson — converted text",
+            "path": "field-notes/raw/bryan-thoreson-remarkable-CSKT-converted-text.md",
+            "description": "The tablet's machine conversion of the handwriting, copied unedited. Heavily garbled."
+          }
+        ]
+      },
+      {
+        "title": "Images and georeference",
+        "items": [
+          {
+            "label": "Image index with GPS",
+            "path": "field-notes/images-index.md",
+            "description": "39 field photos (no GPS: Teams stripped it) and one roster photo (GPS is in California, not a field site), with thumbnails."
+          },
+          {
+            "label": "IMG_7731.jpg — attendee roster",
+            "path": "field-notes/images/IMG_7731.jpg",
+            "thumbnail": "field-notes/images/thumbs/IMG_7731.jpg",
+            "description": "Bryan's photo of the handwritten roster. GPS is where the page was photographed (California), not a field site."
+          }
+        ]
+      },
+      {
+        "title": "Reference documents received",
+        "items": [
+          {
+            "label": "2021 CITT reservoir capacity results",
+            "path": "field-notes/reference/2021-08_CITT-Reservoir-Capacity-Results.pdf",
+            "description": "Updated capacity tables and curves for fourteen FIIP reservoirs (CITT bathymetry)."
+          },
+          {
+            "label": "2023 Mission reservoir table update",
+            "path": "field-notes/reference/2023-11_Mission-Reservoir-Capacity-Table-and-Curve-Update.pdf",
+            "description": "CITT amendment to the Mission Reservoir interim minimum pool level."
+          }
+        ]
+      }
+    ]
+  },
+  "decisions": {
+    "D-01": "BIA production hosting approval",
+    "D-02": "Authentication provider, tenant arrangements, cross-organizational identity federation; same provider as AQUARIUS Cloud and Water Ticketing?",
+    "D-03": "AQUARIUS API permissions and historical revision capabilities",
+    "D-04": "Final GEI test hosting arrangement",
+    "D-05": "Actual DST roles and permissions; security authorization requirements",
+    "D-06": "Availability of external-system test interfaces",
+    "D-07": "Water Ticketing demand retrieval interface",
+    "D-08": "Message queue technology and event schema",
+    "D-09": "Measurement freshness and quality acceptance rules",
+    "D-10": "Override precedence, expiration and carry-forward",
+    "D-11": "Exact compact applicability rules",
+    "D-12": "GIS ownership, hosting and access",
+    "D-13": "Weather provider",
+    "D-14": "Mass balance calculation methodology",
+    "D-15": "Automatic vs manual calculation triggers",
+    "D-16": "Handling new source data during active meetings",
+    "D-17": "Formal decision amendment procedures",
+    "D-18": "Historical snapshot implementation",
+    "D-19": "ISO report grouping and contents",
+    "D-20": "Electronic vs physical instruction distribution",
+    "D-21": "Automated email delivery",
+    "D-22": "Production deployment technology",
+    "D-23": "Monitoring, backups and disaster recovery",
+    "D-24": "Long-term application maintenance",
+    "D-25": "Historical retention requirements",
+    "D-26": "Source and update process for reservoir and BiOp reference data",
+    "D-27": "Secretarial ditch accounting approach"
+  },
+  "decisionOwners": {
+    "D-01": "BIA (with FIIP)",
+    "D-02": "FIIP and BIA; CSKT and Aquatic Informatics for AQUARIUS federation",
+    "D-03": "Aquatic Informatics and CSKT",
+    "D-04": "GEI with FIIP",
+    "D-05": "FIIP",
+    "D-06": "BIA (Water Ticketing); CSKT / Aquatic Informatics (AQUARIUS)",
+    "D-07": "BIA",
+    "D-08": "BIA with GEI",
+    "D-09": "CSKT Water Measurement Team with FIIP",
+    "D-10": "FIIP",
+    "D-11": "FIIP",
+    "D-12": "FIIP and BIA (GIS owner not yet identified)",
+    "D-13": "FIIP",
+    "D-14": "FIIP with GEI",
+    "D-15": "FIIP",
+    "D-16": "FIIP",
+    "D-17": "FIIP",
+    "D-18": "GEI",
+    "D-19": "FIIP (ISOs)",
+    "D-20": "FIIP (ISOs)",
+    "D-21": "FIIP with BIA",
+    "D-22": "BIA with GEI",
+    "D-23": "BIA with FIIP",
+    "D-24": "FIIP",
+    "D-25": "FIIP",
+    "D-26": "FIIP with CSKT and the CITT",
+    "D-27": "FIIP with the CITT"
+  },
+  "diagrams": [
+    {
+      "id": "system-context",
+      "number": "01",
+      "title": "System Context",
+      "category": "System Architecture",
+      "description": "High-level system boundaries, external dependencies, operational users, and physical infrastructure.",
+      "audience": "All stakeholders",
+      "archifyType": "architecture",
+      "source": "diagrams/01-system-context/system-context.json",
+      "html": "diagrams/01-system-context/system-context.html",
+      "thumbnail": "assets/thumbnails/01-system-context.png",
+      "validation": {
+        "declaredProfile": "showcase",
+        "status": "pass-showcase",
+        "gates": {
+          "validate": "pass",
+          "deliver": "pass",
+          "check": "pass",
+          "browser-check": "pass"
+        },
+        "showcase": {
+          "status": "pass"
+        },
+        "visualCheck": {
+          "automated": "pass",
+          "perceptualReview": "not performed"
+        },
+        "receipt": "validation/receipts/01/system-context.finalize-summary.json",
+        "captures": "validation/captures/01"
+      },
+      "unresolvedDecisions": [
+        "D-01",
+        "D-02",
+        "D-07",
+        "D-12",
+        "D-13"
+      ]
+    },
+    {
+      "id": "logical-architecture",
+      "number": "02",
+      "title": "Logical Application Architecture",
+      "category": "System Architecture",
+      "description": "Comprehensive logical structure of the DST and its external integrations.",
+      "audience": "Software engineers and technical stakeholders",
+      "archifyType": "architecture",
+      "source": "diagrams/02-logical-architecture/logical-application-architecture.json",
+      "html": "diagrams/02-logical-architecture/logical-application-architecture.html",
+      "thumbnail": "assets/thumbnails/02-logical-architecture.png",
+      "validation": {
+        "declaredProfile": "standard",
+        "status": "pass-standard",
+        "gates": {
+          "validate": "pass",
+          "deliver": "pass",
+          "check": "pass",
+          "browser-check": "pass"
+        },
+        "showcase": {
+          "status": "fail",
+          "note": "composition/desktop-readability: 1620px-wide canvas projects 8.1px text to 4.6px at the 1440px desktop budget."
+        },
+        "visualCheck": {
+          "automated": "pass",
+          "perceptualReview": "performed"
+        },
+        "receipt": "validation/receipts/02/logical-application-architecture.finalize-summary.json",
+        "captures": "validation/captures/02"
+      },
+      "unresolvedDecisions": [
+        "D-02",
+        "D-03",
+        "D-07",
+        "D-08",
+        "D-12",
+        "D-13",
+        "D-14",
+        "D-15",
+        "D-26",
+        "D-27"
+      ]
+    },
+    {
+      "id": "aquarius-architecture",
+      "number": "03",
+      "title": "AQUARIUS Functional Architecture",
+      "category": "System Architecture",
+      "description": "AQUARIUS data intake, time-series management, QA/QC, WebPortal, and Publish API integration (reconstructed functional view).",
+      "audience": "Software engineers and water measurement stakeholders",
+      "archifyType": "architecture",
+      "source": "diagrams/03-aquarius-architecture/aquarius-functional-architecture.json",
+      "html": "diagrams/03-aquarius-architecture/aquarius-functional-architecture.html",
+      "thumbnail": "assets/thumbnails/03-aquarius-architecture.png",
+      "validation": {
+        "declaredProfile": "standard",
+        "status": "pass-standard",
+        "gates": {
+          "validate": "pass",
+          "deliver": "pass",
+          "check": "pass",
+          "browser-check": "pass"
+        },
+        "showcase": {
+          "status": "fail",
+          "note": "composition/desktop-readability: 1680px-wide canvas projects 8.8px text to 4.9px at the desktop budget."
+        },
+        "visualCheck": {
+          "automated": "pass",
+          "perceptualReview": "not performed"
+        },
+        "receipt": "validation/receipts/03/aquarius-functional-architecture.finalize-summary.json",
+        "captures": "validation/captures/03"
+      },
+      "unresolvedDecisions": [
+        "D-03",
+        "D-09"
+      ]
+    },
+    {
+      "id": "water-ticketing-integration",
+      "number": "04",
+      "title": "Water Ticketing Integration",
+      "category": "Data Integration",
+      "description": "Proposed event-triggered demand retrieval, manual refresh, and synchronization.",
+      "audience": "Software engineers and BIA integration stakeholders",
+      "archifyType": "sequence",
+      "source": "diagrams/04-water-ticketing-integration/event-triggered-demand-synchronization.json",
+      "html": "diagrams/04-water-ticketing-integration/event-triggered-demand-synchronization.html",
+      "thumbnail": "assets/thumbnails/04-water-ticketing-integration.png",
+      "validation": {
+        "declaredProfile": "standard",
+        "status": "pass-standard",
+        "gates": {
+          "validate": "pass",
+          "deliver": "pass",
+          "check": "pass",
+          "browser-check": "pass"
+        },
+        "showcase": {
+          "status": "fail",
+          "note": "composition/desktop-readability: 7px edge text projects below 6px at the desktop budget."
+        },
+        "visualCheck": {
+          "automated": "pass",
+          "perceptualReview": "not performed (re-captured 2026-12-06 after text edits)"
+        },
+        "receipt": "validation/receipts/04/event-triggered-demand-synchronization.finalize-summary.json",
+        "captures": "validation/captures/04"
+      },
+      "unresolvedDecisions": [
+        "D-06",
+        "D-07",
+        "D-08"
+      ]
+    },
+    {
+      "id": "mass-balance-dataflow",
+      "number": "05",
+      "title": "Mass Balance Data Flow",
+      "category": "Data Integration",
+      "description": "Measurement and demand resolution, compact requirements, network topology, and calculation lineage.",
+      "audience": "Software engineers and water resources engineers",
+      "archifyType": "dataflow",
+      "source": "diagrams/05-mass-balance-dataflow/mass-balance-data-lineage.json",
+      "html": "diagrams/05-mass-balance-dataflow/mass-balance-data-lineage.html",
+      "thumbnail": "assets/thumbnails/05-mass-balance-dataflow.png",
+      "validation": {
+        "declaredProfile": "standard",
+        "status": "pass-standard",
+        "gates": {
+          "validate": "pass",
+          "deliver": "pass",
+          "check": "pass",
+          "browser-check": "pass"
+        },
+        "showcase": {
+          "status": "fail",
+          "note": "17 composition/label-route-clearance diagnostics (numbered labels sit on shared route segments)."
+        },
+        "visualCheck": {
+          "automated": "pass",
+          "perceptualReview": "not performed (re-captured 2026-12-06 after text edits)"
+        },
+        "receipt": "validation/receipts/05/mass-balance-data-lineage.finalize-summary.json",
+        "captures": "validation/captures/05"
+      },
+      "unresolvedDecisions": [
+        "D-09",
+        "D-10",
+        "D-11",
+        "D-14",
+        "D-15",
+        "D-26",
+        "D-27"
+      ]
+    },
+    {
+      "id": "daily-decision-workflow",
+      "number": "06",
+      "title": "Daily Decision Workflow",
+      "category": "Operational Workflows",
+      "description": "Pre-meeting preparation, scenario evaluation, finalization, instruction distribution, and implementation.",
+      "audience": "FIIP operational staff and project stakeholders",
+      "archifyType": "workflow",
+      "source": "diagrams/06-daily-decision-workflow/daily-operational-decision-workflow.json",
+      "html": "diagrams/06-daily-decision-workflow/daily-operational-decision-workflow.html",
+      "thumbnail": "assets/thumbnails/06-daily-decision-workflow.png",
+      "validation": {
+        "declaredProfile": "standard",
+        "status": "pass-standard",
+        "gates": {
+          "validate": "pass",
+          "deliver": "pass",
+          "check": "pass",
+          "browser-check": "pass"
+        },
+        "showcase": {
+          "status": "fail",
+          "note": "3 diagnostics: two composition/proper-crossing and one composition/arrowhead-collision."
+        },
+        "visualCheck": {
+          "automated": "pass",
+          "perceptualReview": "not performed (re-captured 2026-12-06 after text edits)"
+        },
+        "receipt": "validation/receipts/06/daily-operational-decision-workflow.finalize-summary.json",
+        "captures": "validation/captures/06"
+      },
+      "unresolvedDecisions": [
+        "D-15",
+        "D-16",
+        "D-17"
+      ]
+    },
+    {
+      "id": "daily-decision-record-lifecycle",
+      "number": "07",
+      "title": "Daily Decision Record Lifecycle",
+      "category": "Operational Workflows",
+      "description": "Proposed decision record states, editable drafts, finalization, and historical annotations.",
+      "audience": "Software engineers and program management",
+      "archifyType": "lifecycle",
+      "source": "diagrams/07-daily-decision-record-lifecycle/daily-decision-record-lifecycle.json",
+      "html": "diagrams/07-daily-decision-record-lifecycle/daily-decision-record-lifecycle.html",
+      "thumbnail": "assets/thumbnails/07-daily-decision-record-lifecycle.png",
+      "validation": {
+        "declaredProfile": "showcase",
+        "status": "pass-showcase",
+        "gates": {
+          "validate": "pass",
+          "deliver": "pass",
+          "check": "pass",
+          "browser-check": "pass"
+        },
+        "showcase": {
+          "status": "pass"
+        },
+        "visualCheck": {
+          "automated": "pass",
+          "perceptualReview": "not performed"
+        },
+        "receipt": "validation/receipts/07/daily-decision-record-lifecycle.finalize-summary.json",
+        "captures": "validation/captures/07"
+      },
+      "unresolvedDecisions": [
+        "D-16",
+        "D-17",
+        "D-18"
+      ]
+    },
+    {
+      "id": "historical-data-provenance",
+      "number": "08",
+      "title": "Historical Data and Provenance",
+      "category": "Operational Workflows",
+      "description": "Live data, working drafts, finalized snapshots, subsequent annotations, and historical reproducibility.",
+      "audience": "Program management and software engineers",
+      "archifyType": "dataflow",
+      "source": "diagrams/08-historical-data-provenance/historical-decision-provenance.json",
+      "html": "diagrams/08-historical-data-provenance/historical-decision-provenance.html",
+      "thumbnail": "assets/thumbnails/08-historical-data-provenance.png",
+      "validation": {
+        "declaredProfile": "standard",
+        "status": "pass-standard",
+        "gates": {
+          "validate": "pass",
+          "deliver": "pass",
+          "check": "pass",
+          "browser-check": "pass"
+        },
+        "showcase": {
+          "status": "fail",
+          "note": "47 composition diagnostics (ambiguous-corridor and label-route-clearance) in a 28-node, 5-column flow."
+        },
+        "visualCheck": {
+          "automated": "pass",
+          "perceptualReview": "performed"
+        },
+        "receipt": "validation/receipts/08/historical-decision-provenance.finalize-summary.json",
+        "captures": "validation/captures/08"
+      },
+      "unresolvedDecisions": [
+        "D-17",
+        "D-18",
+        "D-25"
+      ]
+    },
+    {
+      "id": "iso-instructions",
+      "number": "09",
+      "title": "ISO Instructions and Physical Implementation",
+      "category": "Operational Workflows",
+      "description": "PDF instruction generation, distribution, manual headworks adjustments, and implementation feedback.",
+      "audience": "FIIP operations and leadership",
+      "archifyType": "workflow",
+      "source": "diagrams/09-iso-instructions/operational-instruction-distribution.json",
+      "html": "diagrams/09-iso-instructions/operational-instruction-distribution.html",
+      "thumbnail": "assets/thumbnails/09-iso-instructions.png",
+      "validation": {
+        "declaredProfile": "showcase",
+        "status": "pass-showcase",
+        "gates": {
+          "validate": "pass",
+          "deliver": "pass",
+          "check": "pass",
+          "browser-check": "pass"
+        },
+        "showcase": {
+          "status": "pass"
+        },
+        "visualCheck": {
+          "automated": "pass",
+          "perceptualReview": "not performed"
+        },
+        "receipt": "validation/receipts/09/operational-instruction-distribution.finalize-summary.json",
+        "captures": "validation/captures/09"
+      },
+      "unresolvedDecisions": [
+        "D-19",
+        "D-20",
+        "D-21"
+      ]
+    },
+    {
+      "id": "identity-access-management",
+      "number": "10",
+      "title": "Identity and Access Management",
+      "category": "Security and Deployment",
+      "description": "Proposed organizational authentication, DST-specific authorization, and service credentials.",
+      "audience": "IT, security, and software engineers",
+      "archifyType": "architecture",
+      "source": "diagrams/10-identity-access-management/identity-and-access-management.json",
+      "html": "diagrams/10-identity-access-management/identity-and-access-management.html",
+      "thumbnail": "assets/thumbnails/10-identity-access-management.png",
+      "validation": {
+        "declaredProfile": "standard",
+        "status": "pass-standard",
+        "gates": {
+          "validate": "pass",
+          "deliver": "pass",
+          "check": "pass",
+          "browser-check": "pass"
+        },
+        "showcase": {
+          "status": "fail",
+          "note": "composition/desktop-readability: wide canvas projects text below the desktop budget (a label-clearance diagnostic was fixed)."
+        },
+        "visualCheck": {
+          "automated": "pass",
+          "perceptualReview": "not performed"
+        },
+        "receipt": "validation/receipts/10/identity-and-access-management.finalize-summary.json",
+        "captures": "validation/captures/10"
+      },
+      "unresolvedDecisions": [
+        "D-02",
+        "D-05"
+      ]
+    },
+    {
+      "id": "organizational-ownership-hosting",
+      "number": "11",
+      "title": "Organizational Ownership and Hosting",
+      "category": "Security and Deployment",
+      "description": "Organizational responsibilities, application ownership, data stewardship, development, and proposed hosting.",
+      "audience": "FIIP, CSKT, BIA, GEI, and project leadership",
+      "archifyType": "architecture",
+      "source": "diagrams/11-organizational-ownership-hosting/organizational-ownership-and-hosting.json",
+      "html": "diagrams/11-organizational-ownership-hosting/organizational-ownership-and-hosting.html",
+      "thumbnail": "assets/thumbnails/11-organizational-ownership-hosting.png",
+      "validation": {
+        "declaredProfile": "showcase",
+        "status": "pass-showcase",
+        "gates": {
+          "validate": "pass",
+          "deliver": "pass",
+          "check": "pass",
+          "browser-check": "pass"
+        },
+        "showcase": {
+          "status": "pass"
+        },
+        "visualCheck": {
+          "automated": "pass",
+          "perceptualReview": "performed"
+        },
+        "receipt": "validation/receipts/11/organizational-ownership-and-hosting.finalize-summary.json",
+        "captures": "validation/captures/11"
+      },
+      "unresolvedDecisions": [
+        "D-01",
+        "D-04",
+        "D-12",
+        "D-24"
+      ]
+    },
+    {
+      "id": "development-to-production",
+      "number": "12",
+      "title": "Development-to-Production Workflow",
+      "category": "Security and Deployment",
+      "description": "Software development, GEI-hosted testing, stakeholder acceptance, and production readiness.",
+      "audience": "GEI developers, project management, and BIA IT",
+      "archifyType": "workflow",
+      "source": "diagrams/12-development-to-production/development-to-production-workflow.json",
+      "html": "diagrams/12-development-to-production/development-to-production-workflow.html",
+      "thumbnail": "assets/thumbnails/12-development-to-production.png",
+      "validation": {
+        "declaredProfile": "standard",
+        "status": "pass-standard",
+        "gates": {
+          "validate": "pass",
+          "deliver": "pass",
+          "check": "pass",
+          "browser-check": "pass"
+        },
+        "showcase": {
+          "status": "fail",
+          "note": "composition/proper-crossing: two return edges into the Development step cross."
+        },
+        "visualCheck": {
+          "automated": "pass",
+          "perceptualReview": "not performed"
+        },
+        "receipt": "validation/receipts/12/development-to-production-workflow.finalize-summary.json",
+        "captures": "validation/captures/12"
+      },
+      "unresolvedDecisions": [
+        "D-01",
+        "D-04",
+        "D-22",
+        "D-24"
+      ]
+    },
+    {
+      "id": "deployment-architecture",
+      "number": "13",
+      "title": "Test and Production Deployment Architecture",
+      "category": "Security and Deployment",
+      "description": "Separate test and production environments, authorized integrations, and deployment portability.",
+      "audience": "GEI developers and BIA IT",
+      "archifyType": "architecture",
+      "source": "diagrams/13-deployment-architecture/test-production-deployment.json",
+      "html": "diagrams/13-deployment-architecture/test-production-deployment.html",
+      "thumbnail": "assets/thumbnails/13-deployment-architecture.png",
+      "validation": {
+        "declaredProfile": "standard",
+        "status": "pass-standard",
+        "gates": {
+          "validate": "pass",
+          "deliver": "pass",
+          "check": "pass",
+          "browser-check": "pass"
+        },
+        "showcase": {
+          "status": "fail",
+          "note": "composition/desktop-readability: 1740px-wide canvas projects 7.8px text to 4.2px at the desktop budget."
+        },
+        "visualCheck": {
+          "automated": "pass",
+          "perceptualReview": "performed"
+        },
+        "receipt": "validation/receipts/13/test-production-deployment.finalize-summary.json",
+        "captures": "validation/captures/13"
+      },
+      "unresolvedDecisions": [
+        "D-01",
+        "D-02",
+        "D-03",
+        "D-04",
+        "D-05",
+        "D-06",
+        "D-22",
+        "D-23",
+        "D-24"
+      ]
+    },
+    {
+      "id": "capability-map",
+      "number": "14",
+      "title": "Feature Capability Map",
+      "category": "System Architecture",
+      "description": "Proposed DST feature inventory as a capability map: 63 features in 10 capability areas, marked by phase and by whether diagrams, field notes or both support them.",
+      "audience": "FIIP, CSKT, BIA and DST project stakeholders",
+      "archifyType": "tree",
+      "source": "diagrams/14-capability-map/capability-map.json",
+      "html": "diagrams/14-capability-map/capability-map.html",
+      "thumbnail": "assets/thumbnails/14-capability-map.png",
+      "validation": {
+        "declaredProfile": "showcase",
+        "status": "pass-showcase",
+        "gates": {
+          "validate": "pass",
+          "deliver": "pass",
+          "check": "pass",
+          "browser-check": "pass"
+        },
+        "showcase": {
+          "status": "pass"
+        },
+        "visualCheck": {
+          "automated": "pass",
+          "perceptualReview": "partial (top of capture only)"
+        },
+        "receipt": "validation/receipts/14/capability-map.finalize-summary.json",
+        "captures": "validation/captures/14"
+      },
+      "unresolvedDecisions": [
+        "D-05",
+        "D-07",
+        "D-09",
+        "D-11",
+        "D-12",
+        "D-13",
+        "D-14",
+        "D-15",
+        "D-17",
+        "D-19",
+        "D-20",
+        "D-21",
+        "D-25",
+        "D-26",
+        "D-27"
+      ]
+    }
+  ]
+}

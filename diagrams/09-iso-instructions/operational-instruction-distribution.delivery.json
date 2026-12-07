@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "2996c1e5-a509-4930-9a21-8c8274dc1f86",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\09-iso-instructions\\operational-instruction-distribution.json",
+  "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\09-iso-instructions\\operational-instruction-distribution.html",
+  "specification": {
+    "sha256": "b63c1f2f4606e722fbd5d21ebaee5e04481d14390344caf66261c7a7f6ce0f5c",
+    "bytes": 8791
+  },
+  "artifact": {
+    "sha256": "215b56ae7ac7a1b961c3ddae56d8f3a9ade870bec6f048f405c3a8a63691327a",
+    "bytes": 957915
+  }
+}

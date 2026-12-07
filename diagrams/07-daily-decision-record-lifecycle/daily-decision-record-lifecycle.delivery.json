@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "165be527-310e-4000-9e2c-11177421b8e7",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\07-daily-decision-record-lifecycle\\daily-decision-record-lifecycle.json",
+  "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\07-daily-decision-record-lifecycle\\daily-decision-record-lifecycle.html",
+  "specification": {
+    "sha256": "41eed45ec2af17f8756f1a78f45b8bd8f06f2e0b69394af7f517dcd9cd7ebba9",
+    "bytes": 5797
+  },
+  "artifact": {
+    "sha256": "b1d26f9a20b57c0751849993b9a4d583f29c603dd4e53babb157e080ded5efb9",
+    "bytes": 946961
+  }
+}

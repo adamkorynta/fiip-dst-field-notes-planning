@@ -1,0 +1,556 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "FIIP DST — Mass Balance Inputs and Data Lineage",
+    "subtitle": "Proposed design. Weather is informational only and never feeds mass balance; the calculation engine never queries external systems.",
+    "output": "mass-balance-data-lineage.html",
+    "visual_preset": "blueprint",
+    "animation": "trace",
+    "quality_profile": "standard",
+    "viewBox": [
+      1080,
+      696
+    ],
+    "views": [
+      {
+        "id": "measurements",
+        "label": "Measurement lineage",
+        "focus": [
+          "aquarius",
+          "syncmeas",
+          "manual",
+          "measovr",
+          "oir",
+          "mb",
+          "records"
+        ],
+        "note": "Precedence: override, observation, manual, warning."
+      },
+      {
+        "id": "demand",
+        "label": "Demand lineage",
+        "focus": [
+          "ticketing",
+          "syncdemand",
+          "demovr",
+          "oir",
+          "mb",
+          "records"
+        ],
+        "note": "Override, latest usable demand, warning."
+      },
+      {
+        "id": "rules",
+        "label": "Compact requirements",
+        "focus": [
+          "wyc",
+          "mef",
+          "rda",
+          "tif",
+          "caldate",
+          "crr",
+          "mb"
+        ],
+        "note": "Region + WY type + period selects RDA."
+      },
+      {
+        "id": "weather",
+        "label": "Weather path",
+        "focus": [
+          "weather",
+          "weatherstore",
+          "weatherviews",
+          "records"
+        ],
+        "note": "Informational only; not mass balance."
+      }
+    ]
+  },
+  "stages": [
+    {
+      "label": "External sources"
+    },
+    {
+      "label": "Local stores"
+    },
+    {
+      "label": "Resolve"
+    },
+    {
+      "label": "Calculate"
+    },
+    {
+      "label": "Persist + consume"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "weather",
+      "type": "external",
+      "label": "Weather Provider",
+      "sublabel": "info only",
+      "explanation": "Weather observations and forecasts. Informational only: shown in displays and captured in historical decision snapshots. Never an input to mass balance.",
+      "stage": 0,
+      "row": 0,
+      "yOffset": 0,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "aquarius",
+      "type": "cloud",
+      "label": "AQUARIUS",
+      "sublabel": "time-series",
+      "explanation": "Observed time-series and quality metadata, read through the Publish API by the DST synchronization (not by the calculation engine).",
+      "stage": 0,
+      "row": 0,
+      "yOffset": 50,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "ticketing",
+      "type": "external",
+      "label": "Water Ticketing",
+      "sublabel": "canal demands",
+      "explanation": "Canal-level demand records from the BIA Water Ticketing System, retrieved by DST synchronization.",
+      "stage": 0,
+      "row": 1,
+      "yOffset": 36,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "gis",
+      "type": "database",
+      "label": "Shared GIS Data",
+      "sublabel": "layers + IDs",
+      "explanation": "Shared spatial layers and feature identifiers, consumed independently by Water Ticketing and the DST. GIS geometry is spatial and is not the hydraulic connectivity model.",
+      "stage": 0,
+      "row": 2,
+      "yOffset": 22,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "syncmeas",
+      "type": "database",
+      "label": "Synced Measurements",
+      "sublabel": "from AQUARIUS",
+      "explanation": "Synchronized AQUARIUS measurements. Original values, units, timestamps and quality metadata are preserved unchanged.",
+      "stage": 1,
+      "row": 0,
+      "yOffset": 0,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "manual",
+      "type": "database",
+      "label": "Manual Measurements",
+      "sublabel": "operator entered",
+      "explanation": "Operator-entered manual measurements with units, timestamps, reason and user attribution preserved. Proposed (P-11): also secretarial ditch diversions and C-acre demand; accounting approach TBD (D-27).",
+      "stage": 1,
+      "row": 0,
+      "yOffset": 50,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "measovr",
+      "type": "database",
+      "label": "Meas. Overrides",
+      "sublabel": "reason + user",
+      "explanation": "Measurement overrides with override reason and user attribution. Stored separately from synchronized data; never overwritten by synchronization.",
+      "stage": 1,
+      "row": 0,
+      "yOffset": 100,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "syncdemand",
+      "type": "database",
+      "label": "Synced Demands",
+      "sublabel": "from Ticketing",
+      "explanation": "Synchronized Water Ticketing canal demands, with source timestamps preserved.",
+      "stage": 1,
+      "row": 1,
+      "yOffset": 36,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "demovr",
+      "type": "database",
+      "label": "Demand Overrides",
+      "sublabel": "reason + user",
+      "explanation": "Demand overrides with reason and user attribution. Stored separately; never overwritten by synchronization.",
+      "stage": 1,
+      "row": 1,
+      "yOffset": 86,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "scenarios",
+      "type": "database",
+      "label": "Scenario Inputs",
+      "sublabel": "operator entered",
+      "explanation": "Operational scenario inputs entered by operators, supplied to the Mass Balance API as scenario inputs.",
+      "stage": 2,
+      "row": 3,
+      "yOffset": 108,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "topology",
+      "type": "database",
+      "label": "Hydraulic Topology",
+      "sublabel": "logical connectivity",
+      "explanation": "Hydraulic network topology: logical connectivity between nodes, maintained separately from GIS geometry.",
+      "stage": 1,
+      "row": 2,
+      "yOffset": 22,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "wyc",
+      "type": "database",
+      "label": "Water Year Classes",
+      "sublabel": "regional",
+      "explanation": "Regional water year classifications.",
+      "stage": 1,
+      "row": 2,
+      "yOffset": 72,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "mef",
+      "type": "database",
+      "label": "MEFs",
+      "sublabel": "compact",
+      "explanation": "Minimum flow requirements (MEFs).",
+      "stage": 1,
+      "row": 3,
+      "yOffset": 8,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "rda",
+      "type": "database",
+      "label": "RDAs",
+      "sublabel": "compact",
+      "explanation": "RDAs. Which RDA applies depends on region, water year type and applicable period.",
+      "stage": 1,
+      "row": 3,
+      "yOffset": 58,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "tif",
+      "type": "database",
+      "label": "TIFs",
+      "sublabel": "compact",
+      "explanation": "TIFs.",
+      "stage": 1,
+      "row": 3,
+      "yOffset": 108,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "oir",
+      "type": "backend",
+      "label": "Input Resolver",
+      "sublabel": "operational inputs",
+      "explanation": "Proposed. Transforms source and operator-entered values into effective calculation inputs. Measurement precedence: 1 active override, 2 usable AQUARIUS observation, 3 manual measurement when no appropriate observation, 4 missing-data warning. Demand precedence: 1 active demand override, 2 latest usable synchronized demand, 3 missing-data warning. Original values, units, timestamps, quality metadata, override reasons and user attribution are preserved.",
+      "stage": 2,
+      "row": 0,
+      "yOffset": 100,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "mapping",
+      "type": "backend",
+      "label": "Location Mapping",
+      "sublabel": "external to nodes",
+      "explanation": "Proposed. Connects external identifiers (AQUARIUS locations, ticketing canals, GIS feature IDs) to internal hydraulic network nodes.",
+      "stage": 2,
+      "row": 2,
+      "yOffset": 22,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "crr",
+      "type": "backend",
+      "label": "Rule Resolver",
+      "sublabel": "compact rules",
+      "explanation": "Proposed. Consumes MEFs, RDAs, TIFs, regional classifications and calculation dates. Region + water year type + applicable period selects the applicable RDA. Proposed (P-08, P-09): also uses reservoir reference data and the BiOp node list and flow schedule, treated separately from MEFs; source and update process TBD (D-26).",
+      "stage": 2,
+      "row": 3,
+      "yOffset": 9,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "mb",
+      "type": "backend",
+      "label": "Mass Balance API",
+      "sublabel": "calculation",
+      "explanation": "Proposed. Consumes only resolved inputs from local stores: resolved measurements, resolved demands, applicable compact requirements, network topology and scenario inputs. It does not query external systems. Weather is not an input. Proposed (P-12): outputs also include reservoir fill projection and RDA burn-down by division.",
+      "stage": 3,
+      "row": 2,
+      "yOffset": 23,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "weatherviews",
+      "type": "frontend",
+      "label": "Info Displays",
+      "sublabel": "weather, status",
+      "explanation": "Weather and data status displays. Weather is informational only.",
+      "stage": 4,
+      "row": 0,
+      "yOffset": 0,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "records",
+      "type": "database",
+      "label": "Calc Records",
+      "sublabel": "inputs, outputs, version",
+      "explanation": "Persists calculation inputs, outputs, calculation version and provenance. Historical calculation records and decision snapshots (including weather at the time) are retained here.",
+      "stage": 4,
+      "row": 0,
+      "yOffset": 100,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "tabular",
+      "type": "frontend",
+      "label": "Tabular Workspace",
+      "sublabel": "calculated values",
+      "explanation": "Tabular workspace showing flows, surpluses and deficits, constraint evaluations and warnings.",
+      "stage": 4,
+      "row": 1,
+      "yOffset": 86,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "daily",
+      "type": "frontend",
+      "label": "Daily Decisions",
+      "sublabel": "decision workspace",
+      "explanation": "Daily decision workspace using calculation and scenario results.",
+      "stage": 4,
+      "row": 3,
+      "yOffset": 58,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "schematic",
+      "type": "frontend",
+      "label": "Schematic",
+      "sublabel": "hydraulic network",
+      "explanation": "Hydraulic network schematic of calculated flows.",
+      "stage": 4,
+      "row": 3,
+      "yOffset": 8,
+      "width": 130,
+      "height": 38
+    },
+    {
+      "id": "gismap",
+      "type": "frontend",
+      "label": "GIS Map",
+      "sublabel": "results",
+      "explanation": "GIS map: geometry for display plus calculated results keyed by mapped locations.",
+      "stage": 4,
+      "row": 2,
+      "yOffset": 72,
+      "width": 130,
+      "height": 38
+    }
+  ],
+  "flows": [
+    {
+      "from": "aquarius",
+      "to": "syncmeas",
+      "label": "poll",
+      "variant": "emphasis"
+    },
+    {
+      "from": "ticketing",
+      "to": "syncdemand",
+      "label": "retrieve",
+      "variant": "emphasis"
+    },
+    {
+      "from": "gis",
+      "to": "topology",
+      "label": "feature IDs"
+    },
+    {
+      "from": "measovr",
+      "to": "oir",
+      "label": "1",
+      "variant": "emphasis"
+    },
+    {
+      "from": "syncmeas",
+      "to": "oir",
+      "label": "2",
+      "variant": "emphasis"
+    },
+    {
+      "from": "manual",
+      "to": "oir",
+      "label": "3"
+    },
+    {
+      "from": "demovr",
+      "to": "oir",
+      "label": "1",
+      "variant": "emphasis"
+    },
+    {
+      "from": "syncdemand",
+      "to": "oir",
+      "label": "2",
+      "variant": "emphasis"
+    },
+    {
+      "from": "topology",
+      "to": "mapping",
+      "label": "node IDs"
+    },
+    {
+      "from": "mapping",
+      "to": "oir",
+      "label": "ID map"
+    },
+    {
+      "from": "wyc",
+      "to": "crr",
+      "label": "WY type"
+    },
+    {
+      "from": "mef",
+      "to": "crr",
+      "label": "MEF"
+    },
+    {
+      "from": "rda",
+      "to": "crr",
+      "label": "RDA"
+    },
+    {
+      "from": "tif",
+      "to": "crr",
+      "label": "TIF"
+    },
+    {
+      "from": "oir",
+      "to": "mb",
+      "label": "inputs",
+      "variant": "emphasis"
+    },
+    {
+      "from": "crr",
+      "to": "mb",
+      "label": "rules",
+      "variant": "emphasis"
+    },
+    {
+      "from": "mapping",
+      "to": "mb",
+      "label": "topology"
+    },
+    {
+      "from": "scenarios",
+      "to": "mb",
+      "label": "scenarios"
+    },
+    {
+      "from": "mb",
+      "to": "records",
+      "label": "persist",
+      "variant": "emphasis"
+    },
+    {
+      "from": "mb",
+      "to": "tabular",
+      "label": "flows"
+    },
+    {
+      "from": "mb",
+      "to": "daily",
+      "label": "scenarios",
+      "variant": "emphasis"
+    },
+    {
+      "from": "mb",
+      "to": "schematic",
+      "label": "flows"
+    },
+    {
+      "from": "mb",
+      "to": "gismap",
+      "label": "results"
+    },
+    {
+      "from": "weather",
+      "to": "weatherviews",
+      "label": "weather",
+      "variant": "dashed",
+      "route": "top-channel"
+    },
+    {
+      "from": "weatherviews",
+      "to": "records",
+      "label": "snapshot",
+      "variant": "dashed",
+      "labelAt": [
+        960,
+        187
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed design; weather is informational and excluded from mass balance",
+        "Mass balance consumes locally resolved inputs and never queries external systems",
+        "Manual measurements and overrides stay separate from synchronized data"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Open items",
+      "items": [
+        "D-09 Measurement freshness and quality rules",
+        "D-10 Override precedence, expiration and carry-forward",
+        "D-11 Exact compact applicability rules",
+        "D-14 / D-15 Calculation methodology; automatic vs manual triggers",
+        "D-26 Source and update process for reservoir and BiOp reference data",
+        "D-27 Secretarial ditch accounting approach"
+      ]
+    }
+  ]
+}

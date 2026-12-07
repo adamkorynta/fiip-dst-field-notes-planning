@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ee52c5d5-fefd-47b4-a08e-93344a25d0ee",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\04-water-ticketing-integration\\event-triggered-demand-synchronization.json",
+  "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\04-water-ticketing-integration\\event-triggered-demand-synchronization.html",
+  "specification": {
+    "sha256": "81588abd6598c00eebcfa20a23fea9f3c0a358871f1bea2b2f8b0c9aa5d101e2",
+    "bytes": 9306
+  },
+  "artifact": {
+    "sha256": "45fbd584546bee837bb815f83541d832c1d5f72d58808b9130e5aff726f6c1af",
+    "bytes": 958929
+  }
+}

@@ -1,0 +1,634 @@
+{
+ "schema_version": 1,
+ "diagram_type": "dataflow",
+ "meta": {
+  "title": "FIIP DST — Historical Decision Data and Provenance",
+  "subtitle": "Proposed design. Live data changes; finalized snapshots do not. No physical schema or snapshot implementation is prescribed.",
+  "output": "historical-decision-provenance.html",
+  "visual_preset": "blueprint",
+  "animation": "trace",
+  "quality_profile": "standard",
+  "viewBox": [
+   1080,
+   696
+  ],
+  "views": [
+   {
+    "id": "live",
+    "label": "Live to working state",
+    "focus": [
+     "aqcorr",
+     "livemeas",
+     "livedemand",
+     "demchg",
+     "refdata",
+     "prepop",
+     "drafts"
+    ],
+    "note": "Live and reference data prefill the editable draft."
+   },
+   {
+    "id": "final",
+    "label": "Finalization",
+    "focus": [
+     "drafts",
+     "finalize",
+     "pinputs",
+     "pref",
+     "pcalc",
+     "pprov",
+     "precord"
+    ],
+    "note": "Authorized finalization preserves the record."
+   },
+   {
+    "id": "annot",
+    "label": "Annotations + comparison",
+    "focus": [
+     "annotate",
+     "annots",
+     "precord",
+     "compare"
+    ],
+    "note": "Appended independently; compared with plan."
+   }
+  ]
+ },
+ "stages": [
+  {
+   "label": "Live synchronized data"
+  },
+  {
+   "label": "Editable daily working state"
+  },
+  {
+   "label": "Finalize / annotate"
+  },
+  {
+   "label": "Preserved snapshot + annotations"
+  },
+  {
+   "label": "Historical consumers"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "livemeas",
+   "type": "database",
+   "label": "Live Measurements",
+   "sublabel": "AQUARIUS + quality",
+   "explanation": "Live synchronized data: continues to change as sources change. AQUARIUS measurements and quality metadata.",
+   "stage": 0,
+   "row": 0,
+   "yOffset": 0,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "srcupd",
+   "type": "external",
+   "label": "Source Updates",
+   "sublabel": "corrections, changes",
+   "explanation": "Subsequent AQUARIUS corrections and demand changes. They update live synchronized data only and never modify finalized historical snapshots.",
+   "stage": 0,
+   "row": 0,
+   "yOffset": 72,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "livedemand",
+   "type": "database",
+   "label": "Live Demands",
+   "sublabel": "Water Ticketing",
+   "explanation": "Live synchronized data: continues to change as sources change. Water Ticketing demands.",
+   "stage": 0,
+   "row": 1,
+   "yOffset": 30,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "livegis",
+   "type": "database",
+   "label": "GIS References",
+   "sublabel": "feature IDs + layers",
+   "explanation": "Live synchronized data: continues to change as sources change. GIS references.",
+   "stage": 0,
+   "row": 1,
+   "yOffset": 102,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "liveweather",
+   "type": "database",
+   "label": "Live Weather",
+   "sublabel": "obs + forecasts",
+   "explanation": "Live synchronized data: continues to change as sources change. Weather observations and forecasts.",
+   "stage": 0,
+   "row": 2,
+   "yOffset": 60,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "refdata",
+   "type": "database",
+   "label": "Reference Data",
+   "sublabel": "MEFs RDAs TIFs, WY",
+   "explanation": "Compact reference data (MEFs, RDAs, TIFs), regional water year classifications and network configuration. Administratively editable.",
+   "stage": 0,
+   "row": 3,
+   "yOffset": 18,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "admin",
+   "type": "external",
+   "label": "Administrators",
+   "sublabel": "edit reference",
+   "explanation": "Authorized administrators may edit compact reference data and regional water year classifications. Edits apply going forward; historical decisions keep the values applicable at decision time.",
+   "stage": 0,
+   "row": 3,
+   "yOffset": 90,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "prepop",
+   "type": "backend",
+   "label": "Prepopulated Values",
+   "sublabel": "from live data",
+   "explanation": "Editable daily working state. Prepopulated source values drawn from live synchronized and reference data.",
+   "stage": 1,
+   "row": 0,
+   "yOffset": 3,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "manual",
+   "type": "database",
+   "label": "Manual Measurements",
+   "sublabel": "operator entered",
+   "explanation": "Editable daily working state. Manual measurements entered by operators.",
+   "stage": 1,
+   "row": 0,
+   "yOffset": 72,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "overrides",
+   "type": "database",
+   "label": "Overrides",
+   "sublabel": "measurement + demand",
+   "explanation": "Editable daily working state. Measurement and demand overrides, with reason and user attribution.",
+   "stage": 1,
+   "row": 1,
+   "yOffset": 30,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "scenarios",
+   "type": "database",
+   "label": "Scenarios",
+   "sublabel": "operational",
+   "explanation": "Editable daily working state. Operational scenarios.",
+   "stage": 1,
+   "row": 1,
+   "yOffset": 102,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "calcs",
+   "type": "backend",
+   "label": "Mass Balance Runs",
+   "sublabel": "calculations",
+   "explanation": "Editable daily working state. Mass balance calculations on the working inputs.",
+   "stage": 1,
+   "row": 2,
+   "yOffset": 60,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "drafts",
+   "type": "database",
+   "label": "Draft Decisions",
+   "sublabel": "drafts + notes",
+   "explanation": "Editable daily working state. Draft decisions and meeting notes. Editable until finalization.",
+   "stage": 1,
+   "row": 3,
+   "yOffset": 18,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "finalize",
+   "type": "security",
+   "label": "Authorized Finalize",
+   "sublabel": "transform + preserve",
+   "explanation": "An authorized user finalizes. The editable workspace is transformed into a preserved historical record with an assigned decision identifier and revision. Technical administrators do not automatically have this authority. No physical snapshot implementation is prescribed.",
+   "stage": 2,
+   "row": 1,
+   "yOffset": 11,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "annotate",
+   "type": "security",
+   "label": "Annotation Entry",
+   "sublabel": "append only",
+   "explanation": "Authorized personnel append annotations after the fact. Appending does not alter the finalized snapshot.",
+   "stage": 2,
+   "row": 3,
+   "yOffset": 8,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "pinputs",
+   "type": "database",
+   "label": "Preserved Inputs",
+   "sublabel": "meas, demand, manual",
+   "explanation": "Preserved historical snapshot: fixed at finalization; later source or reference changes never modify it. Original measurements and demand, manual inputs and overrides as used at decision time.",
+   "stage": 3,
+   "row": 0,
+   "yOffset": 0,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "pref",
+   "type": "database",
+   "label": "Preserved Reference",
+   "sublabel": "MEF/RDA/TIF, WY, network",
+   "explanation": "Preserved historical snapshot: fixed at finalization; later source or reference changes never modify it. Applicable MEFs, RDAs and TIFs, regional water year classifications, network configuration and relevant GIS versions as of decision time.",
+   "stage": 3,
+   "row": 0,
+   "yOffset": 50,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "pweather",
+   "type": "database",
+   "label": "Preserved Weather",
+   "sublabel": "at decision time",
+   "explanation": "Preserved historical snapshot: fixed at finalization; later source or reference changes never modify it. Weather information available at decision time.",
+   "stage": 3,
+   "row": 0,
+   "yOffset": 100,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "pcalc",
+   "type": "database",
+   "label": "Preserved Calculation",
+   "sublabel": "inputs, results, version",
+   "explanation": "Preserved historical snapshot: fixed at finalization; later source or reference changes never modify it. Calculation inputs, results, warnings and model version.",
+   "stage": 3,
+   "row": 1,
+   "yOffset": 36,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "pprov",
+   "type": "database",
+   "label": "Source Provenance",
+   "sublabel": "origin of inputs",
+   "explanation": "Preserved historical snapshot: fixed at finalization; later source or reference changes never modify it. Provenance of each input: where it came from and when.",
+   "stage": 3,
+   "row": 1,
+   "yOffset": 86,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "precord",
+   "type": "database",
+   "label": "Decision Record",
+   "sublabel": "id, revision, actions",
+   "explanation": "Preserved historical snapshot: fixed at finalization; later source or reference changes never modify it. Finalized operational actions, decision identifier and revision, meeting notes, finalization timestamp and responsible user.",
+   "stage": 3,
+   "row": 2,
+   "yOffset": 22,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "annots",
+   "type": "database",
+   "label": "Annotations",
+   "sublabel": "actual actions + notes",
+   "explanation": "Subsequent annotations: actual implemented actions, differences from plan, reasons for deviations, field observations and notes, with annotation timestamps and user attribution. Appended independently of the snapshot.",
+   "stage": 3,
+   "row": 2,
+   "yOffset": 72,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "htabular",
+   "type": "frontend",
+   "label": "Historical Tabular",
+   "sublabel": "values at the time",
+   "explanation": "Historical tabular view of preserved inputs and weather.",
+   "stage": 4,
+   "row": 0,
+   "yOffset": 25,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "hgis",
+   "type": "frontend",
+   "label": "Historical GIS",
+   "sublabel": "GIS as preserved",
+   "explanation": "Historical GIS view using preserved reference and GIS versions.",
+   "stage": 4,
+   "row": 0,
+   "yOffset": 75,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "hschem",
+   "type": "frontend",
+   "label": "Historical Schematic",
+   "sublabel": "preserved results",
+   "explanation": "Historical hydraulic schematic from preserved calculation results.",
+   "stage": 4,
+   "row": 1,
+   "yOffset": 61,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "pdf",
+   "type": "backend",
+   "label": "PDF Instructions",
+   "sublabel": "exact revision",
+   "explanation": "PDF instruction generation consumes the exact finalized decision revision. Generating reports is not required for historical access.",
+   "stage": 4,
+   "row": 1,
+   "yOffset": 111,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "browser",
+   "type": "frontend",
+   "label": "Decision Browser",
+   "sublabel": "historical",
+   "explanation": "Historical decision browser over decision records and provenance.",
+   "stage": 4,
+   "row": 2,
+   "yOffset": 47,
+   "width": 130,
+   "height": 38
+  },
+  {
+   "id": "compare",
+   "type": "frontend",
+   "label": "Planned vs Actual",
+   "sublabel": "comparison",
+   "explanation": "Compares planned actions in the decision record with annotated actual actions and deviations.",
+   "stage": 4,
+   "row": 2,
+   "yOffset": 97,
+   "width": 130,
+   "height": 38
+  }
+ ],
+ "flows": [
+  {
+   "from": "srcupd",
+   "to": "livemeas",
+   "label": "updates",
+   "variant": "dashed",
+   "labelAt": [
+    100,
+    183
+   ]
+  },
+  {
+   "from": "srcupd",
+   "to": "livedemand",
+   "label": "updates",
+   "variant": "dashed",
+   "labelAt": [
+    100,
+    255
+   ]
+  },
+  {
+   "from": "admin",
+   "to": "refdata",
+   "label": "edit",
+   "variant": "emphasis"
+  },
+  {
+   "from": "livemeas",
+   "to": "prepop",
+   "label": "prefill",
+   "variant": "emphasis"
+  },
+  {
+   "from": "livedemand",
+   "to": "prepop",
+   "label": "prefill"
+  },
+  {
+   "from": "livegis",
+   "to": "prepop",
+   "label": "refs"
+  },
+  {
+   "from": "liveweather",
+   "to": "prepop",
+   "label": "weather",
+   "variant": "dashed"
+  },
+  {
+   "from": "refdata",
+   "to": "prepop",
+   "label": "rules",
+   "variant": "emphasis"
+  },
+  {
+   "from": "calcs",
+   "to": "drafts",
+   "label": "results",
+   "labelAt": [
+    315,
+    471
+   ]
+  },
+  {
+   "from": "prepop",
+   "to": "finalize",
+   "label": "preserve",
+   "variant": "emphasis"
+  },
+  {
+   "from": "manual",
+   "to": "finalize",
+   "label": "preserve"
+  },
+  {
+   "from": "overrides",
+   "to": "finalize",
+   "label": "preserve"
+  },
+  {
+   "from": "scenarios",
+   "to": "finalize",
+   "label": "preserve"
+  },
+  {
+   "from": "calcs",
+   "to": "finalize",
+   "label": "preserve"
+  },
+  {
+   "from": "drafts",
+   "to": "finalize",
+   "label": "preserve",
+   "variant": "emphasis"
+  },
+  {
+   "from": "finalize",
+   "to": "pinputs",
+   "label": "snapshot",
+   "variant": "emphasis"
+  },
+  {
+   "from": "finalize",
+   "to": "pref",
+   "label": "snapshot"
+  },
+  {
+   "from": "finalize",
+   "to": "pweather",
+   "label": "snapshot",
+   "variant": "dashed"
+  },
+  {
+   "from": "finalize",
+   "to": "pcalc",
+   "label": "snapshot"
+  },
+  {
+   "from": "finalize",
+   "to": "pprov",
+   "label": "lineage"
+  },
+  {
+   "from": "finalize",
+   "to": "precord",
+   "label": "record",
+   "variant": "emphasis"
+  },
+  {
+   "from": "annotate",
+   "to": "annots",
+   "label": "append",
+   "variant": "emphasis"
+  },
+  {
+   "from": "pinputs",
+   "to": "htabular",
+   "label": "inputs"
+  },
+  {
+   "from": "pweather",
+   "to": "htabular",
+   "label": "weather",
+   "variant": "dashed",
+   "labelDy": -30
+  },
+  {
+   "from": "pref",
+   "to": "hgis",
+   "label": "view"
+  },
+  {
+   "from": "pcalc",
+   "to": "hschem",
+   "label": "results"
+  },
+  {
+   "from": "precord",
+   "to": "pdf",
+   "label": "revision",
+   "variant": "emphasis"
+  },
+  {
+   "from": "precord",
+   "to": "browser",
+   "label": "view"
+  },
+  {
+   "from": "pprov",
+   "to": "browser",
+   "label": "lineage",
+   "labelDy": 14
+  },
+  {
+   "from": "precord",
+   "to": "compare",
+   "label": "planned"
+  },
+  {
+   "from": "annots",
+   "to": "compare",
+   "label": "actual",
+   "variant": "emphasis"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Scope",
+   "items": [
+    "Proposed design; no physical schema or snapshot implementation prescribed",
+    "Live data changes; finalized snapshots do not",
+    "Annotations and actual actions never overwrite the original snapshot"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Open items",
+   "items": [
+    "D-17 Formal decision amendment procedures",
+    "D-18 Historical snapshot implementation",
+    "D-25 Historical retention requirements"
+   ]
+  },
+  {
+   "dot": "emerald",
+   "title": "Preserved",
+   "items": [
+    "Snapshot values stay as at decision time",
+    "Later AQUARIUS corrections and demand changes update live data only"
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Editable / appended",
+   "items": [
+    "Reference data and water year classes are admin-editable going forward",
+    "Annotations append independently"
+   ]
+  }
+ ]
+}

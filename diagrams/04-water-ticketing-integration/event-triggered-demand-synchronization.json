@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Water Ticketing — Event-Triggered Demand Synchronization",
+    "subtitle": "Proposed design. Event mechanism and retrieval interface are TBD; no broker, schema, endpoint or delivery guarantee is assumed.",
+    "output": "event-triggered-demand-synchronization.html",
+    "animation": "trace",
+    "visual_preset": "blueprint",
+    "quality_profile": "standard",
+    "viewBox": [
+      1500,
+      800
+    ]
+  },
+  "participants": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "Water Ticketing User",
+      "sublabel": "BIA ticket user",
+      "explanation": "Updates water tickets in the Water Ticketing System. Outside the DST."
+    },
+    {
+      "id": "tk",
+      "type": "external",
+      "label": "BIA Water Ticketing",
+      "sublabel": "ArcGIS + Python",
+      "explanation": "BIA-developed and hosted Water Ticketing System. Processes ticket updates with ArcGIS/Python components, updates canal demand records, and (proposed) publishes a demand-updated notification and serves a demand retrieval interface. Event mechanism and retrieval interface are proposed and TBD."
+    },
+    {
+      "id": "repo",
+      "type": "database",
+      "label": "Canal Demand Repo",
+      "sublabel": "authoritative demand",
+      "explanation": "Authoritative store of canal demand records inside Water Ticketing. The message queue is not this repository."
+    },
+    {
+      "id": "queue",
+      "type": "messagebus",
+      "label": "Proposed Msg Queue",
+      "sublabel": "notification only",
+      "explanation": "Proposed mechanism that tells the DST that demand changed. It carries a change notification, not demand data, and is not authoritative. Broker technology, event schema and delivery guarantees are TBD and not assumed."
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "DST Sync Worker",
+      "sublabel": "synchronization",
+      "explanation": "DST Demand Synchronization worker. One synchronization capability used by event, manual, initial-population and periodic-reconciliation triggers. Retrieves demand, validates and maps external canal identifiers, and upserts synchronized demand."
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "DST Database",
+      "sublabel": "synchronized demand",
+      "explanation": "Logical DST database. Synchronized demand records are stored separately from demand overrides; synchronization never overwrites active overrides. External canal mappings are held here."
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "DST Application API",
+      "sublabel": "authorized requests",
+      "explanation": "Coordinates authorized frontend requests, including a manual demand refresh, and invokes the same synchronization capability."
+    },
+    {
+      "id": "pm",
+      "type": "external",
+      "label": "FIIP Program Manager",
+      "sublabel": "DST user",
+      "explanation": "Uses the DST for daily planning and can request a manual demand refresh."
+    }
+  ],
+  "segments": [
+    {
+      "from": 166,
+      "to": 419,
+      "label": "Event-triggered sync"
+    },
+    {
+      "from": 422,
+      "to": 473,
+      "label": "Planning use"
+    },
+    {
+      "from": 478,
+      "to": 641,
+      "label": "Manual refresh"
+    },
+    {
+      "from": 646,
+      "to": 738,
+      "label": "Other triggers"
+    }
+  ],
+  "messages": [
+    {
+      "from": "user",
+      "to": "tk",
+      "y": 176,
+      "label": "1 update water tickets",
+      "variant": "emphasis"
+    },
+    {
+      "from": "tk",
+      "to": "repo",
+      "y": 204,
+      "label": "2-3 process; update demand",
+      "variant": "emphasis"
+    },
+    {
+      "from": "repo",
+      "to": "tk",
+      "y": 232,
+      "label": "demand records updated",
+      "variant": "return"
+    },
+    {
+      "from": "tk",
+      "to": "queue",
+      "y": 260,
+      "label": "4 demand-updated notice",
+      "variant": "dashed",
+      "note": "Proposed; mechanism TBD"
+    },
+    {
+      "from": "queue",
+      "to": "worker",
+      "y": 288,
+      "label": "5 deliver notification",
+      "variant": "dashed",
+      "note": "Signals change only"
+    },
+    {
+      "from": "worker",
+      "to": "tk",
+      "y": 316,
+      "label": "6 request updated demand",
+      "variant": "emphasis",
+      "note": "Retrieval interface proposed, TBD"
+    },
+    {
+      "from": "tk",
+      "to": "worker",
+      "y": 344,
+      "label": "7 canal demand records",
+      "variant": "return",
+      "note": "Proposed (P-10): demand carries requested, active and completed states; a scheduled state is deferred to year 2"
+    },
+    {
+      "from": "worker",
+      "to": "db",
+      "y": 372,
+      "label": "8 validate + map canal IDs",
+      "variant": "default"
+    },
+    {
+      "from": "worker",
+      "to": "db",
+      "y": 400,
+      "label": "9 upsert synced demand",
+      "variant": "emphasis",
+      "note": "Active overrides untouched"
+    },
+    {
+      "from": "pm",
+      "to": "api",
+      "y": 428,
+      "label": "10 open daily planning",
+      "variant": "default"
+    },
+    {
+      "from": "api",
+      "to": "pm",
+      "y": 456,
+      "label": "current demand + overrides",
+      "variant": "return"
+    },
+    {
+      "from": "pm",
+      "to": "api",
+      "y": 484,
+      "label": "request demand refresh",
+      "variant": "emphasis"
+    },
+    {
+      "from": "api",
+      "to": "worker",
+      "y": 512,
+      "label": "invoke same sync",
+      "variant": "emphasis"
+    },
+    {
+      "from": "worker",
+      "to": "tk",
+      "y": 540,
+      "label": "retrieve current demand",
+      "variant": "default"
+    },
+    {
+      "from": "tk",
+      "to": "worker",
+      "y": 568,
+      "label": "canal demand records",
+      "variant": "return"
+    },
+    {
+      "from": "worker",
+      "to": "db",
+      "y": 596,
+      "label": "validate, map, persist",
+      "variant": "emphasis",
+      "note": "Overrides remain separate"
+    },
+    {
+      "from": "worker",
+      "to": "api",
+      "y": 624,
+      "label": "refresh complete",
+      "variant": "return"
+    },
+    {
+      "from": "worker",
+      "to": "tk",
+      "y": 652,
+      "label": "initial load / reconcile",
+      "variant": "dashed",
+      "note": "Same retrieval; scheduling TBD"
+    },
+    {
+      "from": "tk",
+      "to": "worker",
+      "y": 680,
+      "label": "canal demand records",
+      "variant": "return"
+    },
+    {
+      "from": "worker",
+      "to": "db",
+      "y": 708,
+      "label": "validate, map, persist",
+      "variant": "emphasis",
+      "note": "Overrides remain separate"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "user",
+      "from": 170,
+      "to": 182,
+      "type": "external"
+    },
+    {
+      "participant": "tk",
+      "from": 170,
+      "to": 266,
+      "type": "external"
+    },
+    {
+      "participant": "repo",
+      "from": 198,
+      "to": 240,
+      "type": "database"
+    },
+    {
+      "participant": "queue",
+      "from": 254,
+      "to": 294,
+      "type": "messagebus"
+    },
+    {
+      "participant": "worker",
+      "from": 282,
+      "to": 431,
+      "type": "backend"
+    },
+    {
+      "participant": "tk",
+      "from": 310,
+      "to": 384,
+      "type": "external"
+    },
+    {
+      "participant": "db",
+      "from": 366,
+      "to": 406,
+      "type": "database"
+    },
+    {
+      "participant": "pm",
+      "from": 422,
+      "to": 462,
+      "type": "external"
+    },
+    {
+      "participant": "api",
+      "from": 422,
+      "to": 462,
+      "type": "backend"
+    },
+    {
+      "participant": "pm",
+      "from": 478,
+      "to": 630,
+      "type": "external"
+    },
+    {
+      "participant": "api",
+      "from": 478,
+      "to": 630,
+      "type": "backend"
+    },
+    {
+      "participant": "worker",
+      "from": 506,
+      "to": 630,
+      "type": "backend"
+    },
+    {
+      "participant": "tk",
+      "from": 534,
+      "to": 574,
+      "type": "external"
+    },
+    {
+      "participant": "db",
+      "from": 590,
+      "to": 602,
+      "type": "database"
+    },
+    {
+      "participant": "worker",
+      "from": 646,
+      "to": 714,
+      "type": "backend"
+    },
+    {
+      "participant": "tk",
+      "from": 646,
+      "to": 686,
+      "type": "external"
+    },
+    {
+      "participant": "db",
+      "from": 702,
+      "to": 714,
+      "type": "database"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed design; BIA develops and hosts Water Ticketing",
+        "Notification triggers demand retrieval; the queue is not the demand repository",
+        "Same sync capability for event, manual, initial and reconciliation triggers"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Open items",
+      "items": [
+        "D-06 External test interface availability",
+        "D-07 Water Ticketing demand retrieval interface",
+        "D-08 Queue technology and event schema; no broker, endpoint or delivery guarantee assumed"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Data rules",
+      "items": [
+        "Active overrides stay separate and are never overwritten",
+        "Same sync capability for event, manual, initial and reconciliation triggers"
+      ]
+    }
+  ]
+}

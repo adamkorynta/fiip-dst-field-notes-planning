@@ -1,0 +1,15 @@
+# 13 — FIIP DST Test and Production Deployment Architecture
+
+Archify `architecture` diagram (blueprint preset, `standard` profile). Native `region` and `security-group` boundaries.
+
+- `test-production-deployment.json` — canonical source
+- `test-production-deployment.html` — standalone interactive output (guided views: test, production, release, external dependencies)
+
+Notes
+- Test (GEI-hosted, proposed) and production (BIA-hosted, subject to approval) are drawn side by side, with shared external dependencies between them.
+- Each environment has its own integration paths: test uses approved datasets, test interfaces, fixtures or simulators (dashed); production uses separately authorized access.
+- The BIA Water Ticketing System is shown as a separate application, not part of the DST.
+- No test-to-production database replication; release artifacts are the only GEI-to-production handoff.
+- Unresolved considerations are listed in node explanations and the summary card.
+- Automated gates pass; one visual pass of the 2048px capture found the layout readable (some long release/actor routes).
+- Cards: `Scope` and `Open items` (with `D-` IDs matching the manifest) are the first two cards, as in every diagram (added 2026-12-04).

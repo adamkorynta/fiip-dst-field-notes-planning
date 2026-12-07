@@ -1,0 +1,381 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "FIIP — Daily Operational Decision Workflow",
+    "subtitle": "Proposed process. People decide and act; the DST supports and records. No autonomous decisions or gate control.",
+    "output": "daily-operational-decision-workflow.html",
+    "visual_preset": "blueprint",
+    "animation": "trace",
+    "quality_profile": "standard"
+  },
+  "lanes": [
+    {
+      "id": "sys",
+      "label": "DST - sync + calculation"
+    },
+    {
+      "id": "rec",
+      "label": "DST - records + history"
+    },
+    {
+      "id": "pm",
+      "label": "FIIP Program Manager"
+    },
+    {
+      "id": "corr",
+      "label": "Data corrections",
+      "variant": "exception"
+    },
+    {
+      "id": "meeting",
+      "label": "Daily meeting participants"
+    },
+    {
+      "id": "auth",
+      "label": "Authorized user"
+    },
+    {
+      "id": "admin",
+      "label": "Technical administrators"
+    },
+    {
+      "id": "iso",
+      "label": "ISO field personnel"
+    }
+  ],
+  "mainPath": [
+    "sync",
+    "prepop",
+    "review",
+    "scen",
+    "calc",
+    "meet",
+    "accept",
+    "finalize",
+    "preserve",
+    "pdf",
+    "dist",
+    "implement",
+    "actions"
+  ],
+  "nodes": [
+    {
+      "id": "sync",
+      "lane": "sys",
+      "col": 0,
+      "type": "backend",
+      "label": "Background Sync",
+      "sublabel": "AQUARIUS, demand, GIS, weather",
+      "explanation": "Step 1. Background synchronization maintains current AQUARIUS measurements, canal demands, GIS information and weather context. Automated; no operational decisions."
+    },
+    {
+      "id": "open",
+      "lane": "pm",
+      "col": 0,
+      "type": "external",
+      "label": "Create / Open Draft",
+      "sublabel": "before daily meeting",
+      "explanation": "Step 2. Before the daily meeting the FIIP program manager creates or opens the daily working draft.",
+      "icon": "person"
+    },
+    {
+      "id": "prepop",
+      "lane": "sys",
+      "col": 1,
+      "type": "backend",
+      "label": "Prepopulate Draft",
+      "sublabel": "inputs + rules",
+      "explanation": "Step 3. The DST prepopulates measurements, demand, compact requirements and regional water year classifications into the draft. Preparation only; nothing is decided."
+    },
+    {
+      "id": "review",
+      "lane": "pm",
+      "col": 1,
+      "type": "security",
+      "label": "Values OK?",
+      "sublabel": "review + decide",
+      "explanation": "Step 4. Human decision point. The program manager reviews values and decides whether manual measurements, measurement overrides, demand overrides or a manual demand refresh are needed.",
+      "icon": "decision",
+      "tag": "human decision"
+    },
+    {
+      "id": "corr",
+      "lane": "corr",
+      "col": 2,
+      "type": "external",
+      "label": "Correct Data",
+      "sublabel": "manual / overrides / refresh",
+      "explanation": "Data-correction branch: manual measurements, measurement overrides (with reason and attribution), demand overrides, or a manual demand refresh. Overrides stay separate from synchronized data.",
+      "icon": "person"
+    },
+    {
+      "id": "scen",
+      "lane": "pm",
+      "col": 2,
+      "type": "external",
+      "label": "Prepare Scenarios",
+      "sublabel": "operator driven",
+      "explanation": "Step 5. The program manager prepares operational scenarios. Scenario content is chosen by people, not generated as decisions by the DST.",
+      "icon": "person"
+    },
+    {
+      "id": "calc",
+      "lane": "sys",
+      "col": 2,
+      "type": "backend",
+      "label": "Run Mass Balance",
+      "sublabel": "calculation",
+      "explanation": "Step 5. Mass balance calculations run on resolved inputs. Results are decision support, not decisions."
+    },
+    {
+      "id": "meet",
+      "lane": "meeting",
+      "col": 3,
+      "type": "external",
+      "label": "Review + Revise",
+      "sublabel": "views, weather, scenarios",
+      "explanation": "Steps 6-7. Participants review tabular views, GIS views, hydraulic schematics, weather context and scenario results, and iteratively evaluate and revise proposed operational actions. Proposed (P-12, P-13): views can also show instream-flow status against MEFs and TIFs, reservoir fill projection and RDA burn-down.",
+      "icon": "person"
+    },
+    {
+      "id": "accept",
+      "lane": "meeting",
+      "col": 4,
+      "type": "security",
+      "label": "Acceptable?",
+      "sublabel": "decision point",
+      "explanation": "Step 8. Human decision point. If the proposed decisions are not acceptable, the process returns to scenario preparation and calculation.",
+      "icon": "decision",
+      "tag": "human decision"
+    },
+    {
+      "id": "finalize",
+      "lane": "auth",
+      "col": 4,
+      "type": "security",
+      "label": "Finalize Schedule",
+      "sublabel": "approval point",
+      "explanation": "Step 9. An authorized user finalizes the agreed decision schedule. Finalization authority is granted by role and is not automatic.",
+      "icon": "decision",
+      "tag": "approval"
+    },
+    {
+      "id": "admin",
+      "lane": "admin",
+      "col": 4,
+      "type": "external",
+      "label": "Technical Admin",
+      "sublabel": "no finalize authority",
+      "explanation": "Technical administrators maintain the system. They do not automatically have decision finalization authority; it requires explicit authorization.",
+      "icon": "person",
+      "tag": "no automatic authority"
+    },
+    {
+      "id": "preserve",
+      "lane": "rec",
+      "col": 5,
+      "type": "database",
+      "label": "Preserve Record",
+      "sublabel": "decisions + snapshot",
+      "explanation": "Step 10. The DST preserves finalized decisions, the supporting data snapshot, calculation results, meeting notes and user attribution."
+    },
+    {
+      "id": "pdf",
+      "lane": "sys",
+      "col": 5,
+      "type": "backend",
+      "label": "Generate PDFs",
+      "sublabel": "selected instructions",
+      "explanation": "Step 11. The DST generates selected operational instruction PDFs from finalized decisions."
+    },
+    {
+      "id": "dist",
+      "lane": "pm",
+      "col": 5,
+      "type": "external",
+      "label": "Distribute",
+      "sublabel": "electronic or printed",
+      "explanation": "Step 12. Instructions are distributed electronically or through physical printouts.",
+      "icon": "person"
+    },
+    {
+      "id": "implement",
+      "lane": "iso",
+      "col": 5,
+      "type": "external",
+      "label": "Implement at Headworks",
+      "sublabel": "manual by ISO",
+      "explanation": "Steps 13. ISO field personnel manually implement changes at canal headworks. The DST does not control gates.",
+      "icon": "person",
+      "tag": "manual"
+    },
+    {
+      "id": "actions",
+      "lane": "auth",
+      "col": 5,
+      "type": "external",
+      "label": "Record Actual Actions",
+      "sublabel": "deviations + notes",
+      "explanation": "Step 14. Authorized personnel record actual actions, deviations and subsequent notes.",
+      "icon": "person"
+    },
+    {
+      "id": "history",
+      "lane": "rec",
+      "col": 0,
+      "type": "database",
+      "label": "History",
+      "sublabel": "informs future planning",
+      "explanation": "Step 15. Historical decisions and subsequent observations inform future daily planning."
+    }
+  ],
+  "edges": [
+    {
+      "from": "sync",
+      "to": "prepop",
+      "label": "current data"
+    },
+    {
+      "from": "open",
+      "to": "prepop",
+      "label": "draft"
+    },
+    {
+      "from": "prepop",
+      "to": "review",
+      "label": "prepopulated"
+    },
+    {
+      "from": "review",
+      "to": "corr",
+      "label": "corrections needed",
+      "role": "branch",
+      "variant": "dashed"
+    },
+    {
+      "from": "review",
+      "to": "scen",
+      "label": "values OK"
+    },
+    {
+      "from": "corr",
+      "to": "scen",
+      "label": "corrected",
+      "role": "branch"
+    },
+    {
+      "from": "scen",
+      "to": "calc",
+      "label": "run"
+    },
+    {
+      "from": "calc",
+      "to": "meet",
+      "label": "results"
+    },
+    {
+      "from": "meet",
+      "to": "accept",
+      "label": "proposal"
+    },
+    {
+      "from": "accept",
+      "to": "scen",
+      "label": "not acceptable",
+      "role": "return",
+      "variant": "dashed"
+    },
+    {
+      "from": "accept",
+      "to": "finalize",
+      "label": "acceptable",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "from": "admin",
+      "to": "finalize",
+      "label": "no automatic authority",
+      "role": "branch",
+      "variant": "security"
+    },
+    {
+      "from": "finalize",
+      "to": "preserve",
+      "label": "finalized",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "from": "preserve",
+      "to": "pdf",
+      "label": "decisions"
+    },
+    {
+      "from": "pdf",
+      "to": "dist",
+      "label": "PDFs"
+    },
+    {
+      "from": "dist",
+      "to": "implement",
+      "label": "instructions"
+    },
+    {
+      "from": "implement",
+      "to": "actions",
+      "label": "observed"
+    },
+    {
+      "from": "actions",
+      "to": "history",
+      "label": "recorded",
+      "role": "return",
+      "variant": "dashed"
+    },
+    {
+      "from": "history",
+      "to": "open",
+      "label": "informs planning",
+      "role": "branch",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed process; people decide and act, the DST supports and records",
+        "Finalization requires an authorized user",
+        "No autonomous decisions or gate control; ISOs implement manually"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Open items",
+      "items": [
+        "D-15 Automatic vs manual calculation triggers",
+        "D-16 New source data during active meetings",
+        "D-17 Formal decision amendment procedures"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Human decisions",
+      "items": [
+        "Review values, acceptability and finalization are people decisions",
+        "Finalization needs an authorized user; technical administrators do not automatically qualify"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "DST role",
+      "items": [
+        "Prepares data, calculates, records and generates PDFs",
+        "Does not decide or control gates; ISO implements manually"
+      ]
+    }
+  ]
+}
