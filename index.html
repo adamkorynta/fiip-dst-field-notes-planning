@@ -14,7 +14,7 @@
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>FIIP DST Architecture</a>
-    <nav aria-label="Sections"><a href="#system-architecture">System Architecture</a><a href="#data-integration">Data Integration</a><a href="#operational-workflows">Operational Workflows</a><a href="#security-deployment">Security and Deployment</a><a href="#field-notes">Field notes</a><a href="#documentation">Documentation</a></nav>
+    <nav aria-label="Sections"><a href="#system-architecture">System Architecture</a><a href="#data-integration">Data Integration</a><a href="#operational-workflows">Operational Workflows</a><a href="#security-deployment">Security and Deployment</a><a href="#field-notes">Field notes</a><a href="#reference">Reference</a><a href="#documentation">Documentation</a></nav>
     <button type="button" id="theme" class="icon-btn" aria-label="Toggle light/dark theme">◐</button>
   </div>
 </header>
@@ -29,6 +29,7 @@
       <a class="btn primary" href="#system-architecture">Browse diagrams</a>
       <a class="btn" href="docs/decisions.html">Open decisions (32)</a>
       <a class="btn" href="#field-notes">Field notes</a>
+      <a class="btn" href="docs/compact-bluebook.html">Compact booklet</a>
       <a class="btn" href="docs/architecture-reference.html">Architecture reference</a>
       <a class="btn" href="docs/validation-report.html">Validation report</a>
     </p>
@@ -314,15 +315,15 @@
           </div>
         </div>
       </article>
-      <article class="card" data-cat="security-deployment" data-search="15 phased delivery roadmap proposed region-by-region delivery: phase 1 proposal, then mission south, mission north, jocko and little bitterroot, each split into development and maintenance and targeted production ready by april 15. fiip, bia and dst project stakeholders workflow">
+      <article class="card" data-cat="security-deployment" data-search="15 phased delivery roadmap proposed gantt-style delivery roadmap: budget phases for mission south, mission north, jocko and little bitterroot, each funding development of its region plus ongoing maintenance of delivered regions, with april 15 production-ready targets. fiip, bia and dst project stakeholders waterfall">
         <a class="thumb" href="diagrams/15-phased-delivery/phased-delivery-roadmap.html" target="_blank" rel="noopener" aria-label="Open diagram 15: Phased Delivery Roadmap">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="18" r="2"/><path d="M7 6h5a3 3 0 0 1 3 3v1M7 18h5a3 3 0 0 0 3-3v-1"/></svg>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="8.5" y="14" width="7" height="7" rx="1"/><path d="M6.5 10v2.5h11V10M12 12.5V14"/></svg>
           <img src="assets/thumbnails/15-phased-delivery.png" alt="Preview of Phased Delivery Roadmap" loading="lazy" onerror="this.remove()">
         </a>
         <div class="body">
-          <div class="meta"><span class="num">15</span><span class="type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="18" r="2"/><path d="M7 6h5a3 3 0 0 1 3 3v1M7 18h5a3 3 0 0 0 3-3v-1"/></svg>workflow</span><span class="badge ok" title="Passed Archify validate, deliver, check and browser-check at the showcase quality profile.">Validated · showcase</span></div>
+          <div class="meta"><span class="num">15</span><span class="type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="8.5" y="14" width="7" height="7" rx="1"/><path d="M6.5 10v2.5h11V10M12 12.5V14"/></svg>waterfall</span><span class="badge std" title="Passed Archify validate, deliver, check and browser-check at the standard (dense) profile. Showcase profile: not-tried — waterfall Gantt not run at showcase">Validated · standard</span></div>
           <h3>Phased Delivery Roadmap</h3>
-          <p>Proposed region-by-region delivery: Phase 1 proposal, then Mission South, Mission North, Jocko and Little Bitterroot, each split into development and maintenance and targeted production ready by April 15.</p>
+          <p>Proposed Gantt-style delivery roadmap: budget phases for Mission South, Mission North, Jocko and Little Bitterroot, each funding development of its region plus ongoing maintenance of delivered regions, with April 15 production-ready targets.</p>
           <p class="aud"><strong>Audience</strong> FIIP, BIA and DST project stakeholders</p>
           <p class="open"><strong>Open decisions</strong> <span class="chip" title="BIA production hosting approval">D-01</span><span class="chip" title="Long-term application maintenance">D-24</span><span class="chip" title="Modeled network extent for each regional phase">D-30</span><span class="chip" title="Feature allocation to regional phases">D-31</span><span class="chip" title="Phase schedule (April 15 targets) and maintenance terms">D-32</span></p>
           <div class="actions">
@@ -348,10 +349,20 @@
     <ul><li><a href="field-notes/reference/2021-08_CITT-Reservoir-Capacity-Results.pdf" target="_blank" rel="noopener">2021 CITT reservoir capacity results</a><span>Updated capacity tables and curves for fourteen FIIP reservoirs (CITT bathymetry).</span></li><li><a href="field-notes/reference/2023-11_Mission-Reservoir-Capacity-Table-and-Curve-Update.pdf" target="_blank" rel="noopener">2023 Mission reservoir table update</a><span>CITT amendment to the Mission Reservoir interim minimum pool level.</span></li></ul>
   </section>
 
+  
+  <section id="reference" class="wrap docs">
+    <h2>Reference material</h2>
+    <p class="lead">The CSKT Natural Resources Department booklet of the ratified CSKT-Montana Water Compact and selected water management appendices (MEFs, TIFs and minimum reservoir pool elevations, River Diversion Allowances, wet/normal/dry year determination). FIIP and CSKT use it to perform calculations and check MEFs and RDAs.</p>
+    <ul>
+      <li><a href="docs/compact-bluebook.html">CSKT-Montana Water Compact booklet — searchable reader</a><span>Read and search the whole booklet in the browser: outline by article and appendix, phrase search with highlighting, and a link from every page to the original PDF page.</span></li>
+      <li><a href="reference/compact-bluebook/CSKT-Montana-Water-Compact-booklet.pdf" target="_blank" rel="noopener">CSKT-Montana Water Compact booklet — original PDF</a><span>The booklet as received (PROOF copy), for the scanned tables and maps the reader cannot show as text.</span></li>
+    </ul>
+  </section>
+
   <section id="documentation" class="wrap docs">
     <h2>Documentation</h2>
     <ul><li><a href="docs/decisions.html">Open decisions</a><span>All unresolved decisions in one table: ID, description, who needs to answer, affected diagrams.</span></li><li><a href="docs/architecture-reference.html">Architecture reference</a><span>Terminology, responsibilities, established requirements, proposed approaches, unresolved decisions.</span></li><li><a href="docs/feature-inventory.html">Feature inventory</a><span>Proposed DST features: catalog, user stories by role and traceability matrix against the diagrams and field notes.</span></li><li><a href="docs/prioritization-worksheet.html">Prioritization worksheet</a><span>Printable worksheet for FIIP and CITT reviewers to set priority on the 22 features heard on the field trip.</span></li><li><a href="docs/README.html">Project README</a><span>How to view, edit and regenerate the portfolio.</span></li><li><a href="docs/validation-report.html">Validation report</a><span>Per-diagram validation results and known limitations.</span></li><li><a href="docs/CLAUDE.html">Agent instructions</a><span>Maintenance conventions for Claude Code sessions.</span></li></ul>
-    <p class="note">Diagrams open in a new tab; close it to return here. Validation badges reflect Archify's automated gates (6 diagrams at the showcase profile, 9 at the standard profile for dense layouts) — see the validation report for details and limitations. Thumbnails are Archify's own captures.</p>
+    <p class="note">Diagrams open in a new tab; close it to return here. Validation badges reflect Archify's automated gates (5 diagrams at the showcase profile, 10 at the standard profile for dense layouts) — see the validation report for details and limitations. Thumbnails are Archify's own captures.</p>
   </section>
 </main>
 <footer class="wrap foot">Proposed architecture under development · GEI Consultants · Diagrams authored with Archify 3.3.4</footer>

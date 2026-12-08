@@ -61,6 +61,36 @@
       "description": "Maintenance conventions for Claude Code sessions."
     }
   ],
+  "compactBook": {
+    "sectionTitle": "Reference material",
+    "title": "CSKT-Montana Water Compact booklet",
+    "description": "The CSKT Natural Resources Department booklet of the ratified CSKT-Montana Water Compact and selected water management appendices (MEFs, TIFs and minimum reservoir pool elevations, River Diversion Allowances, wet/normal/dry year determination). FIIP and CSKT use it to perform calculations and check MEFs and RDAs.",
+    "notice": "Compiled and distributed by CSKT; unedited from the Montana Code Annotated (85-20-1901 et seq.), which is the official version, current as of 2024. This is a proof copy received during the project. Text was read from a partly scanned PDF: running text is reliable, but tables can be misread and some appendix pages (including most River Diversion Allowance tables) have no text at all. Use View original page for any value. Not a statement of DST requirements.",
+    "readerBlurb": "Read and search the whole booklet in the browser: outline by article and appendix, phrase search with highlighting, and a link from every page to the original PDF page.",
+    "pdfBlurb": "The booklet as received (PROOF copy), for the scanned tables and maps the reader cannot show as text.",
+    "pdf": "reference/compact-bluebook/CSKT-Montana-Water-Compact-booklet.pdf",
+    "pages": "reference/compact-bluebook/pages.json",
+    "outline": [
+      { "title": "Cover, index and disclaimer", "page": 1 },
+      { "title": "Article I — Recitals", "page": 5 },
+      { "title": "Article II — Definitions", "page": 6 },
+      { "title": "Article III — Water Rights of the Tribes", "page": 12 },
+      { "title": "Article IV — Implementation of Compact", "page": 24 },
+      { "title": "Article V — Disclaimers and Reservation of Rights", "page": 40 },
+      { "title": "Article VI — Contributions to Settlement", "page": 43 },
+      { "title": "Article VII — Finality", "page": 44 },
+      { "title": "Article VIII — Legislation/Defense of Compact", "page": 48 },
+      { "title": "Appendix 3.1 — MEFs, TIFs, Minimum Reservoir Pool Elevations", "page": 49 },
+      { "title": "Appendix 3.2 — River Diversion Allowances (scanned)", "page": 58 },
+      { "title": "Appendix 3.3 — Historic Farm Deliveries", "page": 66 },
+      { "title": "Appendix 3.4 — Implementation Schedule", "page": 68 },
+      { "title": "Appendix 3.5 — Adaptive Management & CITT", "page": 76 },
+      { "title": "Appendix 3.6 — Rehabilitation and Betterment", "page": 85 },
+      { "title": "Appendix 3.7 — Determination of Wet, Normal, and Dry Years", "page": 93 },
+      { "title": "Appendix 13 — Interim Instream Flows & Reservoir Pool Elevation", "page": 103 },
+      { "title": "Appendix 14 — Interim Instream Flow Protocols (scanned)", "page": 105 }
+    ]
+  },
   "fieldNotes": {
     "title": "Field-trip notes",
     "description": "Notes taken on the FIIP field trip, 2026-12-01 to 2026-12-03, used to build these diagrams. The processed notes merge the note-takers' raw notes and meeting reports; the raw notes are kept unedited; images carry GPS data read from their EXIF metadata. These record what was heard and seen, not confirmed requirements: see architecture-reference.md for established requirements.",
@@ -786,15 +816,15 @@
       "number": "15",
       "title": "Phased Delivery Roadmap",
       "category": "Security and Deployment",
-      "description": "Proposed region-by-region delivery: Phase 1 proposal, then Mission South, Mission North, Jocko and Little Bitterroot, each split into development and maintenance and targeted production ready by April 15.",
+      "description": "Proposed Gantt-style delivery roadmap: budget phases for Mission South, Mission North, Jocko and Little Bitterroot, each funding development of its region plus ongoing maintenance of delivered regions, with April 15 production-ready targets.",
       "audience": "FIIP, BIA and DST project stakeholders",
-      "archifyType": "workflow",
+      "archifyType": "waterfall",
       "source": "diagrams/15-phased-delivery/phased-delivery-roadmap.json",
       "html": "diagrams/15-phased-delivery/phased-delivery-roadmap.html",
       "thumbnail": "assets/thumbnails/15-phased-delivery.png",
       "validation": {
-        "declaredProfile": "showcase",
-        "status": "pass-showcase",
+        "declaredProfile": "standard",
+        "status": "pass-standard",
         "gates": {
           "validate": "pass",
           "deliver": "pass",
@@ -802,11 +832,12 @@
           "browser-check": "pass"
         },
         "showcase": {
-          "status": "pass"
+          "status": "not-tried",
+          "note": "waterfall Gantt not run at showcase"
         },
         "visualCheck": {
           "automated": "pass",
-          "perceptualReview": "partial (1440x900 dark and 2048x1320 light looked at)"
+          "perceptualReview": "partial (2048x1320 light looked at)"
         },
         "receipt": "validation/receipts/15/phased-delivery-roadmap.finalize-summary.json",
         "captures": "validation/captures/15"

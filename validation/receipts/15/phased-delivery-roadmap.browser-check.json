@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "89d5ebbc-1bdc-42f6-ad61-b4ee61b95b89",
+  "deliveryReceiptId": "85658f6c-1b69-4cff-86db-5f31eee3147e",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\15-phased-delivery\\phased-delivery-roadmap.html",
-    "sha256": "19af5dac924f2202286ddd2a20d86e19e2c6f70419721e4f44a4e04654670f30",
-    "bytes": 958581
+    "sha256": "64208863a179cb038f22b3852396b936c27b713cdff789a61dd2663a0361dbda",
+    "bytes": 968487
   },
   "state": {
     "detail": "read",
@@ -39,82 +39,27 @@
         "overflowDisposition": "contained",
         "readerLayout": "adaptive",
         "readerOverflow": null,
-        "readerFit": null,
+        "readerFit": "width-first",
         "ok": true,
-        "readerWidth": 1333,
-        "diagramWidth": 1303,
+        "readerWidth": 1376,
+        "diagramWidth": 1346,
         "pageComposition": {
           "bodyPaddingPx": 12,
-          "headerPx": 78,
+          "headerPx": 99,
           "diagramChromePx": 78,
-          "svgPx": 721,
+          "svgPx": 549,
           "cardsPx": 0,
-          "viewBoxHeight": 616
+          "viewBoxHeight": 583
         },
-        "viewBoxWidth": 1114,
-        "workflowLanes": [
-          {
-            "frameId": "lane-0",
-            "heightPx": 124,
-            "nodeCount": 1,
-            "nodeIds": [
-              "prop"
-            ],
-            "nodeSpanPx": 61,
-            "spaceAboveNodesPx": 49,
-            "spaceBelowNodesPx": 14
-          },
-          {
-            "frameId": "lane-1",
-            "heightPx": 124,
-            "nodeCount": 4,
-            "nodeIds": [
-              "d_ms",
-              "d_mn",
-              "d_jo",
-              "d_lb"
-            ],
-            "nodeSpanPx": 61,
-            "spaceAboveNodesPx": 49,
-            "spaceBelowNodesPx": 14
-          },
-          {
-            "frameId": "lane-2",
-            "heightPx": 124,
-            "nodeCount": 4,
-            "nodeIds": [
-              "r_ms",
-              "r_mn",
-              "r_jo",
-              "r_lb"
-            ],
-            "nodeSpanPx": 80,
-            "spaceAboveNodesPx": 40,
-            "spaceBelowNodesPx": 5
-          },
-          {
-            "frameId": "lane-3",
-            "heightPx": 124,
-            "nodeCount": 4,
-            "nodeIds": [
-              "m_ms",
-              "m_mn",
-              "m_jo",
-              "m_lb"
-            ],
-            "nodeSpanPx": 61,
-            "spaceAboveNodesPx": 49,
-            "spaceBelowNodesPx": 14
-          }
-        ],
-        "minimumProjectedNodeTextPx": 7.8,
-        "minimumProjectedNonEdgeTextPx": 7.8,
-        "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "portfolio + field trip",
-        "minimumProjectedNodeTextDetail": "context",
+        "viewBoxWidth": 1429,
+        "minimumProjectedNodeTextPx": 11.773967809657103,
+        "minimumProjectedNonEdgeTextPx": 11.773967809657103,
+        "minimumProjectedEdgeTextPx": null,
+        "minimumProjectedNodeText": "Phase 1: Proposal (budget period)",
+        "minimumProjectedNodeTextDetail": "primary",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
-          "id": "prop"
+          "id": "p1"
         },
         "minimumRequiredNodeTextPx": 6,
         "readabilityOk": true,
@@ -144,82 +89,27 @@
         "overflowDisposition": "contained",
         "readerLayout": "adaptive",
         "readerOverflow": null,
-        "readerFit": null,
+        "readerFit": "width-first",
         "ok": true,
-        "readerWidth": 1394,
-        "diagramWidth": 1364,
+        "readerWidth": 1536,
+        "diagramWidth": 1506,
         "pageComposition": {
           "bodyPaddingPx": 64,
-          "headerPx": 86,
+          "headerPx": 107,
           "diagramChromePx": 84,
-          "svgPx": 754,
+          "svgPx": 614,
           "cardsPx": 0,
-          "viewBoxHeight": 616
+          "viewBoxHeight": 583
         },
-        "viewBoxWidth": 1114,
-        "workflowLanes": [
-          {
-            "frameId": "lane-0",
-            "heightPx": 130,
-            "nodeCount": 1,
-            "nodeIds": [
-              "prop"
-            ],
-            "nodeSpanPx": 64,
-            "spaceAboveNodesPx": 51,
-            "spaceBelowNodesPx": 15
-          },
-          {
-            "frameId": "lane-1",
-            "heightPx": 130,
-            "nodeCount": 4,
-            "nodeIds": [
-              "d_ms",
-              "d_mn",
-              "d_jo",
-              "d_lb"
-            ],
-            "nodeSpanPx": 64,
-            "spaceAboveNodesPx": 51,
-            "spaceBelowNodesPx": 15
-          },
-          {
-            "frameId": "lane-2",
-            "heightPx": 130,
-            "nodeCount": 4,
-            "nodeIds": [
-              "r_ms",
-              "r_mn",
-              "r_jo",
-              "r_lb"
-            ],
-            "nodeSpanPx": 83,
-            "spaceAboveNodesPx": 42,
-            "spaceBelowNodesPx": 5
-          },
-          {
-            "frameId": "lane-3",
-            "heightPx": 130,
-            "nodeCount": 4,
-            "nodeIds": [
-              "m_ms",
-              "m_mn",
-              "m_jo",
-              "m_lb"
-            ],
-            "nodeSpanPx": 64,
-            "spaceAboveNodesPx": 51,
-            "spaceBelowNodesPx": 15
-          }
-        ],
-        "minimumProjectedNodeTextPx": 7.8,
-        "minimumProjectedNonEdgeTextPx": 7.8,
-        "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "portfolio + field trip",
-        "minimumProjectedNodeTextDetail": "context",
+        "viewBoxWidth": 1429,
+        "minimumProjectedNodeTextPx": 12.5,
+        "minimumProjectedNonEdgeTextPx": 12.5,
+        "minimumProjectedEdgeTextPx": null,
+        "minimumProjectedNodeText": "Phase 1: Proposal (budget period)",
+        "minimumProjectedNodeTextDetail": "primary",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
-          "id": "prop"
+          "id": "p1"
         },
         "minimumRequiredNodeTextPx": 6,
         "readabilityOk": true,
@@ -249,82 +139,27 @@
         "overflowDisposition": "contained",
         "readerLayout": "adaptive",
         "readerOverflow": null,
-        "readerFit": null,
+        "readerFit": "width-first",
         "ok": true,
-        "readerWidth": 1539,
-        "diagramWidth": 1509,
+        "readerWidth": 1856,
+        "diagramWidth": 1826,
         "pageComposition": {
           "bodyPaddingPx": 64,
-          "headerPx": 86,
+          "headerPx": 107,
           "diagramChromePx": 84,
-          "svgPx": 834,
+          "svgPx": 745,
           "cardsPx": 0,
-          "viewBoxHeight": 616
+          "viewBoxHeight": 583
         },
-        "viewBoxWidth": 1114,
-        "workflowLanes": [
-          {
-            "frameId": "lane-0",
-            "heightPx": 144,
-            "nodeCount": 1,
-            "nodeIds": [
-              "prop"
-            ],
-            "nodeSpanPx": 70,
-            "spaceAboveNodesPx": 57,
-            "spaceBelowNodesPx": 16
-          },
-          {
-            "frameId": "lane-1",
-            "heightPx": 144,
-            "nodeCount": 4,
-            "nodeIds": [
-              "d_ms",
-              "d_mn",
-              "d_jo",
-              "d_lb"
-            ],
-            "nodeSpanPx": 70,
-            "spaceAboveNodesPx": 57,
-            "spaceBelowNodesPx": 16
-          },
-          {
-            "frameId": "lane-2",
-            "heightPx": 144,
-            "nodeCount": 4,
-            "nodeIds": [
-              "r_ms",
-              "r_mn",
-              "r_jo",
-              "r_lb"
-            ],
-            "nodeSpanPx": 92,
-            "spaceAboveNodesPx": 46,
-            "spaceBelowNodesPx": 5
-          },
-          {
-            "frameId": "lane-3",
-            "heightPx": 144,
-            "nodeCount": 4,
-            "nodeIds": [
-              "m_ms",
-              "m_mn",
-              "m_jo",
-              "m_lb"
-            ],
-            "nodeSpanPx": 70,
-            "spaceAboveNodesPx": 57,
-            "spaceBelowNodesPx": 16
-          }
-        ],
-        "minimumProjectedNodeTextPx": 7.8,
-        "minimumProjectedNonEdgeTextPx": 7.8,
-        "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "portfolio + field trip",
-        "minimumProjectedNodeTextDetail": "context",
+        "viewBoxWidth": 1429,
+        "minimumProjectedNodeTextPx": 12.5,
+        "minimumProjectedNonEdgeTextPx": 12.5,
+        "minimumProjectedEdgeTextPx": null,
+        "minimumProjectedNodeText": "Phase 1: Proposal (budget period)",
+        "minimumProjectedNodeTextDetail": "primary",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
-          "id": "prop"
+          "id": "p1"
         },
         "minimumRequiredNodeTextPx": 6,
         "readabilityOk": true,
@@ -354,82 +189,27 @@
         "overflowDisposition": "contained",
         "readerLayout": "adaptive",
         "readerOverflow": null,
-        "readerFit": null,
+        "readerFit": "width-first",
         "ok": true,
         "readerWidth": 1920,
         "diagramWidth": 1870,
         "pageComposition": {
           "bodyPaddingPx": 64,
-          "headerPx": 94,
+          "headerPx": 115,
           "diagramChromePx": 94,
-          "svgPx": 1034,
+          "svgPx": 763,
           "cardsPx": 0,
-          "viewBoxHeight": 616
+          "viewBoxHeight": 583
         },
-        "viewBoxWidth": 1114,
-        "workflowLanes": [
-          {
-            "frameId": "lane-0",
-            "heightPx": 178,
-            "nodeCount": 1,
-            "nodeIds": [
-              "prop"
-            ],
-            "nodeSpanPx": 87,
-            "spaceAboveNodesPx": 71,
-            "spaceBelowNodesPx": 20
-          },
-          {
-            "frameId": "lane-1",
-            "heightPx": 178,
-            "nodeCount": 4,
-            "nodeIds": [
-              "d_ms",
-              "d_mn",
-              "d_jo",
-              "d_lb"
-            ],
-            "nodeSpanPx": 87,
-            "spaceAboveNodesPx": 71,
-            "spaceBelowNodesPx": 20
-          },
-          {
-            "frameId": "lane-2",
-            "heightPx": 178,
-            "nodeCount": 4,
-            "nodeIds": [
-              "r_ms",
-              "r_mn",
-              "r_jo",
-              "r_lb"
-            ],
-            "nodeSpanPx": 114,
-            "spaceAboveNodesPx": 57,
-            "spaceBelowNodesPx": 7
-          },
-          {
-            "frameId": "lane-3",
-            "heightPx": 178,
-            "nodeCount": 4,
-            "nodeIds": [
-              "m_ms",
-              "m_mn",
-              "m_jo",
-              "m_lb"
-            ],
-            "nodeSpanPx": 87,
-            "spaceAboveNodesPx": 71,
-            "spaceBelowNodesPx": 20
-          }
-        ],
-        "minimumProjectedNodeTextPx": 7.8,
-        "minimumProjectedNonEdgeTextPx": 7.8,
-        "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "portfolio + field trip",
-        "minimumProjectedNodeTextDetail": "context",
+        "viewBoxWidth": 1429,
+        "minimumProjectedNodeTextPx": 12.5,
+        "minimumProjectedNonEdgeTextPx": 12.5,
+        "minimumProjectedEdgeTextPx": null,
+        "minimumProjectedNodeText": "Phase 1: Proposal (budget period)",
+        "minimumProjectedNodeTextDetail": "primary",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
-          "id": "prop"
+          "id": "p1"
         },
         "minimumRequiredNodeTextPx": 6,
         "readabilityOk": true,
@@ -512,82 +292,27 @@
         "overflowDisposition": "contained",
         "readerLayout": "adaptive",
         "readerOverflow": null,
-        "readerFit": null,
+        "readerFit": "width-first",
         "ok": true,
-        "readerWidth": 1333,
-        "diagramWidth": 1303,
+        "readerWidth": 1376,
+        "diagramWidth": 1346,
         "pageComposition": {
           "bodyPaddingPx": 12,
-          "headerPx": 78,
+          "headerPx": 99,
           "diagramChromePx": 78,
-          "svgPx": 721,
+          "svgPx": 549,
           "cardsPx": 0,
-          "viewBoxHeight": 616
+          "viewBoxHeight": 583
         },
-        "viewBoxWidth": 1114,
-        "workflowLanes": [
-          {
-            "frameId": "lane-0",
-            "heightPx": 124,
-            "nodeCount": 1,
-            "nodeIds": [
-              "prop"
-            ],
-            "nodeSpanPx": 61,
-            "spaceAboveNodesPx": 49,
-            "spaceBelowNodesPx": 14
-          },
-          {
-            "frameId": "lane-1",
-            "heightPx": 124,
-            "nodeCount": 4,
-            "nodeIds": [
-              "d_ms",
-              "d_mn",
-              "d_jo",
-              "d_lb"
-            ],
-            "nodeSpanPx": 61,
-            "spaceAboveNodesPx": 49,
-            "spaceBelowNodesPx": 14
-          },
-          {
-            "frameId": "lane-2",
-            "heightPx": 124,
-            "nodeCount": 4,
-            "nodeIds": [
-              "r_ms",
-              "r_mn",
-              "r_jo",
-              "r_lb"
-            ],
-            "nodeSpanPx": 80,
-            "spaceAboveNodesPx": 40,
-            "spaceBelowNodesPx": 5
-          },
-          {
-            "frameId": "lane-3",
-            "heightPx": 124,
-            "nodeCount": 4,
-            "nodeIds": [
-              "m_ms",
-              "m_mn",
-              "m_jo",
-              "m_lb"
-            ],
-            "nodeSpanPx": 61,
-            "spaceAboveNodesPx": 49,
-            "spaceBelowNodesPx": 14
-          }
-        ],
-        "minimumProjectedNodeTextPx": 7.8,
-        "minimumProjectedNonEdgeTextPx": 7.8,
-        "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "portfolio + field trip",
-        "minimumProjectedNodeTextDetail": "context",
+        "viewBoxWidth": 1429,
+        "minimumProjectedNodeTextPx": 11.773967809657103,
+        "minimumProjectedNonEdgeTextPx": 11.773967809657103,
+        "minimumProjectedEdgeTextPx": null,
+        "minimumProjectedNodeText": "Phase 1: Proposal (budget period)",
+        "minimumProjectedNodeTextDetail": "primary",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
-          "id": "prop"
+          "id": "p1"
         },
         "minimumRequiredNodeTextPx": 6,
         "readabilityOk": true,
@@ -617,82 +342,27 @@
         "overflowDisposition": "contained",
         "readerLayout": "adaptive",
         "readerOverflow": null,
-        "readerFit": null,
+        "readerFit": "width-first",
         "ok": true,
-        "readerWidth": 1394,
-        "diagramWidth": 1364,
+        "readerWidth": 1536,
+        "diagramWidth": 1506,
         "pageComposition": {
           "bodyPaddingPx": 64,
-          "headerPx": 86,
+          "headerPx": 107,
           "diagramChromePx": 84,
-          "svgPx": 754,
+          "svgPx": 614,
           "cardsPx": 0,
-          "viewBoxHeight": 616
+          "viewBoxHeight": 583
         },
-        "viewBoxWidth": 1114,
-        "workflowLanes": [
-          {
-            "frameId": "lane-0",
-            "heightPx": 130,
-            "nodeCount": 1,
-            "nodeIds": [
-              "prop"
-            ],
-            "nodeSpanPx": 64,
-            "spaceAboveNodesPx": 51,
-            "spaceBelowNodesPx": 15
-          },
-          {
-            "frameId": "lane-1",
-            "heightPx": 130,
-            "nodeCount": 4,
-            "nodeIds": [
-              "d_ms",
-              "d_mn",
-              "d_jo",
-              "d_lb"
-            ],
-            "nodeSpanPx": 64,
-            "spaceAboveNodesPx": 51,
-            "spaceBelowNodesPx": 15
-          },
-          {
-            "frameId": "lane-2",
-            "heightPx": 130,
-            "nodeCount": 4,
-            "nodeIds": [
-              "r_ms",
-              "r_mn",
-              "r_jo",
-              "r_lb"
-            ],
-            "nodeSpanPx": 83,
-            "spaceAboveNodesPx": 42,
-            "spaceBelowNodesPx": 5
-          },
-          {
-            "frameId": "lane-3",
-            "heightPx": 130,
-            "nodeCount": 4,
-            "nodeIds": [
-              "m_ms",
-              "m_mn",
-              "m_jo",
-              "m_lb"
-            ],
-            "nodeSpanPx": 64,
-            "spaceAboveNodesPx": 51,
-            "spaceBelowNodesPx": 15
-          }
-        ],
-        "minimumProjectedNodeTextPx": 7.8,
-        "minimumProjectedNonEdgeTextPx": 7.8,
-        "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "portfolio + field trip",
-        "minimumProjectedNodeTextDetail": "context",
+        "viewBoxWidth": 1429,
+        "minimumProjectedNodeTextPx": 12.5,
+        "minimumProjectedNonEdgeTextPx": 12.5,
+        "minimumProjectedEdgeTextPx": null,
+        "minimumProjectedNodeText": "Phase 1: Proposal (budget period)",
+        "minimumProjectedNodeTextDetail": "primary",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
-          "id": "prop"
+          "id": "p1"
         },
         "minimumRequiredNodeTextPx": 6,
         "readabilityOk": true,
@@ -722,82 +392,27 @@
         "overflowDisposition": "contained",
         "readerLayout": "adaptive",
         "readerOverflow": null,
-        "readerFit": null,
+        "readerFit": "width-first",
         "ok": true,
-        "readerWidth": 1539,
-        "diagramWidth": 1509,
+        "readerWidth": 1856,
+        "diagramWidth": 1826,
         "pageComposition": {
           "bodyPaddingPx": 64,
-          "headerPx": 86,
+          "headerPx": 107,
           "diagramChromePx": 84,
-          "svgPx": 834,
+          "svgPx": 745,
           "cardsPx": 0,
-          "viewBoxHeight": 616
+          "viewBoxHeight": 583
         },
-        "viewBoxWidth": 1114,
-        "workflowLanes": [
-          {
-            "frameId": "lane-0",
-            "heightPx": 144,
-            "nodeCount": 1,
-            "nodeIds": [
-              "prop"
-            ],
-            "nodeSpanPx": 70,
-            "spaceAboveNodesPx": 57,
-            "spaceBelowNodesPx": 16
-          },
-          {
-            "frameId": "lane-1",
-            "heightPx": 144,
-            "nodeCount": 4,
-            "nodeIds": [
-              "d_ms",
-              "d_mn",
-              "d_jo",
-              "d_lb"
-            ],
-            "nodeSpanPx": 70,
-            "spaceAboveNodesPx": 57,
-            "spaceBelowNodesPx": 16
-          },
-          {
-            "frameId": "lane-2",
-            "heightPx": 144,
-            "nodeCount": 4,
-            "nodeIds": [
-              "r_ms",
-              "r_mn",
-              "r_jo",
-              "r_lb"
-            ],
-            "nodeSpanPx": 92,
-            "spaceAboveNodesPx": 46,
-            "spaceBelowNodesPx": 5
-          },
-          {
-            "frameId": "lane-3",
-            "heightPx": 144,
-            "nodeCount": 4,
-            "nodeIds": [
-              "m_ms",
-              "m_mn",
-              "m_jo",
-              "m_lb"
-            ],
-            "nodeSpanPx": 70,
-            "spaceAboveNodesPx": 57,
-            "spaceBelowNodesPx": 16
-          }
-        ],
-        "minimumProjectedNodeTextPx": 7.8,
-        "minimumProjectedNonEdgeTextPx": 7.8,
-        "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "portfolio + field trip",
-        "minimumProjectedNodeTextDetail": "context",
+        "viewBoxWidth": 1429,
+        "minimumProjectedNodeTextPx": 12.5,
+        "minimumProjectedNonEdgeTextPx": 12.5,
+        "minimumProjectedEdgeTextPx": null,
+        "minimumProjectedNodeText": "Phase 1: Proposal (budget period)",
+        "minimumProjectedNodeTextDetail": "primary",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
-          "id": "prop"
+          "id": "p1"
         },
         "minimumRequiredNodeTextPx": 6,
         "readabilityOk": true,
@@ -827,82 +442,27 @@
         "overflowDisposition": "contained",
         "readerLayout": "adaptive",
         "readerOverflow": null,
-        "readerFit": null,
+        "readerFit": "width-first",
         "ok": true,
         "readerWidth": 1920,
         "diagramWidth": 1870,
         "pageComposition": {
           "bodyPaddingPx": 64,
-          "headerPx": 94,
+          "headerPx": 115,
           "diagramChromePx": 94,
-          "svgPx": 1034,
+          "svgPx": 763,
           "cardsPx": 0,
-          "viewBoxHeight": 616
+          "viewBoxHeight": 583
         },
-        "viewBoxWidth": 1114,
-        "workflowLanes": [
-          {
-            "frameId": "lane-0",
-            "heightPx": 178,
-            "nodeCount": 1,
-            "nodeIds": [
-              "prop"
-            ],
-            "nodeSpanPx": 87,
-            "spaceAboveNodesPx": 71,
-            "spaceBelowNodesPx": 20
-          },
-          {
-            "frameId": "lane-1",
-            "heightPx": 178,
-            "nodeCount": 4,
-            "nodeIds": [
-              "d_ms",
-              "d_mn",
-              "d_jo",
-              "d_lb"
-            ],
-            "nodeSpanPx": 87,
-            "spaceAboveNodesPx": 71,
-            "spaceBelowNodesPx": 20
-          },
-          {
-            "frameId": "lane-2",
-            "heightPx": 178,
-            "nodeCount": 4,
-            "nodeIds": [
-              "r_ms",
-              "r_mn",
-              "r_jo",
-              "r_lb"
-            ],
-            "nodeSpanPx": 114,
-            "spaceAboveNodesPx": 57,
-            "spaceBelowNodesPx": 7
-          },
-          {
-            "frameId": "lane-3",
-            "heightPx": 178,
-            "nodeCount": 4,
-            "nodeIds": [
-              "m_ms",
-              "m_mn",
-              "m_jo",
-              "m_lb"
-            ],
-            "nodeSpanPx": 87,
-            "spaceAboveNodesPx": 71,
-            "spaceBelowNodesPx": 20
-          }
-        ],
-        "minimumProjectedNodeTextPx": 7.8,
-        "minimumProjectedNonEdgeTextPx": 7.8,
-        "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "portfolio + field trip",
-        "minimumProjectedNodeTextDetail": "context",
+        "viewBoxWidth": 1429,
+        "minimumProjectedNodeTextPx": 12.5,
+        "minimumProjectedNonEdgeTextPx": 12.5,
+        "minimumProjectedEdgeTextPx": null,
+        "minimumProjectedNodeText": "Phase 1: Proposal (budget period)",
+        "minimumProjectedNodeTextDetail": "primary",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
-          "id": "prop"
+          "id": "p1"
         },
         "minimumRequiredNodeTextPx": 6,
         "readabilityOk": true,
@@ -937,82 +497,27 @@
         "overflowDisposition": "contained",
         "readerLayout": "adaptive",
         "readerOverflow": null,
-        "readerFit": null,
+        "readerFit": "width-first",
         "ok": true,
-        "readerWidth": 1333,
-        "diagramWidth": 1303,
+        "readerWidth": 1376,
+        "diagramWidth": 1346,
         "pageComposition": {
           "bodyPaddingPx": 12,
-          "headerPx": 78,
+          "headerPx": 99,
           "diagramChromePx": 78,
-          "svgPx": 721,
+          "svgPx": 549,
           "cardsPx": 0,
-          "viewBoxHeight": 616
+          "viewBoxHeight": 583
         },
-        "viewBoxWidth": 1114,
-        "workflowLanes": [
-          {
-            "frameId": "lane-0",
-            "heightPx": 124,
-            "nodeCount": 1,
-            "nodeIds": [
-              "prop"
-            ],
-            "nodeSpanPx": 61,
-            "spaceAboveNodesPx": 49,
-            "spaceBelowNodesPx": 14
-          },
-          {
-            "frameId": "lane-1",
-            "heightPx": 124,
-            "nodeCount": 4,
-            "nodeIds": [
-              "d_ms",
-              "d_mn",
-              "d_jo",
-              "d_lb"
-            ],
-            "nodeSpanPx": 61,
-            "spaceAboveNodesPx": 49,
-            "spaceBelowNodesPx": 14
-          },
-          {
-            "frameId": "lane-2",
-            "heightPx": 124,
-            "nodeCount": 4,
-            "nodeIds": [
-              "r_ms",
-              "r_mn",
-              "r_jo",
-              "r_lb"
-            ],
-            "nodeSpanPx": 80,
-            "spaceAboveNodesPx": 40,
-            "spaceBelowNodesPx": 5
-          },
-          {
-            "frameId": "lane-3",
-            "heightPx": 124,
-            "nodeCount": 4,
-            "nodeIds": [
-              "m_ms",
-              "m_mn",
-              "m_jo",
-              "m_lb"
-            ],
-            "nodeSpanPx": 61,
-            "spaceAboveNodesPx": 49,
-            "spaceBelowNodesPx": 14
-          }
-        ],
-        "minimumProjectedNodeTextPx": 7.8,
-        "minimumProjectedNonEdgeTextPx": 7.8,
-        "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "portfolio + field trip",
-        "minimumProjectedNodeTextDetail": "context",
+        "viewBoxWidth": 1429,
+        "minimumProjectedNodeTextPx": 11.773967809657103,
+        "minimumProjectedNonEdgeTextPx": 11.773967809657103,
+        "minimumProjectedEdgeTextPx": null,
+        "minimumProjectedNodeText": "Phase 1: Proposal (budget period)",
+        "minimumProjectedNodeTextDetail": "primary",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
-          "id": "prop"
+          "id": "p1"
         },
         "minimumRequiredNodeTextPx": 6,
         "readabilityOk": true,
@@ -1042,82 +547,27 @@
         "overflowDisposition": "contained",
         "readerLayout": "adaptive",
         "readerOverflow": null,
-        "readerFit": null,
+        "readerFit": "width-first",
         "ok": true,
-        "readerWidth": 1394,
-        "diagramWidth": 1364,
+        "readerWidth": 1536,
+        "diagramWidth": 1506,
         "pageComposition": {
           "bodyPaddingPx": 64,
-          "headerPx": 86,
+          "headerPx": 107,
           "diagramChromePx": 84,
-          "svgPx": 754,
+          "svgPx": 614,
           "cardsPx": 0,
-          "viewBoxHeight": 616
+          "viewBoxHeight": 583
         },
-        "viewBoxWidth": 1114,
-        "workflowLanes": [
-          {
-            "frameId": "lane-0",
-            "heightPx": 130,
-            "nodeCount": 1,
-            "nodeIds": [
-              "prop"
-            ],
-            "nodeSpanPx": 64,
-            "spaceAboveNodesPx": 51,
-            "spaceBelowNodesPx": 15
-          },
-          {
-            "frameId": "lane-1",
-            "heightPx": 130,
-            "nodeCount": 4,
-            "nodeIds": [
-              "d_ms",
-              "d_mn",
-              "d_jo",
-              "d_lb"
-            ],
-            "nodeSpanPx": 64,
-            "spaceAboveNodesPx": 51,
-            "spaceBelowNodesPx": 15
-          },
-          {
-            "frameId": "lane-2",
-            "heightPx": 130,
-            "nodeCount": 4,
-            "nodeIds": [
-              "r_ms",
-              "r_mn",
-              "r_jo",
-              "r_lb"
-            ],
-            "nodeSpanPx": 83,
-            "spaceAboveNodesPx": 42,
-            "spaceBelowNodesPx": 5
-          },
-          {
-            "frameId": "lane-3",
-            "heightPx": 130,
-            "nodeCount": 4,
-            "nodeIds": [
-              "m_ms",
-              "m_mn",
-              "m_jo",
-              "m_lb"
-            ],
-            "nodeSpanPx": 64,
-            "spaceAboveNodesPx": 51,
-            "spaceBelowNodesPx": 15
-          }
-        ],
-        "minimumProjectedNodeTextPx": 7.8,
-        "minimumProjectedNonEdgeTextPx": 7.8,
-        "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "portfolio + field trip",
-        "minimumProjectedNodeTextDetail": "context",
+        "viewBoxWidth": 1429,
+        "minimumProjectedNodeTextPx": 12.5,
+        "minimumProjectedNonEdgeTextPx": 12.5,
+        "minimumProjectedEdgeTextPx": null,
+        "minimumProjectedNodeText": "Phase 1: Proposal (budget period)",
+        "minimumProjectedNodeTextDetail": "primary",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
-          "id": "prop"
+          "id": "p1"
         },
         "minimumRequiredNodeTextPx": 6,
         "readabilityOk": true,
@@ -1147,82 +597,27 @@
         "overflowDisposition": "contained",
         "readerLayout": "adaptive",
         "readerOverflow": null,
-        "readerFit": null,
+        "readerFit": "width-first",
         "ok": true,
-        "readerWidth": 1539,
-        "diagramWidth": 1509,
+        "readerWidth": 1856,
+        "diagramWidth": 1826,
         "pageComposition": {
           "bodyPaddingPx": 64,
-          "headerPx": 86,
+          "headerPx": 107,
           "diagramChromePx": 84,
-          "svgPx": 834,
+          "svgPx": 745,
           "cardsPx": 0,
-          "viewBoxHeight": 616
+          "viewBoxHeight": 583
         },
-        "viewBoxWidth": 1114,
-        "workflowLanes": [
-          {
-            "frameId": "lane-0",
-            "heightPx": 144,
-            "nodeCount": 1,
-            "nodeIds": [
-              "prop"
-            ],
-            "nodeSpanPx": 70,
-            "spaceAboveNodesPx": 57,
-            "spaceBelowNodesPx": 16
-          },
-          {
-            "frameId": "lane-1",
-            "heightPx": 144,
-            "nodeCount": 4,
-            "nodeIds": [
-              "d_ms",
-              "d_mn",
-              "d_jo",
-              "d_lb"
-            ],
-            "nodeSpanPx": 70,
-            "spaceAboveNodesPx": 57,
-            "spaceBelowNodesPx": 16
-          },
-          {
-            "frameId": "lane-2",
-            "heightPx": 144,
-            "nodeCount": 4,
-            "nodeIds": [
-              "r_ms",
-              "r_mn",
-              "r_jo",
-              "r_lb"
-            ],
-            "nodeSpanPx": 92,
-            "spaceAboveNodesPx": 46,
-            "spaceBelowNodesPx": 5
-          },
-          {
-            "frameId": "lane-3",
-            "heightPx": 144,
-            "nodeCount": 4,
-            "nodeIds": [
-              "m_ms",
-              "m_mn",
-              "m_jo",
-              "m_lb"
-            ],
-            "nodeSpanPx": 70,
-            "spaceAboveNodesPx": 57,
-            "spaceBelowNodesPx": 16
-          }
-        ],
-        "minimumProjectedNodeTextPx": 7.8,
-        "minimumProjectedNonEdgeTextPx": 7.8,
-        "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "portfolio + field trip",
-        "minimumProjectedNodeTextDetail": "context",
+        "viewBoxWidth": 1429,
+        "minimumProjectedNodeTextPx": 12.5,
+        "minimumProjectedNonEdgeTextPx": 12.5,
+        "minimumProjectedEdgeTextPx": null,
+        "minimumProjectedNodeText": "Phase 1: Proposal (budget period)",
+        "minimumProjectedNodeTextDetail": "primary",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
-          "id": "prop"
+          "id": "p1"
         },
         "minimumRequiredNodeTextPx": 6,
         "readabilityOk": true,
@@ -1252,82 +647,27 @@
         "overflowDisposition": "contained",
         "readerLayout": "adaptive",
         "readerOverflow": null,
-        "readerFit": null,
+        "readerFit": "width-first",
         "ok": true,
         "readerWidth": 1920,
         "diagramWidth": 1870,
         "pageComposition": {
           "bodyPaddingPx": 64,
-          "headerPx": 94,
+          "headerPx": 115,
           "diagramChromePx": 94,
-          "svgPx": 1034,
+          "svgPx": 763,
           "cardsPx": 0,
-          "viewBoxHeight": 616
+          "viewBoxHeight": 583
         },
-        "viewBoxWidth": 1114,
-        "workflowLanes": [
-          {
-            "frameId": "lane-0",
-            "heightPx": 178,
-            "nodeCount": 1,
-            "nodeIds": [
-              "prop"
-            ],
-            "nodeSpanPx": 87,
-            "spaceAboveNodesPx": 71,
-            "spaceBelowNodesPx": 20
-          },
-          {
-            "frameId": "lane-1",
-            "heightPx": 178,
-            "nodeCount": 4,
-            "nodeIds": [
-              "d_ms",
-              "d_mn",
-              "d_jo",
-              "d_lb"
-            ],
-            "nodeSpanPx": 87,
-            "spaceAboveNodesPx": 71,
-            "spaceBelowNodesPx": 20
-          },
-          {
-            "frameId": "lane-2",
-            "heightPx": 178,
-            "nodeCount": 4,
-            "nodeIds": [
-              "r_ms",
-              "r_mn",
-              "r_jo",
-              "r_lb"
-            ],
-            "nodeSpanPx": 114,
-            "spaceAboveNodesPx": 57,
-            "spaceBelowNodesPx": 7
-          },
-          {
-            "frameId": "lane-3",
-            "heightPx": 178,
-            "nodeCount": 4,
-            "nodeIds": [
-              "m_ms",
-              "m_mn",
-              "m_jo",
-              "m_lb"
-            ],
-            "nodeSpanPx": 87,
-            "spaceAboveNodesPx": 71,
-            "spaceBelowNodesPx": 20
-          }
-        ],
-        "minimumProjectedNodeTextPx": 7.8,
-        "minimumProjectedNonEdgeTextPx": 7.8,
-        "minimumProjectedEdgeTextPx": 8,
-        "minimumProjectedNodeText": "portfolio + field trip",
-        "minimumProjectedNodeTextDetail": "context",
+        "viewBoxWidth": 1429,
+        "minimumProjectedNodeTextPx": 12.5,
+        "minimumProjectedNonEdgeTextPx": 12.5,
+        "minimumProjectedEdgeTextPx": null,
+        "minimumProjectedNodeText": "Phase 1: Proposal (budget period)",
+        "minimumProjectedNodeTextDetail": "primary",
         "minimumProjectedNodeTextOwner": {
           "kind": "node",
-          "id": "prop"
+          "id": "p1"
         },
         "minimumRequiredNodeTextPx": 6,
         "readabilityOk": true,

@@ -42,7 +42,7 @@ Then browse to `http://localhost:8080/`. Any static web server works.
 | 12 | Development-to-Production Workflow | workflow | GEI developers, project management, BIA IT |
 | 13 | Test and Production Deployment Architecture | architecture | GEI developers, BIA IT |
 | 14 | Feature Capability Map | tree | FIIP, CSKT, BIA and DST project stakeholders |
-| 15 | Phased Delivery Roadmap | workflow | FIIP, BIA and DST project stakeholders |
+| 15 | Phased Delivery Roadmap | waterfall (Gantt-style) | FIIP, BIA and DST project stakeholders |
 
 Categories: *System Architecture* (boundaries and structure), *Data Integration* (how external data becomes calculation input), *Operational Workflows* (the daily decision, its record, and field implementation), *Security and Deployment* (identity, ownership, hosting, release path).
 
@@ -56,6 +56,7 @@ feature-inventory.md        Proposed DST feature inventory: catalog, user storie
 prioritization-worksheet.md Printable worksheet for stakeholders to prioritize the 22 features first heard on the field trip
 field-notes/                Field-trip notes behind the diagrams: processed-field-notes.md (merged), raw/ (unedited notes and handwritten PDF),
                             images/ + images-index.md (field photos, thumbnails, EXIF GPS where present), reference/ (capacity tables received); listed in the manifest `fieldNotes`
+reference/compact-bluebook/ CSKT-Montana Water Compact booklet (original PDF as received, pages.json = per-page extracted text); drives docs/compact-bluebook.html
 portfolio-manifest.json     Authoritative diagram inventory and navigation metadata
 CLAUDE.md                   Maintenance instructions for Claude Code sessions
 .claude/skills/             Project skills for Claude Code: dst-diagram-change, architecture-invariants-audit (with check-structure.mjs),
@@ -66,6 +67,8 @@ assets/thumbnails/          Previews (copied from Archify's own captures)
 docs/                       Generated HTML renderings of the Markdown docs and diagram READMEs (themed, with contents list)
 scripts/generate-portfolio.mjs   Generates index.html and docs/, syncs thumbnails, verifies links
 scripts/render-markdown.mjs      Dependency-free Markdown renderer used for docs/
+scripts/compact-reader.mjs       Builds the searchable booklet reader page (docs/compact-bluebook.html)
+scripts/extract-compact.mjs      Re-extracts reference/compact-bluebook/pages.json from the PDF (needs poppler's pdftotext); not run by the generator
 diagrams/NN-slug/           <stem>.json (editable Archify source), <stem>.html (generated, interactive),
                             <stem>.delivery.json (Archify delivery receipt), README.md (notes)
 validation/validation-report.md  Results and known limitations
@@ -91,7 +94,7 @@ Validate a diagram definition:
 node $A validate architecture diagrams/01-system-context/system-context.json --quality showcase
 ```
 
-Regenerate, check and browser-check one diagram (type is `architecture`, `workflow`, `sequence`, `dataflow` or `lifecycle`; quality is the profile recorded in `meta.quality_profile` and the manifest):
+Regenerate, check and browser-check one diagram (type is `architecture`, `workflow`, `sequence`, `dataflow`, `lifecycle` or `waterfall`; quality is the profile recorded in `meta.quality_profile` and the manifest):
 
 ```powershell
 node $A finalize architecture diagrams/01-system-context/system-context.json diagrams/01-system-context/system-context.html --quality showcase --out-dir validation/receipts/01
@@ -133,7 +136,7 @@ Live site: https://adamkorynta.github.io/fiip-dst-field-notes-planning/ (repo `a
 
 Deployment is automatic: every push to `main` runs `.github/workflows/pages.yml`, which
 1. runs `node scripts/generate-portfolio.mjs --check` (fails on broken links or stale generated pages),
-2. stages `index.html`, `assets/`, `docs/`, `diagrams/`, `field-notes/`, the root `*.md` files and `validation/validation-report.md` into `_site/` (raw `validation/captures` and `receipts` are not published),
+2. stages `index.html`, `assets/`, `docs/`, `diagrams/`, `field-notes/`, `reference/`, the root `*.md` files and `validation/validation-report.md` into `_site/` (raw `validation/captures` and `receipts` are not published),
 3. deploys `_site/` to Pages.
 
 To redeploy after an update:
@@ -151,6 +154,10 @@ gh run watch -R adamkorynta/fiip-dst-field-notes-planning       # follow a run i
 gh run view --log-failed -R adamkorynta/fiip-dst-field-notes-planning   # why a run failed
 ```
 Then open the live site and hard-refresh (Pages can cache for a few minutes). A failed `--check` step means regenerate locally and commit the result. If a new top-level file or folder is linked from the landing page, add it to the "Stage site" step in the workflow or it will 404 online. The repo is public, so everything staged (including `field-notes/`) is public.
+
+## Compact booklet reader
+
+The CSKT-Montana Water Compact booklet (the "blue book" FIIP and CSKT use to check MEFs, RDAs and related calculations) is published as a reference, not as architecture. The landing page links to `docs/compact-bluebook.html`, a generated, searchable reader (outline, phrase search with highlighting, per-page link to the original PDF page), and to the PDF itself. The PDF is partly scanned: running text extracts well, table pages can misread numbers, and some pages (most Appendix 3.2 River Diversion Allowance tables, Appendix 14) have no text layer; the reader flags these and links to the original page. Settings live in `compactBook` in `portfolio-manifest.json` (including the outline's PDF page numbers). To refresh the text from a new PDF: replace the PDF, run `node scripts/extract-compact.mjs`, re-check the outline pages, then regenerate.
 
 ## Validation
 

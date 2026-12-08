@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "89d5ebbc-1bdc-42f6-ad61-b4ee61b95b89",
+  "receiptId": "85658f6c-1b69-4cff-86db-5f31eee3147e",
   "status": "current",
   "command": "deliver",
-  "type": "workflow",
+  "type": "waterfall",
   "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\15-phased-delivery\\phased-delivery-roadmap.json",
   "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\15-phased-delivery\\phased-delivery-roadmap.html",
   "specification": {
-    "sha256": "b3557f783ee2c8de69aa1e74f9f7fbfdc6c31571f903b685e59c3cbd8ef18bab",
-    "bytes": 8144
+    "sha256": "0f003a22ed6c82ea702408bcd9a457b09d85494bab796d13285492596a70dcd1",
+    "bytes": 7928
   },
   "artifact": {
-    "sha256": "19af5dac924f2202286ddd2a20d86e19e2c6f70419721e4f44a4e04654670f30",
-    "bytes": 958581
+    "sha256": "64208863a179cb038f22b3852396b936c27b713cdff789a61dd2663a0361dbda",
+    "bytes": 968487
   }
 }

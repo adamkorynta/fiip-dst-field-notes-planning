@@ -3,17 +3,17 @@
   "ok": true,
   "command": "finalize",
   "status": "pass",
-  "type": "workflow",
-  "quality": "showcase",
+  "type": "waterfall",
+  "quality": "standard",
   "specification": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\15-phased-delivery\\phased-delivery-roadmap.json",
-    "sha256": "b3557f783ee2c8de69aa1e74f9f7fbfdc6c31571f903b685e59c3cbd8ef18bab",
-    "bytes": 8144
+    "sha256": "0f003a22ed6c82ea702408bcd9a457b09d85494bab796d13285492596a70dcd1",
+    "bytes": 7928
   },
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\15-phased-delivery\\phased-delivery-roadmap.html",
-    "sha256": "19af5dac924f2202286ddd2a20d86e19e2c6f70419721e4f44a4e04654670f30",
-    "bytes": 958581
+    "sha256": "64208863a179cb038f22b3852396b936c27b713cdff789a61dd2663a0361dbda",
+    "bytes": 968487
   },
   "gates": {
     "validate": "pass",
@@ -46,7 +46,7 @@
     "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
   },
   "visualReview": "not-requested",
-  "durationMs": 7885,
+  "durationMs": 7728,
   "browserCheck": {
     "requested": true,
     "ran": true

@@ -166,7 +166,7 @@ All proposed unless noted. Diagram 10.
 - **Production operates independently of GEI test infrastructure** (C-14).
 - **Software release artifacts are promoted into production**; test operational records are not copied automatically (C-14).
 - Long-term DST application maintenance is **TBD** (D-24).
-- **Phased delivery is proposed (P-18, diagram 15):** the DST is delivered region by region, each phase split into development and maintenance, with each added region targeted to be production ready by the start of its season (April 15). Phase dates, feature allocation and maintenance terms are open (D-31, D-32).
+- **Phased delivery is proposed (P-18, diagram 15):** the DST is delivered region by region. Phases are budget periods: each phase's budget covers development of its region plus maintenance of the regions already delivered. Maintenance is ongoing throughout the year, not a separate region-specific stage; only its budget is coupled to the region being developed. Each added region is targeted to be production ready by the start of its season (April 15). Phase dates, feature allocation and maintenance terms are open (D-31, D-32).
 
 ---
 
@@ -242,7 +242,7 @@ Semantic identifiers: node IDs in diagram 02 are the canonical set (for example 
 | P-15 | Location Mapping and Topology + Mappings also hold aliases for the same location: FIIP names are displayed, CSKT names stay available, and AQUARIUS and Water Ticketing names resolve to one canonical location. Alias authority and maintenance: D-29. *(Field trip, sources C and D; proposed.)* |
 | P-16 | The Input Resolver and Data Views flag questionable or out-of-date inputs and recent overrides of a data point. Overrides are available for flows pulled from AQUARIUS, flows at ungaged points and operational (as opposed to design) capacities, all held in Manual + Overrides (C-08). Freshness rules: D-09; precedence and expiry: D-10. *(Field trip, source C; proposed.)* |
 | P-17 | The modeled network may extend up to Placid Creek (Upper and Lower Jocko Reservoirs and the Middle Fork and North Fork Jocko diversions feeding the Tabor Feeder) and include Crow Reservoir storage, Crow pump flows and Pablo, with Mission North reservoirs and MEF points (Mud Creek, Middle Crow, South Crow) shown with status. Scope and phasing: D-30. *(Field trip, source C; proposed.)* |
-| P-18 | Phased, region-by-region delivery: Phase 1 is the proposal (this portfolio and the field trip); Phase 2 delivers the DST supporting the Mission South region; Phase 3 adds Mission North; Phase 4 adds Jocko; Phase 5 adds Little Bitterroot. Each phase is split into development and maintenance. The target for each added region is production ready at the start of its season (April 15). Test and production stay separate (C-14) and BIA production hosting is still not approved (C-03, D-01). Phase dates, feature allocation and maintenance terms: D-31, D-32. *(GEI planning; proposed, not agreed with FIIP.)* |
+| P-18 | Phased, region-by-region delivery: Phase 1 is the proposal (this portfolio and the field trip); Phase 2 delivers the DST supporting the Mission South region; Phase 3 adds Mission North; Phase 4 adds Jocko; Phase 5 adds Little Bitterroot. Phases are budget periods: each phase's budget funds development of its region and maintenance of the regions already delivered. Maintenance is ongoing throughout the year and is not specific to a region; only its budget is coupled to the region being developed. The target for each added region is production ready at the start of its season (April 15). Test and production stay separate (C-14) and BIA production hosting is still not approved (C-03, D-01). Phase dates, feature allocation and maintenance terms: D-31, D-32. *(GEI planning; proposed, not agreed with FIIP.)* |
 
 ### 10.3 Unresolved decisions (do not invent answers)
 
@@ -303,7 +303,7 @@ See `portfolio-manifest.json` for the authoritative inventory (IDs, paths, audie
 | 12 | Development-to-Production Workflow | workflow | 8 |
 | 13 | Test and Production Deployment Architecture | architecture | 8 |
 | 14 | Feature Capability Map | tree | 4, 5 |
-| 15 | Phased Delivery Roadmap | workflow | 8, P-18 |
+| 15 | Phased Delivery Roadmap | waterfall (Gantt-style) | 8, P-18 |
 
 ## 12. Visual and naming conventions
 

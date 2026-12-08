@@ -31,7 +31,7 @@ jobs:
       - name: Stage site
         run: |
           mkdir _site
-          cp -r index.html assets docs diagrams field-notes _site/
+          cp -r index.html assets docs diagrams field-notes reference _site/
           cp *.md _site/
           mkdir _site/validation
           cp validation/validation-report.md _site/validation/

@@ -23,7 +23,8 @@ This repository holds the **proposed** FIIP Decision Support Tool (DST) architec
 | `diagrams/NN-slug/*.json` | Authoritative diagram definitions (Archify native) |
 | `diagrams/NN-slug/*.html` (+ `*.delivery.json`) | Generated artifacts; never the editable source |
 | `docs/decisions.html` (open decisions table) | **Generated** from manifest `decisions`, `decisionOwners` and each diagram's `unresolvedDecisions`; every decision needs a proposed responder in `decisionOwners` (the generator fails otherwise) |
-| `index.html`, `docs/**/*.html` | **Generated** by `scripts/generate-portfolio.mjs` (landing page from the manifest; themed HTML renderings of every Markdown doc and diagram README); do not hand-edit. Edit the `.md` and regenerate |
+| `index.html`, `docs/**/*.html` (including `docs/compact-bluebook.html`) | **Generated** by `scripts/generate-portfolio.mjs` (landing page from the manifest; themed HTML renderings of every Markdown doc and diagram README); do not hand-edit. Edit the `.md` and regenerate |
+| `reference/compact-bluebook/` | CSKT-Montana Water Compact booklet: original PDF as received (public repo, published) and `pages.json` (per-page text from `scripts/extract-compact.mjs`). Source for generated `docs/compact-bluebook.html` (`scripts/compact-reader.mjs`, settings in manifest `compactBook`). Reference material, **not** DST requirements; scanned tables are unreliable as text, so cite the original page. Never hand-edit `pages.json` text |
 | `README.md` | Human-facing documentation |
 | `validation/validation-report.md` | Validation results and known limitations |
 
