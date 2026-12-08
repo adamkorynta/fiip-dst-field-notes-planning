@@ -11,7 +11,7 @@ const kindOf = (text) => {
   return columnar >= 6 ? 1 : 0;
 };
 
-export function compactReaderHtml({ book, pages, manifest, pdfHref, indexHref, assetsHref }) {
+export function compactReaderHtml({ book, pages, manifest, pdfHref, indexHref, assetsHref, imgDir, imgPages = [], tablesHref }) {
   const data = pages.map((p) => [p.n, p.label, kindOf(p.text), p.text]);
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
   const outline = book.outline.map((o) => `<li><a href="#p${o.page}">${esc(o.title)}</a></li>`).join("");
@@ -58,6 +58,7 @@ export function compactReaderHtml({ book, pages, manifest, pdfHref, indexHref, a
 <script>
 (function(){
 var PDF=${JSON.stringify(pdfHref)};
+var IMG=${JSON.stringify(imgDir)};var IMGP=${JSON.stringify(imgPages)};var TBL=${JSON.stringify(tablesHref)};
 var P=JSON.parse(document.getElementById("rdata").textContent);
 var d=document.documentElement;
 document.getElementById("theme").addEventListener("click",function(){var n=(d.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark"?"light":"dark";d.dataset.theme=n;try{localStorage.setItem("fiip-theme",n)}catch(e){}});
@@ -83,8 +84,10 @@ function pageHtml(p,re){
   var head='<header><h2>Page '+n+'</h2>'+(label?'<span class="rd-lab">printed p. '+esc(label)+'</span>':'')+
     "<a class='btn' href='"+PDF+"#page="+n+"' target='_blank' rel='noopener'>View original page &#8599;</a></header>";
   var body;
-  if(kind===2)body='<p class="rd-note">No usable text on this page (scanned figure, map or table'+(text.trim()?'; only “'+esc(text.trim().slice(0,20))+'” was read':'')+'). Open the original page.</p>';
-  else if(kind===1)body='<p class="rd-note">Table page. Text read from a scan can misalign columns or misread numbers; check the original page before relying on any value.</p><pre>'+hl(text,re)+'</pre>';
+  var img=IMGP.indexOf(n)>=0?"<a href='"+PDF+"#page="+n+"' target='_blank' rel='noopener'><img class='rd-img' src='"+IMG+"/p"+("00"+n).slice(-3)+".jpg' alt='Scan of booklet page "+n+"'></a>":"";
+  var tl="<p class='rd-note'>Checked, structured versions of the Appendix tables are on the <a href='"+TBL+"'>lookup tables page</a> (transcribed, not yet verified).</p>";
+  if(kind===2)body='<p class="rd-note">No usable text on this page (scanned figure, map or table'+(text.trim()?'; only “'+esc(text.trim().slice(0,20))+'” was read':'')+').</p>'+img+(n>=49&&n<=103?tl:"");
+  else if(kind===1)body='<p class="rd-note">Table page: shown as the original scan. The text read from the scan is below it (used for search only) and can misalign columns or misread numbers.</p>'+img+tl+'<details class="rd-ocr"'+(re?' open':'')+'><summary>Text read from scan</summary><pre>'+hl(text,re)+'</pre></details>';
   else if(kind===3)body=toc(text,re,n);
   else body=reflow(text).map(function(x){return "<p>"+hl(x,re)+"</p>"}).join("");
   return '<section class="rd-page" id="p'+n+'" data-kind="'+kind+'">'+head+body+'</section>';

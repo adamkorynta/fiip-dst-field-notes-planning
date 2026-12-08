@@ -41,6 +41,7 @@
 <script>
 (function(){
 var PDF="../reference/compact-bluebook/CSKT-Montana-Water-Compact-booklet.pdf";
+var IMG="../reference/compact-bluebook/pages";var IMGP=[51,56,57,58,59,60,61,62,63,64,65,66,69,70,74,95,96,97,98,99,100,101,103,104,105,106,107,108];var TBL="compact-tables.html";
 var P=JSON.parse(document.getElementById("rdata").textContent);
 var d=document.documentElement;
 document.getElementById("theme").addEventListener("click",function(){var n=(d.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark"?"light":"dark";d.dataset.theme=n;try{localStorage.setItem("fiip-theme",n)}catch(e){}});
@@ -66,8 +67,10 @@ function pageHtml(p,re){
   var head='<header><h2>Page '+n+'</h2>'+(label?'<span class="rd-lab">printed p. '+esc(label)+'</span>':'')+
     "<a class='btn' href='"+PDF+"#page="+n+"' target='_blank' rel='noopener'>View original page &#8599;</a></header>";
   var body;
-  if(kind===2)body='<p class="rd-note">No usable text on this page (scanned figure, map or table'+(text.trim()?'; only “'+esc(text.trim().slice(0,20))+'” was read':'')+'). Open the original page.</p>';
-  else if(kind===1)body='<p class="rd-note">Table page. Text read from a scan can misalign columns or misread numbers; check the original page before relying on any value.</p><pre>'+hl(text,re)+'</pre>';
+  var img=IMGP.indexOf(n)>=0?"<a href='"+PDF+"#page="+n+"' target='_blank' rel='noopener'><img class='rd-img' src='"+IMG+"/p"+("00"+n).slice(-3)+".jpg' alt='Scan of booklet page "+n+"'></a>":"";
+  var tl="<p class='rd-note'>Checked, structured versions of the Appendix tables are on the <a href='"+TBL+"'>lookup tables page</a> (transcribed, not yet verified).</p>";
+  if(kind===2)body='<p class="rd-note">No usable text on this page (scanned figure, map or table'+(text.trim()?'; only “'+esc(text.trim().slice(0,20))+'” was read':'')+').</p>'+img+(n>=49&&n<=103?tl:"");
+  else if(kind===1)body='<p class="rd-note">Table page: shown as the original scan. The text read from the scan is below it (used for search only) and can misalign columns or misread numbers.</p>'+img+tl+'<details class="rd-ocr"'+(re?' open':'')+'><summary>Text read from scan</summary><pre>'+hl(text,re)+'</pre></details>';
   else if(kind===3)body=toc(text,re,n);
   else body=reflow(text).map(function(x){return "<p>"+hl(x,re)+"</p>"}).join("");
   return '<section class="rd-page" id="p'+n+'" data-kind="'+kind+'">'+head+body+'</section>';

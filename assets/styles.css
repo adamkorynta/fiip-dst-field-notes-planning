@@ -192,3 +192,8 @@ table.tbl tbody tr > td { background: transparent !important; } table.tbl tbody 
 .toc-row .dots { flex: 1 1 1rem; border-bottom: 1px dotted var(--line); transform: translateY(-.25em); min-width: 1rem; }
 .toc-row .pg { font-variant-numeric: tabular-nums; min-width: 2.2rem; text-align: right; }
 .toc-h { margin: 1.1rem 0 .3rem !important; font-weight: 600; }
+
+/* Reader: scanned table pages */
+.rd-img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border, #cbd5e1); border-radius: 4px; margin: .5rem 0; background: #fff; }
+.rd-ocr { margin-top: .5rem; }
+.rd-ocr summary { cursor: pointer; font-size: .85rem; opacity: .8; }

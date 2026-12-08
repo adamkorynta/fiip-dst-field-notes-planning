@@ -304,6 +304,9 @@ if (book) {
   outputs[READER_PAGE] = compactReaderHtml({
     book, pages, manifest,
     pdfHref: rel(READER_PAGE, book.pdf), indexHref: rel(READER_PAGE, "index.html"), assetsHref: rel(READER_PAGE, "assets"),
+    imgDir: rel(READER_PAGE, "reference/compact-bluebook/pages"),
+    imgPages: fs.existsSync(at("reference/compact-bluebook/pages")) ? fs.readdirSync(at("reference/compact-bluebook/pages")).map((f) => +(f.match(/^p(\d+)\.jpg$/) || [])[1]).filter(Boolean) : [],
+    tablesHref: path.posix.basename(TABLES_PAGE),
   });
 }
 
