@@ -185,3 +185,10 @@ tr.cls-wet td { background: color-mix(in srgb, var(--cyan) 14%, transparent); }
 tr.cls-dry td { background: color-mix(in srgb, var(--amber) 14%, transparent); }
 .tfilter input { width: min(30rem, 90vw); }
 table.tbl tbody tr > td { background: transparent !important; } table.tbl tbody tr:nth-child(even) > :is(td, th) { background: var(--panel-2) !important; }
+.rd-toc { max-width: 52rem; }
+.toc-row { display: flex; align-items: baseline; gap: .4rem; padding: .12rem 0; }
+.toc-row.indent { padding-left: 1.4rem; color: var(--muted); }
+.toc-row .t { flex: 0 1 auto; }
+.toc-row .dots { flex: 1 1 1rem; border-bottom: 1px dotted var(--line); transform: translateY(-.25em); min-width: 1rem; }
+.toc-row .pg { font-variant-numeric: tabular-nums; min-width: 2.2rem; text-align: right; }
+.toc-h { margin: 1.1rem 0 .3rem !important; font-weight: 600; }
