@@ -1,0 +1,724 @@
+{
+ "appendix": "3.2",
+ "title": "River Diversion Allowances",
+ "status": "transcribed-unverified",
+ "notes": [
+  "RDAs apply over the April 15 through September 15 period and may be extended to no later than October 15, unless an area's heading says it is not restricted (conveyance between reservoirs or sources of supply).",
+  "Wet, normal and dry year types: see Appendix 3.7 and Appendix 3.5.",
+  "Volumes are acre-feet (af), peak flows cubic feet per second (cfs). 'Administered' = irrigation headworks or pumping facilities where measurement and seasonal accounting occur; 'plus incremental inflow' adds small-stream and incidental inflows that are not directly administered.",
+  "Areas with no incremental inflows have no 'plus incremental inflow' value (null).",
+  "The per-area 'Location n' numbers are local to each area; they are not the numbers in the map point table."
+ ],
+ "areas": [
+  {
+   "id": "tabor-feeder-canal",
+   "name": "Tabor Feeder Canal RDA Administrative Area",
+   "region": "Jocko",
+   "pdfPage": 59,
+   "unit": {
+    "volume": "af",
+    "peakFlow": "cfs"
+   },
+   "rdaAdministeredAf": {
+    "wetYear": 18600,
+    "normalYear": 28200,
+    "dryYear": 20400
+   },
+   "rdaAdministeredPlusIncrementalInflowAf": {
+    "wetYear": 23870,
+    "normalYear": 33700,
+    "dryYear": 24700
+   },
+   "administeredLocations": [
+    {
+     "location": 1,
+     "name": "Tabor Feeder Canal at Middle Fork Jocko River",
+     "peakFlowCfs": 150
+    },
+    {
+     "location": 2,
+     "name": "Tabor Feeder Canal at North Fork Jocko River",
+     "peakFlowCfs": 420
+    },
+    {
+     "location": 3,
+     "name": "Tabor Feeder Canal below Twin Lakes",
+     "peakFlowCfs": 470
+    }
+   ],
+   "incrementalInflow": "Placid Diversions routed into Tabor Feeder Canal, Upper and Lower Jocko Reservoir storage routed into Tabor Feeder Canal, Falls Creek, S-14 Creek, Grizzly Creek",
+   "restriction": "RDA not restricted to April 15 – September 15, or October 15 period"
+  },
+  {
+   "id": "upper-jocko-river",
+   "name": "Upper Jocko River RDA Administrative Area",
+   "region": "Jocko",
+   "pdfPage": 59,
+   "unit": {
+    "volume": "af",
+    "peakFlow": "cfs"
+   },
+   "rdaAdministeredAf": {
+    "wetYear": 22900,
+    "normalYear": 24000,
+    "dryYear": 26500
+   },
+   "rdaAdministeredPlusIncrementalInflowAf": {
+    "wetYear": 24450,
+    "normalYear": 25700,
+    "dryYear": 28700
+   },
+   "administeredLocations": [
+    {
+     "location": 1,
+     "name": "Upper Jocko S Canal at Jocko River",
+     "peakFlowCfs": 50
+    },
+    {
+     "location": 2,
+     "name": "Upper Jocko S Canal at Big Knife Creek",
+     "peakFlowCfs": 55
+    },
+    {
+     "location": 3,
+     "name": "Jocko K Canal at headwork's",
+     "peakFlowCfs": 245
+    }
+   ],
+   "incrementalInflow": "Placid Diversions routed into Upper S and K Canals, Upper and Lower Jocko Reservoir storage routed into Upper S and K Canals, Cold Creek, Gold Creek, Pellew Creek, Lamoose Creek"
+  },
+  {
+   "id": "agency-finley-creek",
+   "name": "Agency / Finley Creek RDA Administrative Area",
+   "region": "Jocko",
+   "pdfPage": 59,
+   "unit": {
+    "volume": "af",
+    "peakFlow": "cfs"
+   },
+   "rdaAdministeredAf": {
+    "wetYear": 6300,
+    "normalYear": 6100,
+    "dryYear": 6300
+   },
+   "rdaAdministeredPlusIncrementalInflowAf": {
+    "wetYear": 7100,
+    "normalYear": 6800,
+    "dryYear": 7100
+   },
+   "administeredLocations": [
+    {
+     "location": 1,
+     "name": "Upper Jocko S Canal at Agency Creek",
+     "peakFlowCfs": 55
+    },
+    {
+     "location": 2,
+     "name": "Upper Jocko J Canal at Agency Creek",
+     "peakFlowCfs": 10
+    },
+    {
+     "location": 3,
+     "name": "Jocko E Canal at Agency Creek",
+     "peakFlowCfs": 35
+    },
+    {
+     "location": 4,
+     "name": "Jocko E Canal at Finley Creek above siphon",
+     "peakFlowCfs": 14
+    },
+    {
+     "location": 5,
+     "name": "Jocko N Canal at East Fork Finley Creek",
+     "peakFlowCfs": 14
+    },
+    {
+     "location": 6,
+     "name": "Doney Ditch at Schley Creek",
+     "peakFlowCfs": 1
+    }
+   ],
+   "incrementalInflow": "Tailwater from Upper S Canal at Big Knife Creek, McClure Creek"
+  },
+  {
+   "id": "lower-jocko-river",
+   "name": "Lower Jocko River RDA Administrative Area",
+   "region": "Jocko",
+   "pdfPage": 60,
+   "unit": {
+    "volume": "af",
+    "peakFlow": "cfs"
+   },
+   "rdaAdministeredAf": {
+    "wetYear": 1500,
+    "normalYear": 1700,
+    "dryYear": 2000
+   },
+   "rdaAdministeredPlusIncrementalInflowAf": null,
+   "administeredLocations": [
+    {
+     "location": 1,
+     "name": "Lower Jocko S Canal at Jocko River",
+     "peakFlowCfs": 15
+    },
+    {
+     "location": 2,
+     "name": "Lower Jocko J Canal at Jocko River",
+     "peakFlowCfs": 35
+    }
+   ]
+  },
+  {
+   "id": "revais-creek",
+   "name": "Revais Creek RDA Administrative Area",
+   "region": "Jocko",
+   "pdfPage": 60,
+   "unit": {
+    "volume": "af",
+    "peakFlow": "cfs"
+   },
+   "rdaAdministeredAf": {
+    "wetYear": 2000,
+    "normalYear": 1800,
+    "dryYear": 1700
+   },
+   "rdaAdministeredPlusIncrementalInflowAf": {
+    "wetYear": 2500,
+    "normalYear": 2400,
+    "dryYear": 2400
+   },
+   "administeredLocations": [
+    {
+     "location": 1,
+     "name": "Revais R Canal at Revais Creek",
+     "peakFlowCfs": 27
+    }
+   ],
+   "incrementalInflow": "Revais Pump inflow supplied from Lower Jocko J Canal (10.5 cfs)"
+  },
+  {
+   "id": "pablo-feeder-canal",
+   "name": "Pablo Feeder Canal RDA Administrative Area",
+   "region": "Mission",
+   "pdfPage": 60,
+   "unit": {
+    "volume": "af",
+    "peakFlow": "cfs"
+   },
+   "rdaAdministeredAf": {
+    "wetYear": 86100,
+    "normalYear": 66400,
+    "dryYear": 45700
+   },
+   "rdaAdministeredPlusIncrementalInflowAf": {
+    "wetYear": 114100,
+    "normalYear": 86200,
+    "dryYear": 58300
+   },
+   "administeredLocations": [
+    {
+     "location": 1,
+     "name": "Mission DA Canal below DC Pool",
+     "peakFlowCfs": 255
+    },
+    {
+     "location": 2,
+     "name": "Mission A Canal below Mission Creek",
+     "peakFlowCfs": 300
+    },
+    {
+     "location": 3,
+     "name": "Pablo Feeder Canal below Post Creek",
+     "peakFlowCfs": 220
+    },
+    {
+     "location": 4,
+     "name": "Pablo Feeder Canal below South Crow Creek",
+     "peakFlowCfs": 270
+    },
+    {
+     "location": 5,
+     "name": "Pablo Feeder Canal at Middle Crow Creek",
+     "peakFlowCfs": 270
+    },
+    {
+     "location": 6,
+     "name": "Pablo Feeder Canal at North Crow Creek",
+     "peakFlowCfs": 470
+    },
+    {
+     "location": 7,
+     "name": "Pablo Feeder Canal at Pablo Drop",
+     "peakFlowCfs": 470
+    }
+   ],
+   "incrementalInflow": "Reservoir storage and incremental small stream inflows along Pablo Feeder Canal",
+   "restriction": "RDA not restricted to April 15 – September 15, or October 15 period when the purpose is to convey water to reservoirs"
+  },
+  {
+   "id": "upper-mission-creek",
+   "name": "Upper Mission Creek RDA Administrative Area",
+   "region": "Mission",
+   "pdfPage": 61,
+   "unit": {
+    "volume": "af",
+    "peakFlow": "cfs"
+   },
+   "rdaAdministeredAf": {
+    "wetYear": 31000,
+    "normalYear": 33800,
+    "dryYear": 38000
+   },
+   "rdaAdministeredPlusIncrementalInflowAf": {
+    "wetYear": 35200,
+    "normalYear": 37400,
+    "dryYear": 40000
+   },
+   "administeredLocations": [
+    {
+     "location": 1,
+     "name": "DC-2 Lateral at Dry Creek Lining",
+     "peakFlowCfs": 3
+    },
+    {
+     "location": 2,
+     "name": "Cold Creek Ditch at Cold Creek",
+     "peakFlowCfs": 1
+    },
+    {
+     "location": 3,
+     "name": "Mission F Canal at headwork's",
+     "peakFlowCfs": 27
+    },
+    {
+     "location": 4,
+     "name": "Mission B Canal at Mission Creek",
+     "peakFlowCfs": 60
+    },
+    {
+     "location": 5,
+     "name": "Mission C Canal at Mission Creek",
+     "peakFlowCfs": 100
+    },
+    {
+     "location": 6,
+     "name": "Mission 6C Canal at Mission Creek",
+     "peakFlowCfs": 10
+    },
+    {
+     "location": 7,
+     "name": "Kicking Horse Feeder Canal at Post Creek",
+     "peakFlowCfs": 250
+    },
+    {
+     "location": 8,
+     "name": "Post F Canal at Post Creek",
+     "peakFlowCfs": 70
+    }
+   ],
+   "incrementalInflow": "Return flow reuse from irrigation losses, incremental small stream inflows",
+   "restriction": "RDA not restricted to April 15 – September 15, or October 15 period when the purpose is to convey water to reservoirs"
+  },
+  {
+   "id": "lower-mission-creek",
+   "name": "Lower Mission Creek RDA Administrative Area",
+   "region": "Mission",
+   "pdfPage": 61,
+   "unit": {
+    "volume": "af",
+    "peakFlow": "cfs"
+   },
+   "rdaAdministeredAf": {
+    "wetYear": 1000,
+    "normalYear": 1000,
+    "dryYear": 1000
+   },
+   "rdaAdministeredPlusIncrementalInflowAf": null,
+   "administeredLocations": [
+    {
+     "location": 1,
+     "name": "Mission H Canal at Mission Creek",
+     "peakFlowCfs": 15
+    }
+   ]
+  },
+  {
+   "id": "upper-crow-creek",
+   "name": "Upper Crow Creek RDA Administrative Area",
+   "region": "Mission",
+   "pdfPage": 61,
+   "unit": {
+    "volume": "af",
+    "peakFlow": "cfs"
+   },
+   "rdaAdministeredAf": {
+    "wetYear": 15300,
+    "normalYear": 14000,
+    "dryYear": 11700
+   },
+   "rdaAdministeredPlusIncrementalInflowAf": {
+    "wetYear": 16300,
+    "normalYear": 15000,
+    "dryYear": 12800
+   },
+   "administeredLocations": [
+    {
+     "location": 1,
+     "name": "South Crow Feeder Canal at South Crow Creek",
+     "peakFlowCfs": 275
+    },
+    {
+     "location": 2,
+     "name": "Crow Pump Canal at Crow Creek",
+     "peakFlowCfs": 22
+    },
+    {
+     "location": 3,
+     "name": "Ronan B Canal at Mud Creek",
+     "peakFlowCfs": 24
+    }
+   ],
+   "incrementalInflow": "Pablo Feeder Canal from Mission South Area, return flow reuse from irrigation losses",
+   "restriction": "RDA not restricted to April 15 – September 15, or October 15 period when the purpose is to convey water to reservoirs"
+  },
+  {
+   "id": "lower-crow-creek",
+   "name": "Lower Crow Creek RDA Administrative Area",
+   "region": "Mission",
+   "pdfPage": 62,
+   "unit": {
+    "volume": "af",
+    "peakFlow": "cfs"
+   },
+   "rdaAdministeredAf": {
+    "wetYear": 20000,
+    "normalYear": 20000,
+    "dryYear": 20000
+   },
+   "rdaAdministeredPlusIncrementalInflowAf": null,
+   "administeredLocations": [
+    {
+     "location": 1,
+     "name": "Moiese A Canal at Crow Creek",
+     "peakFlowCfs": 100
+    },
+    {
+     "location": 2,
+     "name": "Hillside Ditch",
+     "peakFlowCfs": 30
+    }
+   ]
+  },
+  {
+   "id": "hellroaring-centipede-bisson-creek",
+   "name": "Hellroaring/Centipede/Bisson Creek RDA Administrative Area",
+   "region": "Mission",
+   "pdfPage": 62,
+   "unit": {
+    "volume": "af",
+    "peakFlow": "cfs"
+   },
+   "rdaAdministeredAf": {
+    "wetYear": 1400,
+    "normalYear": 1400,
+    "dryYear": 1400
+   },
+   "rdaAdministeredPlusIncrementalInflowAf": null,
+   "administeredLocations": [
+    {
+     "location": 1,
+     "name": "Twin Feeder Canal at Hellroaring Creek",
+     "peakFlowCfs": 15
+    },
+    {
+     "location": 2,
+     "name": "Twin Feeder Canal at Centipede Creek",
+     "peakFlowCfs": 15
+    },
+    {
+     "location": 3,
+     "name": "Lower Twin Feeder Canal at Bisson Creek",
+     "peakFlowCfs": 8
+    }
+   ]
+  },
+  {
+   "id": "pablo-a-canal",
+   "name": "Pablo A Canal RDA Administrative Area",
+   "region": "Mission",
+   "pdfPage": 62,
+   "unit": {
+    "volume": "af",
+    "peakFlow": "cfs"
+   },
+   "rdaAdministeredAf": {
+    "wetYear": 45400,
+    "normalYear": 47100,
+    "dryYear": 49900
+   },
+   "rdaAdministeredPlusIncrementalInflowAf": null,
+   "administeredLocations": [
+    {
+     "location": 1,
+     "name": "Pablo A Canal below Pablo Reservoir",
+     "peakFlowCfs": 420
+    }
+   ]
+  },
+  {
+   "id": "little-bitterroot-river",
+   "name": "Little Bitterroot River RDA Administrative Area",
+   "region": "Little Bitterroot",
+   "pdfPage": 63,
+   "unit": {
+    "volume": "af",
+    "peakFlow": "cfs"
+   },
+   "rdaAdministeredAf": {
+    "wetYear": 18000,
+    "normalYear": 18000,
+    "dryYear": 18000
+   },
+   "rdaAdministeredPlusIncrementalInflowAf": null,
+   "administeredLocations": [
+    {
+     "location": 1,
+     "name": "Camas A Canal at Mill Creek",
+     "peakFlowCfs": 90
+    }
+   ]
+  }
+ ],
+ "singleRdaDiversions": [
+  {
+   "id": "flathead-river-pumping-plant",
+   "name": "Flathead River Pumping Plant RDA",
+   "region": "Mission",
+   "pdfPage": 62,
+   "restriction": "RDA not restricted to April 15 – September 15, or October 15 period",
+   "rdaAf": 65000,
+   "peakFlowCfs": 210,
+   "administrationAreaType": "Administered location",
+   "note": "A single RDA; no wet/normal/dry split."
+  },
+  {
+   "id": "placid-canal-diversion",
+   "name": "Placid Canal Diversion RDA",
+   "region": "Off-Reservation",
+   "pdfPage": 63,
+   "restriction": "RDA not restricted to April 15 – September 15, or October 15 period",
+   "rdaAf": 10000,
+   "peakFlowCfs": 120,
+   "location": "Placid Canal Diversion",
+   "note": "A single RDA; no wet/normal/dry split."
+  },
+  {
+   "id": "mcginnis-diversion",
+   "name": "McGinnis Diversion RDA",
+   "region": "Off-Reservation",
+   "pdfPage": 63,
+   "restriction": "RDA not restricted to April 15 – September 15, or October 15 period",
+   "rdaAf": 1800,
+   "peakFlowCfs": 16,
+   "location": "McGinnis Diversion",
+   "note": "A single RDA; no wet/normal/dry split. The heading prints 'McGinnis Diversion'; the footnote prints 'McGinnis Diversion (16 cfs)'."
+  },
+  {
+   "id": "alder-diversion",
+   "name": "Alder Diversion RDA",
+   "region": "Off-Reservation",
+   "pdfPage": 63,
+   "restriction": "RDA not restricted to April 15 – September 15, or October 15 period",
+   "rdaAf": 3500,
+   "peakFlowCfs": 45,
+   "location": "Alder Diversion",
+   "note": "A single RDA; no wet/normal/dry split."
+  }
+ ],
+ "mapPointTable": {
+  "pdfPage": 64,
+  "note": "Names are as printed; the source table truncates many names at the column edge (for example 'headworks below Mission').",
+  "points": [
+   {
+    "point": 1,
+    "name": "Tabor Feeder Canal at Middle Fork Jocko"
+   },
+   {
+    "point": 2,
+    "name": "Tabor Feeder Canal at North Fork Jocko"
+   },
+   {
+    "point": 3,
+    "name": "Tabor Feeder Canal below Twin Lakes"
+   },
+   {
+    "point": 4,
+    "name": "Upper Jocko S Canal at the Jocko River"
+   },
+   {
+    "point": 5,
+    "name": "Upper Jocko S Canal at Big Knife Creek"
+   },
+   {
+    "point": 6,
+    "name": "Jocko K Canal at Jocko River"
+   },
+   {
+    "point": 7,
+    "name": "Upper Jocko S Canal at Agency Creek"
+   },
+   {
+    "point": 8,
+    "name": "Jocko E Canal at Agency Creek"
+   },
+   {
+    "point": 9,
+    "name": "Upper Jocko J Canal at headworks below"
+   },
+   {
+    "point": 10,
+    "name": "Jocko N Canal at East Finley Creek"
+   },
+   {
+    "point": 11,
+    "name": "Doney Ditch at Schley Creek"
+   },
+   {
+    "point": 12,
+    "name": "Jocko E Canal at Finley Creek"
+   },
+   {
+    "point": 13,
+    "name": "Lower Jocko S Canal on Jocko River below"
+   },
+   {
+    "point": 14,
+    "name": "Lower Jocko J Canal at Jocko River"
+   },
+   {
+    "point": 15,
+    "name": "Revais R Canal at Revais Creek"
+   },
+   {
+    "point": 16,
+    "name": "Cold Creek Ditch at Cold Creek"
+   },
+   {
+    "point": 17,
+    "name": "DC-2 lateral at Dry Creek lining"
+   },
+   {
+    "point": 18,
+    "name": "Mission F Canal at headworks below DC"
+   },
+   {
+    "point": 19,
+    "name": "Mission DA Canal below DC pool"
+   },
+   {
+    "point": 20,
+    "name": "Mission A Canal at Mission Creek"
+   },
+   {
+    "point": 21,
+    "name": "Mission B Canal at headworks below"
+   },
+   {
+    "point": 22,
+    "name": "Mission C Canal at headworks below"
+   },
+   {
+    "point": 23,
+    "name": "Mission 6C Canal at headworks below Mission"
+   },
+   {
+    "point": 24,
+    "name": "Pablo Feeder Canal below Post Creek"
+   },
+   {
+    "point": 25,
+    "name": "Kicking Horse Feeder Canal at headworks below"
+   },
+   {
+    "point": 26,
+    "name": "Post F Canal at headworks below Post Creek"
+   },
+   {
+    "point": 27,
+    "name": "Mission H Canal at headworks below Mission"
+   },
+   {
+    "point": 28,
+    "name": "Pablo Feeder Canal at headworks below South"
+   },
+   {
+    "point": 29,
+    "name": "South Crow Feeder Canal at headworks below"
+   },
+   {
+    "point": 30,
+    "name": "Pablo Feeder Canal at headworks below Middle"
+   },
+   {
+    "point": 31,
+    "name": "Pablo Feeder Canal at headworks below North"
+   },
+   {
+    "point": 32,
+    "name": "Pablo Feeder Canal at Pablo Drop"
+   },
+   {
+    "point": 33,
+    "name": "Crow Pump Canal at headworks below Crow"
+   },
+   {
+    "point": 34,
+    "name": "Ronan B Canal at headworks below Mud Creek"
+   },
+   {
+    "point": 35,
+    "name": "Lower Twin Feeder Canal at headworks below"
+   },
+   {
+    "point": 36,
+    "name": "Twin Feeder Canal at headworks below"
+   },
+   {
+    "point": 37,
+    "name": "Twin Feeder Canal below Centipede Creek"
+   },
+   {
+    "point": 38,
+    "name": "Moiese A Canal at headworks below Crow Creek"
+   },
+   {
+    "point": 39,
+    "name": "Hillside Ditch at headworks"
+   },
+   {
+    "point": 40,
+    "name": "Camas A Canal at headworks below Mill Creek"
+   },
+   {
+    "point": 41,
+    "name": "Alder Ditch at headworks below Alder Creek"
+   },
+   {
+    "point": 42,
+    "name": "McGinnis Creek at headworks below McGinnis"
+   },
+   {
+    "point": 43,
+    "name": "Placid Canal at headworks below Placid Creek"
+   },
+   {
+    "point": 44,
+    "name": "Flathead River Pumping Plant"
+   },
+   {
+    "point": 45,
+    "name": "Pablo A Canal below Pablo Reservoir"
+   }
+  ]
+ }
+}

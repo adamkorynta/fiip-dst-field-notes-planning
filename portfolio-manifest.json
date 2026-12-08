@@ -67,6 +67,7 @@
     "description": "The CSKT Natural Resources Department booklet of the ratified CSKT-Montana Water Compact and selected water management appendices (MEFs, TIFs and minimum reservoir pool elevations, River Diversion Allowances, wet/normal/dry year determination). FIIP and CSKT use it to perform calculations and check MEFs and RDAs.",
     "notice": "Compiled and distributed by CSKT; unedited from the Montana Code Annotated (85-20-1901 et seq.), which is the official version, current as of 2024. This is a proof copy received during the project. Text was read from a partly scanned PDF: running text is reliable, but tables can be misread and some appendix pages (including most River Diversion Allowance tables) have no text at all. Use View original page for any value. Not a statement of DST requirements.",
     "readerBlurb": "Read and search the whole booklet in the browser: outline by article and appendix, phrase search with highlighting, and a link from every page to the original PDF page.",
+    "tablesBlurb": "MEFs, TIFs, minimum reservoir pool elevations, River Diversion Allowances, Historic Farm Deliveries, wet/normal/dry thresholds and interim flows as filterable tables, with JSON copies. Transcribed and not yet verified.",
     "pdfBlurb": "The booklet as received (PROOF copy), for the scanned tables and maps the reader cannot show as text.",
     "pdf": "reference/compact-bluebook/CSKT-Montana-Water-Compact-booklet.pdf",
     "pages": "reference/compact-bluebook/pages.json",

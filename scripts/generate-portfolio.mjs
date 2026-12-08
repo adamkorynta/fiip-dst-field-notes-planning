@@ -10,6 +10,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { esc, renderMarkdown } from "./render-markdown.mjs";
 import { compactReaderHtml } from "./compact-reader.mjs";
+import { compactTablesPage } from "./compact-tables.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const checkOnly = process.argv.includes("--check");
@@ -156,12 +157,14 @@ const fieldNotes = manifest.fieldNotes ? `
     <ul>${g.items.map((x) => `<li>${x.thumbnail ? `<a class="fthumb" href="${esc(x.path)}" target="_blank" rel="noopener"><img src="${esc(x.thumbnail)}" alt="${esc(x.label)}" loading="lazy"></a>` : ""}<a href="${esc(fieldLink(x))}"${x.path.endsWith(".md") ? "" : ' target="_blank" rel="noopener"'}>${esc(x.label)}</a><span>${esc(x.description)}</span></li>`).join("")}</ul>`).join("")}
   </section>` : "";
 const READER_PAGE = "docs/compact-bluebook.html";
+const TABLES_PAGE = "docs/compact-tables.html";
 const referenceSection = book ? `
   <section id="reference" class="wrap docs">
     <h2>${esc(book.sectionTitle)}</h2>
     <p class="lead">${esc(book.description)}</p>
     <ul>
       <li><a href="${READER_PAGE}">${esc(book.title)} — searchable reader</a><span>${esc(book.readerBlurb)}</span></li>
+      <li><a href="${TABLES_PAGE}">${esc(book.title)} — lookup tables</a><span>${esc(book.tablesBlurb)}</span></li>
       <li><a href="${esc(book.pdf)}" target="_blank" rel="noopener">${esc(book.title)} — original PDF</a><span>${esc(book.pdfBlurb)}</span></li>
     </ul>
   </section>` : "";
@@ -198,7 +201,7 @@ const html = `<!DOCTYPE html>
       <a class="btn primary" href="#system-architecture">Browse diagrams</a>
       <a class="btn" href="docs/decisions.html">Open decisions (${Object.keys(manifest.decisions).length})</a>
       ${manifest.fieldNotes ? '<a class="btn" href="#field-notes">Field notes</a>' : ""}
-      ${book ? `<a class="btn" href="${READER_PAGE}">Compact booklet</a>` : ""}
+      ${book ? `<a class="btn" href="${READER_PAGE}">Compact booklet</a><a class="btn" href="${TABLES_PAGE}">Compact tables</a>` : ""}
       <a class="btn" href="${pageOf("architecture-reference.md")}">Architecture reference</a>
       <a class="btn" href="${pageOf("validation/validation-report.md")}">Validation report</a>
     </p>
@@ -256,7 +259,7 @@ const pageHtml = ({ md, label }) => {
   const { html: body, headings } = renderMarkdown(fs.readFileSync(at(md), "utf8"), { link });
   return docShell({ out, label, body, headings, from: md, srcnote: `Rendered from <a href="${rel(out, md)}">${esc(md)}</a>. Edit the Markdown file, then run <code>node scripts/generate-portfolio.mjs</code>.` });
 };
-function docShell({ out, label, body, headings, srcnote, from }) {
+function docShell({ out, label, body, headings, srcnote, from, script = "" }) {
   const toc = headings.filter((h) => h.level === 2 || h.level === 3)
     .map((h) => `<li class="l${h.level}"><a href="#${esc(h.id)}">${esc(h.text)}</a></li>`).join("");
   const up = rel(out, "index.html"), assets = rel(out, "assets");
@@ -288,7 +291,7 @@ ${body}
 </div>
 <script>
 (function(){var d=document.documentElement;document.getElementById("theme").addEventListener("click",function(){var n=(d.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark"?"light":"dark";d.dataset.theme=n;try{localStorage.setItem("fiip-theme",n)}catch(e){}})})();
-</script>
+</script>${script}
 </body>
 </html>
 `;
@@ -301,6 +304,25 @@ if (book) {
   outputs[READER_PAGE] = compactReaderHtml({
     book, pages, manifest,
     pdfHref: rel(READER_PAGE, book.pdf), indexHref: rel(READER_PAGE, "index.html"), assetsHref: rel(READER_PAGE, "assets"),
+  });
+}
+
+// ---- compact booklet lookup tables (from reference/compact-bluebook/tables/*.json) ----
+if (book) {
+  const t = compactTablesPage({ dir: at("reference/compact-bluebook/tables"), pdfHref: rel(TABLES_PAGE, book.pdf), readerHref: path.posix.basename(READER_PAGE), jsonHref: rel(TABLES_PAGE, "reference/compact-bluebook/tables") });
+  problems.push(...t.problems);
+  const filterScript = `
+<script>
+(function(){var q=document.getElementById("tf"),c=document.getElementById("tfc");
+function apply(){var s=q.value.trim().toLowerCase(),n=0,all=document.querySelectorAll("[data-loc]");
+  [].forEach.call(all,function(r){var ok=!s||r.dataset.loc.indexOf(s)>-1;r.hidden=!ok;if(ok)n++});
+  [].forEach.call(document.querySelectorAll("table.tbl"),function(t){var any=t.querySelector("tbody tr:not([hidden])");t.closest(".tablewrap").hidden=!any&&!!s&&!!t.querySelector("[data-loc]")});
+  c.textContent=s?n+" matching row"+(n===1?"":"s"):""}
+q.addEventListener("input",apply)})();
+</script>`;
+  outputs[TABLES_PAGE] = docShell({
+    out: TABLES_PAGE, label: "Compact tables", from: "reference/compact-bluebook/tables/*.json", headings: t.headings, body: t.body, script: filterScript,
+    srcnote: `Generated from <code>reference/compact-bluebook/tables/*.json</code> by <code>scripts/compact-tables.mjs</code>. Edit the JSON (after checking the original page), then run <code>node scripts/generate-portfolio.mjs</code>.`,
   });
 }
 

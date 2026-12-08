@@ -165,3 +165,23 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .rd-page[data-kind="2"] { opacity: .85; }
 mark { background: color-mix(in srgb, var(--amber) 38%, transparent); color: inherit; border-radius: .15rem; padding: 0 .05em; }
 mark.cur { outline: 2px solid var(--amber); background: color-mix(in srgb, var(--amber) 65%, transparent); }
+
+/* Compact lookup tables */
+.tfilter { display: inline-block; margin: .6rem .8rem .6rem 0; }
+.rd-note-block { margin: .8rem 0; padding: .6rem .85rem; border: 1px solid var(--amber); border-radius: .4rem; background: var(--panel-2); font-size: .9rem; }
+table.tbl { font-variant-numeric: tabular-nums; }
+table.tbl td.n, table.tbl th.n { text-align: right; white-space: nowrap; }
+table.tbl th[scope="row"], table.tbl th[scope="rowgroup"] { background: transparent; font-weight: 500; white-space: normal; }
+table.tbl th.ser { color: var(--muted); font-weight: 400; white-space: nowrap; }
+table.tbl td.pt { color: var(--muted); text-align: right; }
+table.tbl tr.loc > :is(td, th)[rowspan] { border-right: 1px solid var(--line); }
+table.tbl tr.loc + tr.loc td.n, table.tbl tr.loc + tr.loc th.ser { border-top: 0; }
+.locnote { display: block; margin-top: .15rem; font-size: .76rem; font-weight: 400; color: var(--muted); }
+.orig { font-size: .78rem; font-weight: 400; white-space: nowrap; }
+.rda { margin: 1rem 0 1.6rem; }
+.rda h4 { margin-bottom: .2rem; }
+.rda .note, .doc .note { color: var(--muted); font-size: .88rem; margin: .3rem 0; }
+tr.cls-wet td { background: color-mix(in srgb, var(--cyan) 14%, transparent); }
+tr.cls-dry td { background: color-mix(in srgb, var(--amber) 14%, transparent); }
+.tfilter input { width: min(30rem, 90vw); }
+table.tbl tbody tr > td { background: transparent !important; } table.tbl tbody tr:nth-child(even) > :is(td, th) { background: var(--panel-2) !important; }

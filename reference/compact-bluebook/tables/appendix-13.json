@@ -1,0 +1,284 @@
+{
+ "appendix": "13",
+ "title": "Interim Instream Flows and Interim Reservoir Pool Elevation",
+ "status": "transcribed-unverified",
+ "pdfPages": [
+  103,
+  104
+ ],
+ "notes": [
+  "Interim values (Article III.C.1.d.iv and III.C.1.e.iv) are linked to the replacement water rights that will replace them upon enforceability.",
+  "Document is dated January 12, 2015 (page header)."
+ ],
+ "interimInstreamFlows": [
+  {
+   "gage": "516900",
+   "stream": "Agency Creek",
+   "interimLocation": "below Upper J Canal",
+   "flowRateCfs": 8.0,
+   "replacementWaterRight": "76L 30052785"
+  },
+  {
+   "gage": "514300",
+   "stream": "Big Knife Creek",
+   "interimLocation": "below Jocko S Canal",
+   "flowRateCfs": 2.0,
+   "replacementWaterRight": "76L 30052783"
+  },
+  {
+   "gage": "354000",
+   "stream": "Crow Creek",
+   "interimLocation": "below Crow Pump Plant",
+   "flowRateCfs": 17.0,
+   "replacementWaterRight": "76L 30052800"
+  },
+  {
+   "gage": "359500",
+   "stream": "Crow Creek",
+   "interimLocation": "below Moiese A Canal",
+   "flowRateCfs": 21.0,
+   "replacementWaterRight": "76L 30052802"
+  },
+  {
+   "gage": "351900",
+   "stream": "Crow Creek MFK",
+   "interimLocation": "below Pablo Feeder Canal",
+   "flowRateCfs": 1.0,
+   "replacementWaterRight": "76L 30052794"
+  },
+  {
+   "gage": "351500",
+   "stream": "Crow Creek NFK",
+   "interimLocation": "below Pablo Feeder Canal",
+   "flowRateCfs": 10.0,
+   "replacementWaterRight": "76L 30052795"
+  },
+  {
+   "gage": "353000",
+   "stream": "Crow Creek SFK",
+   "interimLocation": "below Crow Feeder Canal",
+   "flowRateCfs": 9.5,
+   "replacementWaterRight": "76L 30052799"
+  },
+  {
+   "gage": "352200",
+   "stream": "Crow Creek SFK",
+   "interimLocation": "below Pablo Feeder Canal",
+   "flowRateCfs": 24.0,
+   "replacementWaterRight": "76L 30052799"
+  },
+  {
+   "gage": "517500",
+   "stream": "Finley Creek",
+   "interimLocation": "below Jocko E Canal",
+   "flowRateCfs": 7.5,
+   "replacementWaterRight": "76L 30052788"
+  },
+  {
+   "gage": "517800",
+   "stream": "Finley Creek",
+   "interimLocation": "above confluence w/ Jocko River",
+   "flowRateCfs": 8.5,
+   "replacementWaterRight": "76L 30052788"
+  },
+  {
+   "gage": "516500",
+   "stream": "Finley Creek EFK",
+   "interimLocation": "below Jocko N Canal",
+   "flowRateCfs": 8.0,
+   "replacementWaterRight": "76L 30052786"
+  },
+  {
+   "gage": "317000",
+   "stream": "Hot Spring Creek",
+   "interimLocation": "at HW 28 near Hot Springs",
+   "flowRateCfs": 1.0,
+   "replacementWaterRight": "76L 30052807"
+  },
+  {
+   "gage": "513150",
+   "stream": "Jocko River",
+   "interimLocation": "below Upper Jocko S Canal",
+   "flowRateCfs": 20.0,
+   "replacementWaterRight": "76L 30052789"
+  },
+  {
+   "gage": "514900",
+   "stream": "Jocko River",
+   "interimLocation": "below Jocko K Canal",
+   "flowRateCfs": 36.0,
+   "replacementWaterRight": "76L 30052784"
+  },
+  {
+   "gage": "518000",
+   "stream": "Jocko River",
+   "interimLocation": "below Lower S Canal",
+   "flowRateCfs": 43.0,
+   "replacementWaterRight": "76L 30052780"
+  },
+  {
+   "gage": "519400",
+   "stream": "Jocko River",
+   "interimLocation": "below Lower Jocko J Canal",
+   "flowRateCfs": 76.0,
+   "replacementWaterRight": "76L 30052790"
+  },
+  {
+   "gage": "519500",
+   "stream": "Jocko River",
+   "interimLocation": "at Dixon Bridge",
+   "flowRateCfs": 96.0,
+   "replacementWaterRight": "76L 30052790"
+  },
+  {
+   "gage": "510000",
+   "stream": "Jocko River MFK",
+   "interimLocation": "below Tabor Feeder Canal",
+   "flowRateCfs": 20.0,
+   "replacementWaterRight": "76L 30052776"
+  },
+  {
+   "gage": "513000",
+   "stream": "Jocko River NFK",
+   "interimLocation": "below Tabor Feeder Canal",
+   "flowRateCfs": 18.0,
+   "replacementWaterRight": "76L 30052777"
+  },
+  {
+   "gage": "313100",
+   "stream": "Little Bitterroot",
+   "interimLocation": "below Camas A Canal",
+   "flowRateCfs": 6.0,
+   "replacementWaterRight": "76L 30052805"
+  },
+  {
+   "gage": "487055",
+   "stream": "Marsh Creek",
+   "interimLocation": "below Kicking Horse Feeder Canal",
+   "flowRateCfs": 2.0,
+   "replacementWaterRight": "76L 30052798"
+  },
+  {
+   "gage": "481500",
+   "stream": "Mission Creek",
+   "interimLocation": "below Pablo Feeder Canal",
+   "flowRateCfs": 18.0,
+   "replacementWaterRight": "76L 30052792"
+  },
+  {
+   "gage": "483300",
+   "stream": "Mission Creek",
+   "interimLocation": "below 6C Canal",
+   "flowRateCfs": 20.0,
+   "replacementWaterRight": "76L 30052796"
+  },
+  {
+   "gage": "356800",
+   "stream": "Mud Creek",
+   "interimLocation": "below Ronan B Canal",
+   "flowRateCfs": 0.8,
+   "replacementWaterRight": "76L 30052801"
+  },
+  {
+   "gage": "487000",
+   "stream": "Post Creek",
+   "interimLocation": "below Kicking Horse Feeder Canal",
+   "flowRateCfs": 19.0,
+   "replacementWaterRight": "76L 30052797"
+  },
+  {
+   "gage": "483000",
+   "stream": "Mission Creek",
+   "interimLocation": "below C Canal",
+   "flowRateCfs": 20.0,
+   "replacementWaterRight": "76L 30052796"
+  },
+  {
+   "gage": "487600",
+   "stream": "Post Creek",
+   "interimLocation": "below Post F Canal",
+   "flowRateCfs": 22.0,
+   "replacementWaterRight": "76L 30052797"
+  }
+ ],
+ "interimReservoirPools": {
+  "elevationUnit": "feet above mean sea level",
+  "volumeUnit": "acre-feet",
+  "reservoirs": [
+   {
+    "reservoir": "Tabor Reservoir",
+    "interimPoolElevationFt": "see schedule below",
+    "interimPoolVolumeAf": "see schedule below",
+    "replacementWaterRight": "76L 30052929"
+   },
+   {
+    "reservoir": "Mission Reservoir",
+    "interimPoolElevationFt": 3370.0,
+    "interimPoolVolumeAf": 763,
+    "replacementWaterRight": "76L 30052929"
+   },
+   {
+    "reservoir": "Kicking Horse Reservoir",
+    "interimPoolElevationFt": 3047.0,
+    "interimPoolVolumeAf": 780,
+    "replacementWaterRight": "76L 30052929"
+   },
+   {
+    "reservoir": "Ninepipe Reservoir",
+    "interimPoolElevationFt": 2995.0,
+    "interimPoolVolumeAf": 836,
+    "replacementWaterRight": "76L 30052929"
+   },
+   {
+    "reservoir": "Lower Crow Reservoir",
+    "interimPoolElevationFt": 2825.0,
+    "interimPoolVolumeAf": 803,
+    "replacementWaterRight": "76L 30052929"
+   },
+   {
+    "reservoir": "Pablo Reservoir",
+    "interimPoolElevationFt": 3184.0,
+    "interimPoolVolumeAf": 410,
+    "replacementWaterRight": "76L 30052929"
+   },
+   {
+    "reservoir": "Hubbart Reservoir",
+    "interimPoolElevationFt": 3150.4,
+    "interimPoolVolumeAf": 27,
+    "replacementWaterRight": "76L 30052927"
+   },
+   {
+    "reservoir": "Upper Dry Fork Reservoir",
+    "interimPoolElevationFt": 2915.0,
+    "interimPoolVolumeAf": 413,
+    "replacementWaterRight": "76L 30052927"
+   },
+   {
+    "reservoir": "Lower Dry Fork Reservoir",
+    "interimPoolElevationFt": 2842.0,
+    "interimPoolVolumeAf": 636,
+    "replacementWaterRight": "76L 30052927"
+   }
+  ]
+ },
+ "taborInterimSchedule": [
+  {
+   "period": "Up to August 1",
+   "interimPoolElevationFt": 4006,
+   "interimPoolVolumeAf": 18162,
+   "frequency": "Target for each year, required one in four years"
+  },
+  {
+   "period": "August 1 up to August 15",
+   "interimPoolElevationFt": 3980,
+   "interimPoolVolumeAf": 12119,
+   "frequency": "Target for each year, required three in four years"
+  },
+  {
+   "period": "August 15 up to Nov 15",
+   "interimPoolElevationFt": 3927,
+   "interimPoolVolumeAf": 2416,
+   "frequency": "Required every year"
+  }
+ ]
+}

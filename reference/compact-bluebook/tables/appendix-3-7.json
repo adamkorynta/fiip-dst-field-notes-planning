@@ -1,0 +1,414 @@
+{
+ "appendix": "3.7",
+ "title": "Determination of Wet, Normal, and Dry Years",
+ "status": "transcribed-unverified",
+ "pdfPages": [
+  94,
+  95,
+  100,
+  102
+ ],
+ "definition": {
+  "pdfPage": 94,
+  "text": "Wet, dry and normal years for defining RDA, MEF and TIF are based on modeled natural streamflow for the April through July forecasting period of the 1983-2002 study period. Dry years are the 4 years for which the Apr-Jul natural flow is below the 80th-percentile exceedance level. Wet years are the 4 years with Apr-Jul natural flow above the 20th-percentile exceedance level. Normal years are those falling between the 80th and 20th percentile exceedance levels.",
+  "forecastingPeriod": "April through July",
+  "studyPeriod": "1983-2002",
+  "note": "In the 20-year study period, ranks 1-4 are the wet years and ranks 17-20 the dry years; the 'classification' column on the ranked tables below applies that rule."
+ },
+ "indicatorGageThresholds": {
+  "pdfPage": 102,
+  "table": "Table 5.1: Hydrologic Condition Based on April-July Flow at Indicator Gages",
+  "unit": "AF (acre-feet), April through July flow",
+  "areas": [
+   {
+    "area": "Jocko Area",
+    "measure": "Combined April through July flow at the indicator gages",
+    "indicatorGages": [
+     {
+      "name": "South Fork Jocko River",
+      "operator": "USGS",
+      "gage": "12381400"
+     },
+     {
+      "name": "Agency Creek above Jocko S Canal",
+      "operator": "CSKT",
+      "gage": "5167.00"
+     }
+    ],
+    "wetYear": {
+     "above": 41500
+    },
+    "normalYear": {
+     "from": 29000,
+     "to": 41500
+    },
+    "dryYear": {
+     "below": 29000
+    }
+   },
+   {
+    "area": "Mission Area",
+    "measure": "Combined April through July flow at the indicator gages",
+    "indicatorGages": [
+     {
+      "name": "South Crow Creek",
+      "operator": "USGS",
+      "gage": "12375900"
+     },
+     {
+      "name": "Mission Creek above Reservoir",
+      "operator": "USGS",
+      "gage": "12377150"
+     },
+     {
+      "name": "Hellroaring Creek above Reservoir",
+      "operator": "CSKT",
+      "gage": "0060.00"
+     },
+     {
+      "name": "North Crow Creek at Campground",
+      "operator": "CSKT",
+      "gage": "3512.00"
+     }
+    ],
+    "wetYear": {
+     "above": 66500
+    },
+    "normalYear": {
+     "from": 46500,
+     "to": 66500
+    },
+    "dryYear": {
+     "below": 46500
+    }
+   },
+   {
+    "area": "Little Bitterroot Area",
+    "measure": "April through July flow at the indicator gage",
+    "indicatorGages": [
+     {
+      "name": "Mill Creek above Bassoo Creek",
+      "operator": "USGS",
+      "gage": "12374250"
+     }
+    ],
+    "wetYear": {
+     "above": 4900
+    },
+    "normalYear": {
+     "from": 2200,
+     "to": 4900
+    },
+    "dryYear": {
+     "below": 2200
+    }
+   }
+  ],
+  "notes": [
+   "The table does not say how the exact boundary values (for example exactly 41,500 AF) are classified; both the Normal Year range and the Wet/Dry limits print the boundary value.",
+   "Gage numbers appear inconsistent within Appendix 3.7: Table 5.1 lists South Crow Creek as USGS 12375900 and North Crow Creek as CSKT 3512.00, while the text of Table 3.2 (page 97) lists 12375900 as 'North Crow Creek at Campground' and 3512.00 as 'Mud Creek above Pablo Fdr Cnl'. Confirm the gage identifiers with CSKT before configuring them."
+  ]
+ },
+ "naturalFlowModelRankings": [
+  {
+   "area": "Jocko Area",
+   "table": "Table 2.1",
+   "pdfPage": 95,
+   "node": "Jocko River at Mouth (Node #519500)",
+   "rows": [
+    {
+     "rank": 1,
+     "exceedanceProbabilityPct": 5,
+     "aprJulFlowAf": 258304,
+     "year": 1997,
+     "classification": "wet"
+    },
+    {
+     "rank": 2,
+     "exceedanceProbabilityPct": 10,
+     "aprJulFlowAf": 187857,
+     "year": 1996,
+     "classification": "wet"
+    },
+    {
+     "rank": 3,
+     "exceedanceProbabilityPct": 14,
+     "aprJulFlowAf": 157564,
+     "year": 2002,
+     "classification": "wet"
+    },
+    {
+     "rank": 4,
+     "exceedanceProbabilityPct": 19,
+     "aprJulFlowAf": 155092,
+     "year": 1990,
+     "classification": "wet"
+    },
+    {
+     "rank": 5,
+     "exceedanceProbabilityPct": 24,
+     "aprJulFlowAf": 150146,
+     "year": 1989,
+     "classification": "normal"
+    },
+    {
+     "rank": 6,
+     "exceedanceProbabilityPct": 29,
+     "aprJulFlowAf": 150006,
+     "year": 1986,
+     "classification": "normal"
+    },
+    {
+     "rank": 7,
+     "exceedanceProbabilityPct": 33,
+     "aprJulFlowAf": 147155,
+     "year": 1999,
+     "classification": "normal"
+    },
+    {
+     "rank": 8,
+     "exceedanceProbabilityPct": 38,
+     "aprJulFlowAf": 145931,
+     "year": 1991,
+     "classification": "normal"
+    },
+    {
+     "rank": 9,
+     "exceedanceProbabilityPct": 43,
+     "aprJulFlowAf": 143353,
+     "year": 1984,
+     "classification": "normal"
+    },
+    {
+     "rank": 10,
+     "exceedanceProbabilityPct": 48,
+     "aprJulFlowAf": 136384,
+     "year": 1983,
+     "classification": "normal"
+    },
+    {
+     "rank": 11,
+     "exceedanceProbabilityPct": 52,
+     "aprJulFlowAf": 135085,
+     "year": 1993,
+     "classification": "normal"
+    },
+    {
+     "rank": 12,
+     "exceedanceProbabilityPct": 57,
+     "aprJulFlowAf": 129598,
+     "year": 1998,
+     "classification": "normal"
+    },
+    {
+     "rank": 13,
+     "exceedanceProbabilityPct": 62,
+     "aprJulFlowAf": 127940,
+     "year": 2000,
+     "classification": "normal"
+    },
+    {
+     "rank": 14,
+     "exceedanceProbabilityPct": 67,
+     "aprJulFlowAf": 121203,
+     "year": 2001,
+     "classification": "normal"
+    },
+    {
+     "rank": 15,
+     "exceedanceProbabilityPct": 71,
+     "aprJulFlowAf": 119387,
+     "year": 1985,
+     "classification": "normal"
+    },
+    {
+     "rank": 16,
+     "exceedanceProbabilityPct": 76,
+     "aprJulFlowAf": 108497,
+     "year": 1988,
+     "classification": "normal"
+    },
+    {
+     "rank": 17,
+     "exceedanceProbabilityPct": 81,
+     "aprJulFlowAf": 107913,
+     "year": 1994,
+     "classification": "dry"
+    },
+    {
+     "rank": 18,
+     "exceedanceProbabilityPct": 86,
+     "aprJulFlowAf": 103619,
+     "year": 1987,
+     "classification": "dry"
+    },
+    {
+     "rank": 19,
+     "exceedanceProbabilityPct": 90,
+     "aprJulFlowAf": 102941,
+     "year": 1995,
+     "classification": "dry"
+    },
+    {
+     "rank": 20,
+     "exceedanceProbabilityPct": 95,
+     "aprJulFlowAf": 93204,
+     "year": 1992,
+     "classification": "dry"
+    }
+   ]
+  },
+  {
+   "area": "Little Bitterroot Area",
+   "table": "Table 4.1",
+   "pdfPage": 100,
+   "node": "Little Bitterroot River below Camas A Canal below Mill Creek (Node #313100)",
+   "rows": [
+    {
+     "rank": 1,
+     "exceedanceProbabilityPct": 5,
+     "aprJulFlowAf": 53025,
+     "year": 1997,
+     "classification": "wet"
+    },
+    {
+     "rank": 2,
+     "exceedanceProbabilityPct": 10,
+     "aprJulFlowAf": 33448,
+     "year": 1996,
+     "classification": "wet"
+    },
+    {
+     "rank": 3,
+     "exceedanceProbabilityPct": 14,
+     "aprJulFlowAf": 30047,
+     "year": 1991,
+     "classification": "wet"
+    },
+    {
+     "rank": 4,
+     "exceedanceProbabilityPct": 19,
+     "aprJulFlowAf": 26122,
+     "year": 1990,
+     "classification": "wet"
+    },
+    {
+     "rank": 5,
+     "exceedanceProbabilityPct": 24,
+     "aprJulFlowAf": 21840,
+     "year": 2002,
+     "classification": "normal"
+    },
+    {
+     "rank": 6,
+     "exceedanceProbabilityPct": 29,
+     "aprJulFlowAf": 20455,
+     "year": 1989,
+     "classification": "normal"
+    },
+    {
+     "rank": 7,
+     "exceedanceProbabilityPct": 33,
+     "aprJulFlowAf": 19272,
+     "year": 1986,
+     "classification": "normal"
+    },
+    {
+     "rank": 8,
+     "exceedanceProbabilityPct": 38,
+     "aprJulFlowAf": 16436,
+     "year": 1998,
+     "classification": "normal"
+    },
+    {
+     "rank": 9,
+     "exceedanceProbabilityPct": 43,
+     "aprJulFlowAf": 16196,
+     "year": 1985,
+     "classification": "normal"
+    },
+    {
+     "rank": 10,
+     "exceedanceProbabilityPct": 48,
+     "aprJulFlowAf": 13737,
+     "year": 1999,
+     "classification": "normal"
+    },
+    {
+     "rank": 11,
+     "exceedanceProbabilityPct": 52,
+     "aprJulFlowAf": 13376,
+     "year": 1993,
+     "classification": "normal"
+    },
+    {
+     "rank": 12,
+     "exceedanceProbabilityPct": 57,
+     "aprJulFlowAf": 13141,
+     "year": 1995,
+     "classification": "normal"
+    },
+    {
+     "rank": 13,
+     "exceedanceProbabilityPct": 62,
+     "aprJulFlowAf": 12790,
+     "year": 1983,
+     "classification": "normal"
+    },
+    {
+     "rank": 14,
+     "exceedanceProbabilityPct": 67,
+     "aprJulFlowAf": 12254,
+     "year": 1987,
+     "classification": "normal",
+     "note": "Flow read as 12,254 from a garbled text layer ('u,254'); confirm against the original page 100."
+    },
+    {
+     "rank": 15,
+     "exceedanceProbabilityPct": 71,
+     "aprJulFlowAf": 12157,
+     "year": 2000,
+     "classification": "normal"
+    },
+    {
+     "rank": 16,
+     "exceedanceProbabilityPct": 76,
+     "aprJulFlowAf": 9162,
+     "year": 1988,
+     "classification": "normal"
+    },
+    {
+     "rank": 17,
+     "exceedanceProbabilityPct": 81,
+     "aprJulFlowAf": 8792,
+     "year": 1984,
+     "classification": "dry"
+    },
+    {
+     "rank": 18,
+     "exceedanceProbabilityPct": 86,
+     "aprJulFlowAf": 8739,
+     "year": 1994,
+     "classification": "dry"
+    },
+    {
+     "rank": 19,
+     "exceedanceProbabilityPct": 90,
+     "aprJulFlowAf": 7979,
+     "year": 2001,
+     "classification": "dry"
+    },
+    {
+     "rank": 20,
+     "exceedanceProbabilityPct": 95,
+     "aprJulFlowAf": 6900,
+     "year": 1992,
+     "classification": "dry"
+    }
+   ]
+  }
+ ],
+ "notRestructured": [
+  "Table 2.3 (Jocko indicator-gage flows), Tables 3.1, 3.3 and 3.4 (Mission Area rankings) and Table 4.3 (Little Bitterroot indicator-gage flows) and the gage lists (Tables 2.2, 3.2, 4.2) are available only in the original page images and the reader text; they are not part of this dataset."
+ ]
+}

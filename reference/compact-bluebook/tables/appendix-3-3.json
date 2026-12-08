@@ -1,0 +1,127 @@
+{
+ "appendix": "3.3",
+ "title": "Historic Farm Deliveries",
+ "status": "transcribed-unverified",
+ "pdfPage": 66,
+ "unit": "acre-feet per irrigation season",
+ "notes": [
+  "Reported for RDA administrative areas encompassing irrigated lands assessed and served by FIIP. RDA areas that only convey water between reservoirs or sources of supply have no Historic Farm Delivery values.",
+  "Wet, normal and dry years: Appendix 3.7; application to water management: Appendix 3.5."
+ ],
+ "valleys": [
+  {
+   "area": "Jocko",
+   "valley": "Jocko Valley",
+   "rdaAreas": [
+    {
+     "rdaArea": "Upper Jocko River",
+     "historicFarmDeliveriesAf": {
+      "wetYear": 7336,
+      "normalYear": 7164,
+      "dryYear": 7180
+     }
+    },
+    {
+     "rdaArea": "Agency/Finley Creek",
+     "historicFarmDeliveriesAf": {
+      "wetYear": 3693,
+      "normalYear": 3529,
+      "dryYear": 3634
+     }
+    },
+    {
+     "rdaArea": "Lower Jocko River",
+     "historicFarmDeliveriesAf": {
+      "wetYear": 698,
+      "normalYear": 665,
+      "dryYear": 684
+     }
+    },
+    {
+     "rdaArea": "Revais Creek",
+     "historicFarmDeliveriesAf": {
+      "wetYear": 1129,
+      "normalYear": 1106,
+      "dryYear": 1136
+     }
+    }
+   ]
+  },
+  {
+   "area": "Mission",
+   "valley": "Mission Valley",
+   "rdaAreas": [
+    {
+     "rdaArea": "Pablo Feeder Canal",
+     "historicFarmDeliveriesAf": {
+      "wetYear": 14864,
+      "normalYear": 15723,
+      "dryYear": 16806
+     }
+    },
+    {
+     "rdaArea": "Upper Mission Creek",
+     "historicFarmDeliveriesAf": {
+      "wetYear": 37586,
+      "normalYear": 38967,
+      "dryYear": 40895
+     }
+    },
+    {
+     "rdaArea": "Lower Mission Creek",
+     "historicFarmDeliveriesAf": {
+      "wetYear": 304,
+      "normalYear": 313,
+      "dryYear": 340
+     }
+    },
+    {
+     "rdaArea": "Upper Crow Creek",
+     "historicFarmDeliveriesAf": {
+      "wetYear": 4556,
+      "normalYear": 4790,
+      "dryYear": 5119
+     }
+    },
+    {
+     "rdaArea": "Lower Crow Creek",
+     "historicFarmDeliveriesAf": {
+      "wetYear": 7639,
+      "normalYear": 7621,
+      "dryYear": 8004
+     }
+    },
+    {
+     "rdaArea": "Pablo A Canal",
+     "historicFarmDeliveriesAf": {
+      "wetYear": 38941,
+      "normalYear": 40530,
+      "dryYear": 42927
+     }
+    },
+    {
+     "rdaArea": "Hellroaring/Centipede/Bisson",
+     "historicFarmDeliveriesAf": {
+      "wetYear": 1213,
+      "normalYear": 1268,
+      "dryYear": 1351
+     }
+    }
+   ]
+  },
+  {
+   "area": "Little Bitterroot",
+   "valley": "Little Bitterroot Valley",
+   "rdaAreas": [
+    {
+     "rdaArea": "Little Bitterroot",
+     "historicFarmDeliveriesAf": {
+      "wetYear": 13302,
+      "normalYear": 13297,
+      "dryYear": 13848
+     }
+    }
+   ]
+  }
+ ]
+}
