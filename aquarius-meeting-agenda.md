@@ -6,9 +6,8 @@
 
 **Attendees**
 - CSKT: Brian Hogenson, Elijah Cahoon, Cody Goklish
-- BIA/FIIP: Bryan Thoreson
-- GEI: Peter Morris, Tom Jurenka
-- Aquatic Informatics: representative (name to be added)
+- GEI: Bryan Thoreson, Peter Morris, Adam Korynta
+- Aquatic Informatics: Tom Jurenka
 
 **Assumptions to confirm, not decisions:** the DST reads through the Publish API (not the WebPortal), with no webhooks and no optional modules (C-04, C-05). The DST is read-only toward AQUARIUS and its credentials are separate from interactive sign-in (C-12). CSKT remains owner of the data and its QA/QC (C-13).
 
