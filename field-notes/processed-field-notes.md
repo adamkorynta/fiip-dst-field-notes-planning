@@ -369,6 +369,15 @@ Source: Adam Korynta's provisional notes **(G)**. Attendees: Tom Jurenka (Aquati
 **Versions of the data**
 - A time series has two versions only: raw data (provisional or accepted) and corrected data. There are no intermediate versions, so an AQUARIUS time series is not immutable for audit purposes and the DST must capture snapshots.
 
+**Push and events**
+- Tom confirmed there is no push from AQUARIUS; it is designed as read-only for consumers, so the DST has to poll.
+
+**Licensing, access and snapshot copies**
+- Aquatic Informatics raised no licensing concern or restriction on GEI's access to CSKT's AQUARIUS. GEI needs permissions made available, and CSKT does that.
+- No concern was raised about Aquatic Informatics owning the CSKT data, so the DST holding snapshot copies internally has tacit approval (no objection). Brian (CSKT) also raised no objection to snapshotting the data into the DST database. Both are tacit, not stated and not in writing.
+
+**Follow-up (G):** Elijah still owes the AQUARIUS workflow diagram and the telemetry flow diagram.
+
 **APIs available at CSKT**
 - Tom pointed to the Swagger (OpenAPI) pages for the Publish and Provisioning APIs and mentioned an acquisition API. The files were read on 2026-12-09: Publish v2, Provisioning v1 and Acquisition v2 are all published on `cskt.aquaticinformatics.net` (see C-18). Findings and the questions they answer are in the agenda's "Documented in the OpenAPI files" table.
 
@@ -423,7 +432,7 @@ Rows marked **promoted 2026-12-09** (G) became C-18, P-19 to P-23 and D-33. Rows
 | Whole-system view with one area highlighted and the rest faded; workflow ordered reservoirs first (E) | Tabular, GIS and schematic views share operational state (02, 06) |
 | Writing DST-entered data back to AQUARIUS; calculations run in AQUARIUS; ownership concern (G) | **Promoted 2026-12-09** as open decision D-33 (conflicts with a read-only assumption; C-08, C-15, C-17) |
 | Machine-to-machine token for the DST; DST user sign-in through BIA like Water Ticketing, not CSKT's Microsoft login (G) | **Promoted 2026-12-09** as P-20 and P-21; D-02 narrowed, C-07 unchanged |
-| Time series have raw and corrected versions only; not an immutable audit record (G) | **Promoted 2026-12-09** as P-22; D-03 and D-18 |
+| Time series have raw and corrected versions only; not an immutable audit record (G); no objection to snapshot copies or to GEI access (tacit) | **Promoted 2026-12-09** as P-22 (tacit non-objection noted) and P-20; D-03 and D-18 |
 | Publish, Provisioning and Acquisition OpenAPI documents at CSKT (G) | **Promoted 2026-12-09** as C-18 (documented fact); P-06 extended |
 | Prototype needed a proxy to call the Web Portal; the Publish API allows cross-origin requests; browser app should not call AQUARIUS (G) | **Recorded 2026-12-09** as P-23 (backend-only AQUARIUS access) |
 
