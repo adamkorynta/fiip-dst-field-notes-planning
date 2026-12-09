@@ -917,7 +917,8 @@
     "D-28 MEF applicability when natural flow is insufficient",
     "D-29 Location alias handling",
     "D-30 Initial modeled network extent",
-    "D-31 Feature allocation to regional phases"
+    "D-31 Feature allocation to regional phases",
+    "D-33 Write-back of DST manual data to AQUARIUS; where calculation rules live"
    ]
   }
  ]

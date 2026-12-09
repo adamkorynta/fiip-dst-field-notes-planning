@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "pending",
   "provenance": "current",
-  "deliveryReceiptId": "435ef565-002a-49c2-9455-84b10873d3ef",
+  "deliveryReceiptId": "5f77ba23-6e23-4cad-9f07-48e2adefdfac",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\02-logical-architecture\\logical-application-architecture.html",
-    "sha256": "c841a77790268c0745d853ab50365e4010b57b994b5bc68a4e50abddc1c55b9e",
-    "bytes": 1021019
+    "sha256": "7b5334fbd5583ac7e05306146dec0ecc15032c067a1a083f61f449835dae3fc2",
+    "bytes": 1021115
   },
   "state": {
     "detail": "read",
@@ -948,13 +948,13 @@
         "file": "logical-application-architecture.visual-check.1440x900.dark.png"
       },
       {
-        "sha256": "5c5f6f70e9b52773fc69b604829bbcc8f7e6322a81465f90b0651cc23243dff2",
-        "bytes": 429945,
+        "sha256": "f42a0ac013560758d662c6d88a2d049bd6f12d0373cb5c30ce9e443e399c6e69",
+        "bytes": 429950,
         "file": "logical-application-architecture.visual-check.2048x1320.light.png"
       },
       {
-        "sha256": "564aafb97823f42a195d9ee56019c7a9443cac68240eafd0ecd9c8789de4b933",
-        "bytes": 420876,
+        "sha256": "e69e1391b088f86c3261845fe02ec2a495912125bfcfa53bd28b6fae3c88a7cb",
+        "bytes": 420880,
         "file": "logical-application-architecture.visual-check.2048x1320.dark.png"
       }
     ]

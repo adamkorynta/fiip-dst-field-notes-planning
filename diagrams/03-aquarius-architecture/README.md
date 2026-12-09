@@ -17,3 +17,4 @@ Not assumed: native AQUARIUS webhooks, HydroCorrect licensing/installation, prop
 
 Not drawn: the contracting relationship between CSKT and Aquatic Informatics (stated in the hosting boundary label and CSKT node explanation only); WebPortal stakeholders.
 - Cards: `Scope` and `Open items` (with `D-` IDs matching the manifest) are the first two cards, as in every diagram (added 2026-12-04).
+- AQUARIUS meeting (2026-12-09, source G): Scope notes that CSKT's tenant documents the Publish v2, Provisioning v1 and Acquisition v2 APIs (C-18); Open items add D-33 (write-back through the Acquisition API; where calculation rules live). Text only; no node, edge or layout change. The Publish API is still the only integration drawn.

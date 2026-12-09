@@ -577,6 +577,7 @@
    "items": [
     "Reconstructed functional view, not a verified implementation",
     "DST integrates through the Publish API, not WebPortal",
+    "CSKT tenant documents Publish v2, Provisioning v1 and Acquisition v2 APIs (C-18)",
     "Aquatic Informatics hosts; CSKT manages data and QA/QC"
    ]
   },
@@ -586,6 +587,7 @@
    "items": [
     "D-03 AQUARIUS API permissions and historical revision capabilities",
     "D-09 Measurement freshness and quality acceptance rules",
+    "D-33 Write-back of DST manual data to AQUARIUS (Acquisition API); where calculation rules live",
     "No native webhooks; optional modules not assumed"
    ]
   }

@@ -12,6 +12,7 @@ Combined, de-duplicated and organized by theme from raw notes taken during the F
 | **D** | Adam Korynta, outcomes of the Wednesday meeting on the 2026-11-16 data-call questions, relayed in chat (no raw file) |
 | **E** | Peter Morris (GEI), meeting report for the 2026-12-02 IT data call with CSKT (Elijah Cahoon, Cody Goklish, Brian Hogenson): [converted text](raw/peter-morris-2026-12-02-it-data-call-report.md) and [original Word document](raw/peter-morris-2026-12-02-it-data-call-report.docx) |
 | **F** | Peter Morris (GEI), meeting report for the 2026-12-03 Data Call 2 with BIA (Craig Eller, Riley Berry) on demand and Water Ticketing: [converted text](raw/peter-morris-2026-12-03-data-call-2-report.md) and [original Word document](raw/peter-morris-2026-12-03-data-call-2-report.docx) |
+| **G** | Adam Korynta, provisional notes from the 2026-12-09 meeting with Aquatic Informatics (Tom Jurenka), relayed in chat (no raw file), plus the OpenAPI documents CSKT's AQUARIUS tenant publishes (checked 2026-12-09) |
 
 - Items tagged **A, B** (or with **C**) were captured independently by more than one note-taker. Items with one tag come from one source only.
 - **B is machine-converted handwriting and is heavily garbled.** B items are used only where the converted text is legible and consistent with A or with other B passages. Numbers or units that could not be read reliably are marked *(unit unclear)* or left out. Check the handwritten PDF before relying on any B-only number.
@@ -350,6 +351,27 @@ Source: Peter Morris's meeting report **(F)**. Attendees: Craig Eller and Riley 
 
 **Follow-up (F):** BIA to provide test demand data and its format. Craig and Riley return to the Program Review and asked to be kept in the loop (contact emails are in the raw report). Open: on-deck requests for tomorrow; the gap between tickets and field operations where ISOs have no iPad; whether operations must be recorded explicitly; which canals and laterals need tail-end sites; scheduled demands in year two; DST hosting.
 
+### 6.9 Meeting with Aquatic Informatics (2026-12-09) (G)
+
+Source: Adam Korynta's provisional notes **(G)**. Attendees: Tom Jurenka (Aquatic Informatics); Elijah Cahoon, Cody Goklish and Brian Hogenson (CSKT); Bryan Thoreson, Peter Morris and Adam Korynta (GEI). Agenda and question list: [aquarius-meeting-agenda.md](../aquarius-meeting-agenda.md). The notes end with an empty bullet; only the four written items are recorded.
+
+**Test environment and load**
+- Tom did not think a separate AQUARIUS test instance is needed. Locations and time series can be zoned so production data stays clearly separate, and the cost of a test instance would not be worth the access the DST needs. He had no concern about rate limiting or about affecting production performance.
+
+**Writing back to AQUARIUS**
+- Brian is concerned about storing DST-entered manual data in AQUARIUS, because FIIP would own that data and CSKT owns the AQUARIUS system.
+- Tom said it is possible to store that data back to AQUARIUS, possibly with a call to store, then run calculations there to keep computation uniform. Peter noted that holding the math rules in AQUARIUS would reduce redundancy from building that tooling in the DST.
+
+**Authentication**
+- AQUARIUS handles OpenID, username and password, or Azure (presumed Microsoft Entra ID).
+- The DST would call AQUARIUS with a machine-to-machine token. DST users would not reuse the Microsoft login CSKT uses, because FIIP owns the DST. DST user sign-in would likely use the same mechanism as Water Ticketing, through BIA's infrastructure.
+
+**Versions of the data**
+- A time series has two versions only: raw data (provisional or accepted) and corrected data. There are no intermediate versions, so an AQUARIUS time series is not immutable for audit purposes and the DST must capture snapshots.
+
+**APIs available at CSKT**
+- Tom pointed to the Swagger (OpenAPI) pages for the Publish and Provisioning APIs and mentioned an acquisition API. The files were read on 2026-12-09: Publish v2, Provisioning v1 and Acquisition v2 are all published on `cskt.aquaticinformatics.net` (see C-18). Findings and the questions they answer are in the agenda's "Documented in the OpenAPI files" table.
+
 ## 7. Reference documents received
 
 Sent to Bryan on 2026-12-01 by Maya Rao Singer (DNRC Compact Implementation Program), with Brian Hogenson (CSKT) copied, and forwarded to the project team on 2026-12-06:
@@ -361,7 +383,7 @@ These answer the notes' requests for updated capacity tables and curves. They ar
 
 ## 8. Possible effects on the architecture (not yet applied)
 
-Rows marked **promoted 2026-12-07** were added to [architecture-reference.md](../architecture-reference.md) as proposed approaches (P-14 to P-17, with open decisions D-28 to D-30) and to diagrams 02 and 05 as explanation text. Other rows have not been applied; each needs a decision on whether to promote it. Earlier promotions (P-08 to P-13) are recorded in the reference and `feature-inventory.md`.
+Rows marked **promoted 2026-12-09** (G) became C-18, P-19 to P-22 and D-33. Rows marked **promoted 2026-12-07** were added to [architecture-reference.md](../architecture-reference.md) as proposed approaches (P-14 to P-17, with open decisions D-28 to D-30) and to diagrams 02 and 05 as explanation text. Other rows have not been applied; each needs a decision on whether to promote it. Earlier promotions (P-08 to P-13) are recorded in the reference and `feature-inventory.md`.
 
 | Observation | Where it may touch the architecture |
 |---|---|
@@ -376,7 +398,7 @@ Rows marked **promoted 2026-12-07** were added to [architecture-reference.md](..
 | Result shown some hours after a decision | Decision workflow (06), ISO instructions (09) |
 | Turnouts and GIS layer update process | Shared GIS (D-12) |
 | Alert 2–3 weeks before a reservoir target elevation | Mass balance outputs (05) |
-| Possible test AQUARIUS instance for dev/test, pending Elijah's check with Aquatic Informatics | GEI test environment and AQUARIUS Publish API integration (diagrams 11–13); not confirmed, so nothing to promote yet |
+| Possible test AQUARIUS instance for dev/test, pending Elijah's check with Aquatic Informatics | **Promoted 2026-12-09** as P-19 (zoned test locations and series, no separate instance; provisional); narrows D-06 |
 | AQUARIUS user groups scoped to DST backend queries; new pump SCADA data possibly unpublished until integrated | AQUARIUS Publish API integration and service credentials (diagrams 03, 13); SCADA-to-AQUARIUS path undecided |
 | Naming aliases resolving AQUARIUS vs Water Ticketing names (and FIIP vs CSKT names, source C) | **Promoted 2026-12-07** as P-15, open decision D-29 |
 | Back-calculated flows with manual-entry fallback; manual losses/spill; values reusable from earlier decision records | Manual entry (C-08), mass balance inputs (05); decision snapshots (06) |
@@ -388,7 +410,7 @@ Rows marked **promoted 2026-12-07** were added to [architecture-reference.md](..
 | Data-quality and recent-override flags; overrides for AQUARIUS flows, ungaged flows and operational capacities | **Promoted 2026-12-07** as P-16 (uses D-09, D-10) |
 | Tabor guide curve and storage-dependent leakage; staff gage entered manually | **Promoted 2026-12-07** as an extension of P-08 (D-26); the gage uses manual entry (C-08) |
 | BIA AWS hosting heard from Craig | **Noted 2026-12-07** under P-07 only; deployment technology stays open (D-22) and production hosting is not approved (C-03, D-01) |
-| Read-only AQUARIUS API account, view groups, provisional data needed because decisions use data available at the time (E) | AQUARIUS Publish API integration and service credentials (diagrams 03, 13); whether provisional data and as-of-date state are exposed is unconfirmed (D-03, D-04) |
+| Read-only AQUARIUS API account, view groups, provisional data needed because decisions use data available at the time (E) | AQUARIUS Publish API integration and service credentials (diagrams 03, 13). **Updated 2026-12-09:** P-20 (machine-to-machine credential), P-22 (raw and corrected versions only); D-03 narrowed |
 | Manual overrides: unclear behavior at next import; weekend processing (E) | Override handling (C-08, diagram 05); may need a stated rule for overrides repeated daily, given synchronization never overwrites active overrides |
 | Per-site data age with stale-data flag; entries color-coded by age; queried versus hand-entered values distinguished (E, F) | Extends P-16 (data-quality and recent-override flags); mass balance inputs (05), decision workflow (06) |
 | DST overrides of demand recording who and when; expected reach losses defaulted from actual loss trend, overridable; gains and losses both ways (F) | Water Ticketing integration (04), mass balance (05), decision records (07); overrides stay separate from synchronized data |
@@ -399,6 +421,10 @@ Rows marked **promoted 2026-12-07** were added to [architecture-reference.md](..
 | DST website can be hosted on AWS (F); otherwise hosting unknown (E: FIIP office, BIA Portland or Denver) | Hosting and ownership (11 to 13); still proposed and not approved (C-03, D-01, D-22) |
 | Telemetry path: field stations, NOAA and DADDS, AQUARIUS Connect, CSKT on-premises server (E) | AQUARIUS reconstructed functional view (03); Elijah's flow diagram is pending |
 | Whole-system view with one area highlighted and the rest faded; workflow ordered reservoirs first (E) | Tabular, GIS and schematic views share operational state (02, 06) |
+| Writing DST-entered data back to AQUARIUS; calculations run in AQUARIUS; ownership concern (G) | **Promoted 2026-12-09** as open decision D-33 (conflicts with a read-only assumption; C-08, C-15, C-17) |
+| Machine-to-machine token for the DST; DST user sign-in through BIA like Water Ticketing, not CSKT's Microsoft login (G) | **Promoted 2026-12-09** as P-20 and P-21; D-02 narrowed, C-07 unchanged |
+| Time series have raw and corrected versions only; not an immutable audit record (G) | **Promoted 2026-12-09** as P-22; D-03 and D-18 |
+| Publish, Provisioning and Acquisition OpenAPI documents at CSKT (G) | **Promoted 2026-12-09** as C-18 (documented fact); P-06 extended |
 
 ## 9. Open questions and conflicts in the notes
 
@@ -408,12 +434,12 @@ Rows marked **promoted 2026-12-07** were added to [architecture-reference.md](..
 - Whether Tabor feeder rate-of-change limit is in cfs per day; units unreadable in B.
 - Attributions of several Wednesday statements (field-trip stops) cannot be matched to speakers.
 - Several B passages could not be converted reliably (for example, target levels expressed as percentages of water from Placid and Jocko, and "stay 18k in reservoir"); they are omitted until checked against the PDF.
-- 68 images are indexed in [images-index.md](images-index.md). Adam's 39 field photos have no GPS. Bryan's 29 field photos (2026-12-02) have GPS and capture times, but they are not yet matched to the places named in these notes. The one image attachment in A (2026-12-03 20:26Z) was not separately identified.
+- 70 images are indexed in [images-index.md](images-index.md). Adam's 39 field photos have no GPS. Bryan's 31 field photos (2026-12-02) have GPS and capture times, but they are not yet matched to the places named in these notes. The one image attachment in A (2026-12-03 20:26Z) was not separately identified.
 - Ashley Creek volume: **A, B** record about 8,000 ac-ft, **C** about 5,000 AF. Peaks of about 300 cfs agree.
 - Whether MEFs must always be met: **A, B** say at all times; **C** heard an exception when natural flow cannot support them. Confirm, and confirm how natural flow is calculated.
 - Which spillway FIIP avoids: **A, B** place an earthen spillway at Tabor; **C** adds that Mission Reservoir's spillway is damaged and is likely the one FIIP avoids using. Both may be true; confirm.
 - "Martin": **C** does not recall who he was; the handwritten PDF may name a surname.
-- AQUARIUS test instance: **D** says one is "likely" possible; **E** says one "does or can exist". Neither is confirmed until Elijah checks with Aquatic Informatics.
+- AQUARIUS test instance: **D** says one is "likely" possible; **E** says one "does or can exist". **G** (2026-12-09, Aquatic Informatics) says none is needed: zoned test locations and series in CSKT's tenant instead (P-19, provisional).
 - **D** and **E** both describe a 2026-12-02 data-call meeting with CSKT; whether they are the same meeting is not stated. D's QA/QC summary and E's (hydrographer, second reviewer, final approver) are consistent; E adds the 8% drift rule.
 - Water order phases: **F** says FIIP uses three (request, active, completed) with "scheduled" deferred to year two; earlier notes recorded three, then four with "conveyance". Confirm the canonical list.
 - Hosting: **F** says the DST can be hosted on AWS; **E** says where it will be hosted is not known. Both are consistent with production hosting being unapproved.

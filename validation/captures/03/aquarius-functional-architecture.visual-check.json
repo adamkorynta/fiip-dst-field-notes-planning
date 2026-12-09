@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "pending",
   "provenance": "current",
-  "deliveryReceiptId": "0b717e8d-851e-4bb1-952f-786ca51142eb",
+  "deliveryReceiptId": "20722bc3-eb33-4088-bf13-c0a5cfcb7709",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\03-aquarius-architecture\\aquarius-functional-architecture.html",
-    "sha256": "98566c3d0a09832671e7b8489c1cc21636c51a24271b20631b10107f998d1d13",
-    "bytes": 985112
+    "sha256": "5ec411a8abd2d18d93b073cd40cbd9cccf971e251a074ecfd3ea25ab649e1f4f",
+    "bytes": 985326
   },
   "state": {
     "detail": "read",
@@ -938,23 +938,23 @@
         "file": "aquarius-functional-architecture.visual-check.html"
       },
       {
-        "sha256": "ccba8dc2b02122a27a836e395d6257a8d7a84435f24690a7074c288009e3c601",
-        "bytes": 228902,
+        "sha256": "7303337deed712f3932be5238c887f8543858057e950ec3bce3876748fe54e81",
+        "bytes": 235252,
         "file": "aquarius-functional-architecture.visual-check.1440x900.light.png"
       },
       {
-        "sha256": "ec79be538a05785f36208bcf4c4041695a8b831eedf73b07cdbb19d8417ae7a9",
-        "bytes": 221250,
+        "sha256": "0046af50452691313a6373bbdf4aed21007ba038876f55b2c74b8e27c44ca30d",
+        "bytes": 227626,
         "file": "aquarius-functional-architecture.visual-check.1440x900.dark.png"
       },
       {
-        "sha256": "db5377c22907b1ac9a9ce85b49fadc8a5b60d30fddfccafda6aaa9d783d95cf2",
-        "bytes": 322413,
+        "sha256": "efbef20dd63a3e27803b9f61c059e4816106c48dd2f02f52957a0ee92ca3e92f",
+        "bytes": 327396,
         "file": "aquarius-functional-architecture.visual-check.2048x1320.light.png"
       },
       {
-        "sha256": "69e51f86a1f49e7bb21db368946d892c06b061d655ac375007dd01528cdbacdc",
-        "bytes": 321354,
+        "sha256": "932b848d267d9bcbff423f8b108dc26e022564a3ce002a8ae51fea5646732e8c",
+        "bytes": 326419,
         "file": "aquarius-functional-architecture.visual-check.2048x1320.dark.png"
       }
     ]

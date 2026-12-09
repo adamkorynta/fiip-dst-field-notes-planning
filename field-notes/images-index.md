@@ -2,7 +2,7 @@
 
 Images from the 2026-12-01 to 2026-12-03 FIIP field trip, with the GPS data found in each file's EXIF metadata.
 
-> **Status.** 68 images are indexed: 39 field photos (Adam), 29 field photos (Bryan) and 1 roster photo (Bryan). **None of Adam's 39 photos carries GPS data, a capture time or a device tag**, so none can be placed on a map. **All 29 of Bryan's field photos carry GPS and a capture time** (2026-12-02, Flathead Indian Reservation). The roster photo has GPS, but it is not a field site (see below).
+> **Status.** 70 images are indexed: 39 field photos (Adam), 31 field photos (Bryan) and 1 roster photo (Bryan). **None of Adam's 39 photos carries GPS data, a capture time or a device tag**, so none can be placed on a map. **All 31 of Bryan's field photos carry GPS and a capture time** (2026-12-02, Flathead Indian Reservation). The roster photo has GPS, but it is not a field site (see below).
 
 ## Adam's field photos (39) — no GPS recorded
 
@@ -55,9 +55,9 @@ Images from the 2026-12-01 to 2026-12-03 FIIP field trip, with the GPS data foun
 - Three older files in the Downloads folder (`Image.jpg`, `Image (1).jpg`, `Image (2).jpg`, dated July 2026) are not part of this set and were left out.
 - The captions describe only what is visible and do not name places. Structures are not identified as particular FIIP facilities. Some photos are travel or town scenes, marked as such.
 
-## Bryan's field photos (29) — GPS present
+## Bryan's field photos (31) — GPS present
 
-Photos Bryan Thoreson took on 2026-12-02 (iPhone 12 mini) and emailed to Adam on 2026-12-08 as original JPEGs with EXIF intact. All 29 carry GPS, a capture time and device tag; positions fall on the Flathead Indian Reservation, unlike the roster photo below. Altitude is metres above sea level from the phone. Captions describe only what is visible; structures are not identified as particular FIIP facilities, and nothing here ties a photo to a named site in the field notes. IMG_7680 and IMG_7705 to IMG_7707 were not in the emails.
+Photos Bryan Thoreson took on 2026-12-02 (iPhone 12 mini) and emailed to Adam on 2026-12-08 as original JPEGs with EXIF intact. All 31 carry GPS, a capture time and device tag; positions fall on the Flathead Indian Reservation, unlike the roster photo below. Altitude is metres above sea level from the phone. Captions describe only what is visible; structures are not identified as particular FIIP facilities, and nothing here ties a photo to a named site in the field notes. IMG_7680 and IMG_7707 were not sent.
 
 | Photo | File | Taken (local) | Latitude, longitude (WGS 84) | Altitude | Map | What is visible |
 |---|---|---|---|---|---|---|
@@ -88,6 +88,8 @@ Photos Bryan Thoreson took on 2026-12-02 (iPhone 12 mini) and emailed to Adam on
 | [![IMG_7702](images/thumbs/IMG_7702.jpg)](images/photos/IMG_7702.jpg) | IMG_7702 | 2026-12-02 14:36 | 47.41368° N, 114.07505° W | 861 m | [OSM](https://www.openstreetmap.org/?mlat=47.413678&mlon=-114.075050#map=17/47.413678/-114.075050) | Creek seen from a road guardrail, bare cottonwoods |
 | [![IMG_7703](images/thumbs/IMG_7703.jpg)](images/photos/IMG_7703.jpg) | IMG_7703 | 2026-12-02 14:36 | 47.41363° N, 114.07510° W | 861 m | [OSM](https://www.openstreetmap.org/?mlat=47.413631&mlon=-114.075097#map=17/47.413631/-114.075097) | Creek seen from a road guardrail, with a structure edge in the foreground |
 | [![IMG_7704](images/thumbs/IMG_7704.jpg)](images/photos/IMG_7704.jpg) | IMG_7704 | 2026-12-02 14:36 | 47.41362° N, 114.07510° W | 863 m | [OSM](https://www.openstreetmap.org/?mlat=47.413619&mlon=-114.075097#map=17/47.413619/-114.075097) | Creek bank with a gage house and instrument mast beside a guardrail |
+| [![IMG_7705](images/thumbs/IMG_7705.jpg)](images/photos/IMG_7705.jpg) | IMG_7705 | 2026-12-02 14:39 | 47.41361° N, 114.07292° W | 865 m | [OSM](https://www.openstreetmap.org/?mlat=47.413608&mlon=-114.072922#map=17/47.413608/-114.072922) | Narrow creek channel through dry grass, with a rock-lined bank at left |
+| [![IMG_7706](images/thumbs/IMG_7706.jpg)](images/photos/IMG_7706.jpg) | IMG_7706 | 2026-12-02 14:39 | 47.41360° N, 114.07288° W | 865 m | [OSM](https://www.openstreetmap.org/?mlat=47.413597&mlon=-114.072883#map=17/47.413597/-114.072883) | Same narrow channel, from slightly further along |
 | [![IMG_7708](images/thumbs/IMG_7708.jpg)](images/photos/IMG_7708.jpg) | IMG_7708 | 2026-12-02 14:46 | 47.41466° N, 114.07566° W | 864 m | [OSM](https://www.openstreetmap.org/?mlat=47.414658&mlon=-114.075661#map=17/47.414658/-114.075661) | Footbridge over a small weir on a rocky creek, mountains behind |
 | [![IMG_7709](images/thumbs/IMG_7709.jpg)](images/photos/IMG_7709.jpg) | IMG_7709 | 2026-12-02 14:47 | 47.41464° N, 114.07570° W | 860 m | [OSM](https://www.openstreetmap.org/?mlat=47.414642&mlon=-114.075700#map=17/47.414642/-114.075700) | Fenced concrete channel with teal and white gate or screen equipment |
 

@@ -104,6 +104,37 @@ The DST is designed to be used daily on provisional data only, so these matter m
 - Confirm the AQUARIUS version and licensed modules in use at CSKT.
 - Elijah to report on his checks: test instance, input re-run, read-only API account.
 
+## Answers captured (provisional)
+
+Provisional notes from the meeting, as stated by the participants. Not confirmed in writing. Promoted on 2026-12-09 to `architecture-reference.md` as P-19 to P-22 and D-33 (proposed or open, not established). Question numbers refer to the lists above.
+
+| Items | Answer (who said it) | Effect on the architecture |
+|---|---|---|
+| 1-3, 7 | No separate AQUARIUS test instance is needed. Locations and time series can be zoned off so test data is clearly separate from production, and a test instance would not be worth its cost for the access the DST needs. No concern about rate limiting or performance impact on production use (Tom). | Narrows D-06 for AQUARIUS. Diagrams 11-13 assume separate test and production external systems; a zoned set of locations and series in CSKT's tenant is the alternative. Still to confirm in writing. |
+| 38 | Writing DST-entered data back to AQUARIUS is possible: a store call, then calculations in AQUARIUS to keep computation uniform (Tom). Peter noted that centralizing the calculation rules in AQUARIUS would avoid rebuilding that tooling in the DST. Brian is concerned about FIIP-owned, manually entered data living in CSKT's system. | Conflicts with the current read-only assumption and with keeping manual measurements and overrides separate from synchronized data (C-08, C-17). Open: data ownership, and where calculation rules live. |
+| 16, 20, 21 | AQUARIUS supports OpenID, username and password, and Azure sign-in (presumed to be Microsoft Entra ID; to confirm). The DST would call AQUARIUS with a machine-to-machine token (Tom). | Supports separating service credentials from interactive sign-in (C-12). |
+| 17, 21 | DST users would not reuse the Microsoft login CSKT uses, because FIIP owns the DST. User sign-in would likely follow the Water Ticketing mechanism, through BIA's infrastructure. | Moves D-02 and C-07 (Entra as a candidate) toward the BIA identity path; still unconfirmed. |
+| 43, 44 | A time series has only two versions: raw data (provisional or accepted) and corrected data, with no intermediate versions. The time series is therefore not immutable (Tom). | The DST must capture its own snapshots for audit and finalized decisions (D-18); AQUARIUS history cannot serve as the record. |
+
+Still open from this list: all other questions; the last bullet of the notes was blank.
+
+## Documented in the OpenAPI files (checked 2026-12-09)
+
+CSKT's tenant publishes three API descriptions, all readable without signing in. The Acquisition API Tom mentioned is at `https://cskt.aquaticinformatics.net/AQUARIUS/Acquisition/v2/swagger-ui/` (description file: `.../Acquisition/v2/openapi`). The other two are `.../AQUARIUS/publish/v2/swagger-ui/` and `.../AQUARIUS/provisioning/v1/swagger-ui/`. This is what the files say; whether CSKT's DST account may use each operation is still D-03.
+
+| Items | What the files document |
+|---|---|
+| 4 | Publish v2 reads locations, time series (raw and corrected), field visits, rating models and curves, units, parameters, tags, approvals, grades and qualifiers. |
+| 7 | No rate limits or throttling are documented in any of the three APIs. |
+| 11-13 | The time series list takes a changes-since token and a data or attribute change filter, which supports incremental polling. No webhook or event operations appear in any API (consistent with C-05). |
+| 16, 20-21 | All three declare basic credentials; `POST /session` returns a session token (kept alive up to an hour; `GetAuthToken` is deprecated). Provisioning also manages OpenID Connect configuration and user types (OpenID Connect, Active Directory, AQUARIUS identity, password). A client-credential token flow is not described. |
+| 22 | Provisioning's audit trail covers user, user-role and role records only; no log of data access is documented. |
+| 23 | Provisioning has location folders and tags, and Publish lists tags; how CSKT's location groups map onto these is not verified. |
+| 6 | Provisioning can assign user roles per location and per location folder, which could scope a DST account. |
+| 35 | Time series reads accept a `UtcOffset` to force the offset of returned times; the portal's fixed UTC-6 convention is a configuration, not an API limit. |
+| 38 | Acquisition v2 writes: append points (no existing points modified), overwrite points in a time range, update reflected series, append grades and notes, upload field visits and attachments. Provisioning can create basic, calculated (with a formula), reflected and statistical time series, so calculation rules could live in AQUARIUS. This bears on D-33. |
+| 41-45 | Publish v2 lists approvals, grades and qualifiers, and has transaction lists for approvals, corrections and metadata changes. Raw and corrected signals are separate calls. Whether these let a past state be rebuilt is not assessed (P-22). |
+
 ## Actions to capture (fill in during the meeting)
 
 | Action | Owner | Due |

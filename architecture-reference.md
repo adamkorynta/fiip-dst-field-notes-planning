@@ -61,6 +61,8 @@ GIS ownership and hosting are **TBD** (D-12).
 - **No native webhooks assumed** (C-05). Optional modules (for example HydroCorrect) are **not assumed installed or licensed**.
 - AQUARIUS authentication is not assumed to be reusable by the DST (C-12).
 - Interaction is outbound from the DST: proposed near-real-time **polling**; historical corrections reconciled where available APIs support it (D-03).
+- CSKT's tenant documents three REST APIs (C-18): **Publish v2** (read), **Provisioning v1** (configuration) and **Acquisition v2** (write). The DST's integration remains the Publish API (C-04). Whether the DST also writes to AQUARIUS is open (D-33).
+- AQUARIUS time series hold only a raw version (provisional or accepted) and a corrected version, so AQUARIUS is not an immutable record; the DST keeps its own input snapshots (P-22).
 - Feedback loop: ISO physical changes may later appear as hydrologic observations in AQUARIUS — an **indirect observational loop**, not DST control.
 
 ### Water Ticketing System
@@ -220,6 +222,7 @@ Semantic identifiers: node IDs in diagram 02 are the canonical set (for example 
 | C-15 | Water balance consumes locally resolved inputs and never queries external systems during calculation. Shared GIS is consumed independently by Water Ticketing and the DST. |
 | C-16 | CSKT measurement QA/QC in AQUARIUS follows a 3-step process, one more level of review than the USGS two-step QA/QC process. The individual steps and role assignments are not defined here. Shown on node `qa_class` ("Quality + Approval") in diagram 03. |
 | C-17 | In AQUARIUS, manual field measurements are an input within the monthly 3-step QA/QC process (hydrologist review), not a separate step, and missing data is backfilled from the logger. CSKT does not manually enter data into AQUARIUS for locations without telemetry; the DST manual-entry capability (C-08) bridges that gap for water balance. Shown on `fieldmeas`, `intake_field` and `qa_review` in diagram 03. |
+| C-18 | CSKT's AQUARIUS tenant (`cskt.aquaticinformatics.net`) publishes OpenAPI documentation for three REST APIs, checked 2026-12-09: **Publish v2** (`/AQUARIUS/publish/v2/swagger-ui/`; reads locations, time series, raw and corrected data, approvals, grades, qualifiers, corrections, ratings and field visits), **Provisioning v1** (`/AQUARIUS/provisioning/v1/swagger-ui/`; configures locations, time series, users, roles, parameters and approval levels) and **Acquisition v2** (`/AQUARIUS/Acquisition/v2/swagger-ui/`; appends or overwrites time-series points, appends grades and notes, uploads field visits and attachments). All three declare basic credentials with a session token. The existence of write and configuration APIs does not authorize the DST to use them (D-33). *(Documented fact from the OpenAPI files; the first two URLs were given by the Aquatic Informatics representative.)* |
 
 ### 10.2 Proposed implementation approaches
 
@@ -230,7 +233,7 @@ Semantic identifiers: node IDs in diagram 02 are the canonical set (for example 
 | P-03 | Background integrations use service credentials, separate from interactive user sessions; test and production credentials separately authorized. |
 | P-04 | Event-triggered demand retrieval: demand-updated notification via a message queue, then retrieval. Plus manual refresh and periodic reconciliation. |
 | P-05 | GEI-hosted test servers for development and acceptance testing. |
-| P-06 | Near-real-time AQUARIUS polling; reconcile historical corrections where APIs support it. |
+| P-06 | Near-real-time AQUARIUS polling; reconcile historical corrections where APIs support it. The Publish API documents a changes-since token on its time series list, and lists of corrections, approval transactions and metadata changes (C-18); whether CSKT's account can read them is D-03. |
 | P-07 | BIA as potential production host (subject to approval, D-01). BIA's AWS was mentioned in the 2026-12 field trip as a likely hosting environment; that is not a decision (D-22). |
 | P-08 | Reservoir reference data administered in the DST alongside the other compact reference data: CITT capacity tables and curves, seasonal target and minimum pool elevations, operating versus total capacity. Seasonal guide curves (for example Tabor's spawning-habitat bands) and storage-dependent leakage curves (Tabor to Dry Creek; the curve is being developed by FIIP/CSKT staff) are part of this data. Source and update process: D-26. *(From the 2026-12 field trip; proposed, not confirmed.)* |
 | P-09 | BiOp nodes and an adjustable BiOp flow schedule administered in the DST as reference data separate from MEFs and TIFs, with the BiOp memo available to users. Applied by the Rule Resolver. Source and update process: D-26. *(Field trip; proposed.)* |
@@ -243,17 +246,21 @@ Semantic identifiers: node IDs in diagram 02 are the canonical set (for example 
 | P-16 | The Input Resolver and Data Views flag questionable or out-of-date inputs and recent overrides of a data point. Overrides are available for flows pulled from AQUARIUS, flows at ungaged points and operational (as opposed to design) capacities, all held in Manual + Overrides (C-08). Freshness rules: D-09; precedence and expiry: D-10. *(Field trip, source C; proposed.)* |
 | P-17 | The modeled network may extend up to Placid Creek (Upper and Lower Jocko Reservoirs and the Middle Fork and North Fork Jocko diversions feeding the Tabor Feeder) and include Crow Reservoir storage, Crow pump flows and Pablo, with Mission North reservoirs and MEF points (Mud Creek, Middle Crow, South Crow) shown with status. Scope and phasing: D-30. *(Field trip, source C; proposed.)* |
 | P-18 | Phased, region-by-region delivery: Phase 1 is the proposal (this portfolio and the field trip); Phase 2 delivers the DST supporting the Mission South region; Phase 3 adds Mission North; Phase 4 adds Jocko; Phase 5 adds Little Bitterroot. Phases are budget periods: each phase's budget funds development of its region and maintenance of the regions already delivered. Maintenance is ongoing throughout the year and is not specific to a region; only its budget is coupled to the region being developed. The target for each added region is production ready at the start of its season (April 15). Test and production stay separate (C-14) and BIA production hosting is still not approved (C-03, D-01). Phase dates, feature allocation and maintenance terms: D-31, D-32. *(GEI planning; proposed, not agreed with FIIP.)* |
+| P-19 | AQUARIUS test access uses **zoned test locations and time series inside CSKT's existing tenant**, separated from production data, instead of a separate test instance. The Aquatic Informatics representative said a separate instance would not be worth its cost for the access needed, and raised no concern about rate limiting or effect on production performance (the OpenAPI files document no rate limits). Narrows D-06 for AQUARIUS only; C-14 still applies to the DST. *(AQUARIUS meeting 2026-12-09, source G; provisional, not confirmed in writing.)* |
+| P-20 | The DST calls AQUARIUS with a **machine-to-machine service credential**, not a person's login (extends P-03). AQUARIUS supports OpenID Connect, username and password, and Azure sign-in (presumed Microsoft Entra ID; to confirm). The OpenAPI files describe session-token authentication (`POST /session`, token kept alive up to one hour); whether an OAuth-style client-credential flow is available is unconfirmed (D-03). *(Source G and C-18; proposed.)* |
+| P-21 | DST **user** sign-in would likely use the same mechanism as Water Ticketing, through BIA's infrastructure. DST users would not reuse the Microsoft login CSKT uses, because FIIP owns the DST. Microsoft Entra ID as the provider stays unconfirmed (C-07); D-02 remains open. *(Source G; provisional.)* |
+| P-22 | AQUARIUS time series have two versions only: raw data (provisional or accepted) and corrected data, with no intermediate versions, so AQUARIUS history is not an immutable audit record. The DST captures its own snapshot of the inputs behind a finalized decision (C-11) instead of relying on AQUARIUS to reproduce them. Whether the Publish API correction and approval history could rebuild a past state is not assessed (D-03, D-18). *(Source G; provisional.)* |
 
 ### 10.3 Unresolved decisions (do not invent answers)
 
 | ID | Decision |
 |---|---|
 | D-01 | BIA production hosting approval |
-| D-02 | Authentication provider and tenant arrangements; cross-organizational identity federation; whether the provider is the same one used by AQUARIUS Cloud and Water Ticketing |
-| D-03 | AQUARIUS API permissions and historical revision capabilities |
+| D-02 | Authentication provider and tenant arrangements; cross-organizational identity federation. Proposed direction: DST users sign in through BIA's infrastructure like Water Ticketing, not through CSKT's Microsoft login (P-21); AQUARIUS service access is separate (P-20). Whether Entra ID is the provider remains open |
+| D-03 | AQUARIUS API permissions (which of the documented Publish API operations CSKT's DST account can use, and whether a client-credential flow exists) and historical revision capabilities (raw and corrected versions only, P-22; whether corrections and approval history can rebuild a past state) |
 | D-04 | Final GEI test hosting arrangement |
 | D-05 | Actual DST roles and permissions; security authorization requirements |
-| D-06 | Availability of external-system test interfaces |
+| D-06 | Availability of external-system test interfaces. AQUARIUS: zoned test locations and series in CSKT's tenant proposed (P-19); Water Ticketing and GIS still open |
 | D-07 | Water Ticketing demand retrieval interface |
 | D-08 | Message queue technology and event schema |
 | D-09 | Measurement freshness and quality acceptance rules |
@@ -280,6 +287,7 @@ Semantic identifiers: node IDs in diagram 02 are the canonical set (for example 
 | D-30 | Modeled network extent for each regional phase (P-18): which of Placid Creek and the Jocko reservoirs and diversions, Crow Reservoir and pumps, Pablo, and Mission North reservoirs and MEF points belong to which phase |
 | D-31 | Feature allocation to regional phases: which features (F-nn) each phase delivers, which are shared foundation built once (for example in Phase 2) and which are regional configuration, and how the feature inventory's Initial / Year 2 / Later values map onto phases |
 | D-32 | Phase schedule and maintenance terms: the calendar year of each April 15 target, what "production ready" requires per region (readiness criteria in diagram 12), when development ends and maintenance begins, whether earlier regions are maintained while later ones are developed, and who maintains each phase (related to D-24) |
+| D-33 | Whether DST-entered manual measurements are written back to AQUARIUS, and where calculation rules live. Writing is technically possible through the Acquisition API (append points) and AQUARIUS could then run the calculations to keep computation uniform; centralizing the rules there would reduce rebuilding that tooling in the DST. Open: CSKT's concern about FIIP-owned data stored in a CSKT-owned system, data ownership and retention, and how this fits C-08 (separate manual data), C-15 (water balance reads locally resolved inputs) and C-17 (CSKT does not enter data for non-telemetry locations). *(AQUARIUS meeting 2026-12-09, source G.)* |
 
 ---
 

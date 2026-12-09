@@ -167,7 +167,7 @@
           {
             "label": "Image index with GPS",
             "path": "field-notes/images-index.md",
-            "description": "39 field photos from Adam (no GPS: Teams stripped it), 29 field photos from Bryan (GPS and capture time, 2026-12-02) and one roster photo (GPS is in California, not a field site), with thumbnails."
+            "description": "39 field photos from Adam (no GPS: Teams stripped it), 31 field photos from Bryan (GPS and capture time, 2026-12-02) and one roster photo (GPS is in California, not a field site), with thumbnails."
           },
           {
             "label": "IMG_7731.jpg — attendee roster",
@@ -196,11 +196,11 @@
   },
   "decisions": {
     "D-01": "BIA production hosting approval",
-    "D-02": "Authentication provider, tenant arrangements, cross-organizational identity federation; same provider as AQUARIUS Cloud and Water Ticketing?",
-    "D-03": "AQUARIUS API permissions and historical revision capabilities",
+    "D-02": "Authentication provider, tenant arrangements, cross-organizational identity federation; proposed: DST users sign in through BIA like Water Ticketing (P-21)",
+    "D-03": "AQUARIUS API permissions (documented Publish operations, client-credential flow) and historical revision capabilities (raw and corrected only)",
     "D-04": "Final GEI test hosting arrangement",
     "D-05": "Actual DST roles and permissions; security authorization requirements",
-    "D-06": "Availability of external-system test interfaces",
+    "D-06": "Availability of external-system test interfaces (AQUARIUS: zoned test series in CSKT tenant proposed, P-19)",
     "D-07": "Water Ticketing demand retrieval interface",
     "D-08": "Message queue technology and event schema",
     "D-09": "Measurement freshness and quality acceptance rules",
@@ -226,7 +226,8 @@
     "D-29": "Location alias handling across FIIP, CSKT, AQUARIUS and Water Ticketing",
     "D-30": "Modeled network extent for each regional phase",
     "D-31": "Feature allocation to regional phases",
-    "D-32": "Phase schedule (April 15 targets) and maintenance terms"
+    "D-32": "Phase schedule (April 15 targets) and maintenance terms",
+    "D-33": "Write-back of DST-entered manual data to AQUARIUS and where calculation rules live (Acquisition API; data ownership)"
   },
   "decisionOwners": {
     "D-01": "BIA (with FIIP)",
@@ -260,7 +261,8 @@
     "D-29": "FIIP with CSKT",
     "D-30": "FIIP with GEI",
     "D-31": "FIIP with GEI",
-    "D-32": "FIIP with GEI (BIA for production hosting)"
+    "D-32": "FIIP with GEI (BIA for production hosting)",
+    "D-33": "FIIP with CSKT (Aquatic Informatics and GEI advise)"
   },
   "diagrams": [
     {
@@ -346,7 +348,8 @@
         "D-28",
         "D-29",
         "D-30",
-        "D-31"
+        "D-31",
+        "D-33"
       ]
     },
     {
@@ -382,7 +385,8 @@
       },
       "unresolvedDecisions": [
         "D-03",
-        "D-09"
+        "D-09",
+        "D-33"
       ]
     },
     {
