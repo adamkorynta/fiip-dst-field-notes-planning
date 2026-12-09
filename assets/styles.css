@@ -138,6 +138,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .tablewrap { margin: .9rem 0; overflow-x: auto; border: 1px solid var(--line); border-radius: .5rem; }
 .doc table { border-collapse: collapse; width: 100%; font-size: .88rem; }
 .doc th, .doc td { padding: .45rem .7rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+/* Keep short ID cells such as AQ-04 or D-12 on one line when a long column squeezes the table. */
+.doc th:first-child, .doc td:first-child { min-width: 3.5rem; }
 .doc th { background: var(--panel-2); font-weight: 600; white-space: nowrap; }
 .doc tbody tr:last-child td { border-bottom: 0; }
 .doc tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--panel-2) 45%, transparent); }
