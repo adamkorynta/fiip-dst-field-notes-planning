@@ -408,7 +408,7 @@ Rows marked **promoted 2026-12-07** were added to [architecture-reference.md](..
 - Whether Tabor feeder rate-of-change limit is in cfs per day; units unreadable in B.
 - Attributions of several Wednesday statements (field-trip stops) cannot be matched to speakers.
 - Several B passages could not be converted reliably (for example, target levels expressed as percentages of water from Placid and Jocko, and "stay 18k in reservoir"); they are omitted until checked against the PDF.
-- 39 field photos are indexed in [images-index.md](images-index.md); they have no GPS, so they are not tied to the places named in these notes. The one image attachment in A (2026-12-03 20:26Z) was not separately identified.
+- 68 images are indexed in [images-index.md](images-index.md). Adam's 39 field photos have no GPS. Bryan's 29 field photos (2026-12-02) have GPS and capture times, but they are not yet matched to the places named in these notes. The one image attachment in A (2026-12-03 20:26Z) was not separately identified.
 - Ashley Creek volume: **A, B** record about 8,000 ac-ft, **C** about 5,000 AF. Peaks of about 300 cfs agree.
 - Whether MEFs must always be met: **A, B** say at all times; **C** heard an exception when natural flow cannot support them. Confirm, and confirm how natural flow is calculated.
 - Which spillway FIIP avoids: **A, B** place an earthen spillway at Tabor; **C** adds that Mission Reservoir's spillway is damaged and is likely the one FIIP avoids using. Both may be true; confirm.
