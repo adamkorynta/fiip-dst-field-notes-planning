@@ -46,6 +46,11 @@
       "description": "Printable worksheet for FIIP and CITT reviewers to set priority on the 22 features heard on the field trip."
     },
     {
+      "label": "AQUARIUS meeting agenda",
+      "path": "aquarius-meeting-agenda.md",
+      "description": "Proposed agenda and prioritized questions for the Aquatic Informatics meeting (test instance, Publish API scope, provisional data, revisions)."
+    },
+    {
       "label": "Project README",
       "path": "README.md",
       "description": "How to view, edit and regenerate the portfolio."

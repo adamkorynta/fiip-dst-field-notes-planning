@@ -36,7 +36,8 @@ export function renderMarkdown(src, opts = {}) {
 
   function list(i, indent) {
     const ordered = /\d+\./.test(listMatch(lines[i])[2]);
-    let out = `<${ordered ? "ol" : "ul"}>`;
+    const first = parseInt(listMatch(lines[i])[2], 10);
+    let out = ordered ? (first > 1 ? `<ol start="${first}">` : "<ol>") : "<ul>";
     while (i < lines.length) {
       const m = listMatch(lines[i]);
       if (!m || m[1].length < indent) break;
