@@ -383,7 +383,7 @@ These answer the notes' requests for updated capacity tables and curves. They ar
 
 ## 8. Possible effects on the architecture (not yet applied)
 
-Rows marked **promoted 2026-12-09** (G) became C-18, P-19 to P-22 and D-33. Rows marked **promoted 2026-12-07** were added to [architecture-reference.md](../architecture-reference.md) as proposed approaches (P-14 to P-17, with open decisions D-28 to D-30) and to diagrams 02 and 05 as explanation text. Other rows have not been applied; each needs a decision on whether to promote it. Earlier promotions (P-08 to P-13) are recorded in the reference and `feature-inventory.md`.
+Rows marked **promoted 2026-12-09** (G) became C-18, P-19 to P-23 and D-33. Rows marked **promoted 2026-12-07** were added to [architecture-reference.md](../architecture-reference.md) as proposed approaches (P-14 to P-17, with open decisions D-28 to D-30) and to diagrams 02 and 05 as explanation text. Other rows have not been applied; each needs a decision on whether to promote it. Earlier promotions (P-08 to P-13) are recorded in the reference and `feature-inventory.md`.
 
 | Observation | Where it may touch the architecture |
 |---|---|
@@ -425,6 +425,7 @@ Rows marked **promoted 2026-12-09** (G) became C-18, P-19 to P-22 and D-33. Rows
 | Machine-to-machine token for the DST; DST user sign-in through BIA like Water Ticketing, not CSKT's Microsoft login (G) | **Promoted 2026-12-09** as P-20 and P-21; D-02 narrowed, C-07 unchanged |
 | Time series have raw and corrected versions only; not an immutable audit record (G) | **Promoted 2026-12-09** as P-22; D-03 and D-18 |
 | Publish, Provisioning and Acquisition OpenAPI documents at CSKT (G) | **Promoted 2026-12-09** as C-18 (documented fact); P-06 extended |
+| Prototype needed a proxy to call the Web Portal; the Publish API allows cross-origin requests; browser app should not call AQUARIUS (G) | **Recorded 2026-12-09** as P-23 (backend-only AQUARIUS access) |
 
 ## 9. Open questions and conflicts in the notes
 
