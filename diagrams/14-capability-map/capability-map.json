@@ -72,7 +72,8 @@
      "f41",
      "f49",
      "f53",
-     "f59"
+     "f59",
+     "f64"
     ],
     "note": "In the field notes but in no diagram yet; candidates for the reference and diagrams."
    },
@@ -106,9 +107,10 @@
      "f05",
      "f17",
      "f26",
-     "f41"
+     "f41",
+     "f64"
     ],
-    "note": "Deferred in the notes: scheduled orders (year 2), trended losses, secretarial ditches, optional layers."
+    "note": "Deferred: scheduled orders (year 2), trended losses, secretarial ditches, optional layers, phone entry by ISOs."
    }
   ]
  },
@@ -119,7 +121,7 @@
   {
    "id": "dst",
    "label": "FIIP DST feature inventory",
-   "sublabel": "PROPOSED - 63 features, 10 capability areas"
+   "sublabel": "PROPOSED - 64 features, 10 capability areas"
   },
   {
    "id": "ca1",
@@ -131,7 +133,7 @@
    "id": "ca2",
    "label": "CA-2 Manual data and inputs",
    "parent": "dst",
-   "sublabel": "6 features"
+   "sublabel": "7 features"
   },
   {
    "id": "ca3",
@@ -289,6 +291,12 @@
   {
    "id": "f17",
    "label": "F-17 Trended losses and gains",
+   "parent": "ca2",
+   "sublabel": "Later - notes only"
+  },
+  {
+   "id": "f64",
+   "label": "F-64 Phone entry of measurements by ISOs",
    "parent": "ca2",
    "sublabel": "Later - notes only"
   },
@@ -618,7 +626,8 @@
     "D-25 Historical retention",
     "D-26 Source and update process for reservoir and BiOp reference data",
     "D-27 Secretarial ditch accounting approach",
-    "D-31 Feature allocation to regional phases"
+    "D-31 Feature allocation to regional phases",
+    "D-34 Network exposure of the DST (public or restricted)"
    ]
   }
  ]

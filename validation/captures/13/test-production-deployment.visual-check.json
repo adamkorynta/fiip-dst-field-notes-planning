@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "pending",
   "provenance": "current",
-  "deliveryReceiptId": "83059165-7416-467e-8f7c-116f2e815c3f",
+  "deliveryReceiptId": "5fd7aadb-196f-4400-a4a8-c0c3b065f427",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\13-deployment-architecture\\test-production-deployment.html",
-    "sha256": "85b62bfaa23d9672f06445a27b91a7297fab4de2e501de4f88ac7854c9330b5a",
-    "bytes": 1034455
+    "sha256": "e078d6ff6af10279f507626c749fe660900f36ddfb2e2c0da83b7e0accba3bc6",
+    "bytes": 1034490
   },
   "state": {
     "detail": "read",
@@ -948,13 +948,13 @@
         "file": "test-production-deployment.visual-check.1440x900.dark.png"
       },
       {
-        "sha256": "550e38673be8a694f7681e2f12cc39d5e79bf385742e34261dadb3cdc68690fe",
-        "bytes": 413365,
+        "sha256": "23310c235ea20ad1c410a778a73ee57594d90dab5abc29d1db561907fa970831",
+        "bytes": 414299,
         "file": "test-production-deployment.visual-check.2048x1320.light.png"
       },
       {
-        "sha256": "ee7e3716b0812668784221499efbe298839c9f889a0ffc59b68c9d332f38434e",
-        "bytes": 404763,
+        "sha256": "ca263eca1b979359140c0d8bee2eb702edb25510ba616627f9de5c7b542928a4",
+        "bytes": 405725,
         "file": "test-production-deployment.visual-check.2048x1320.dark.png"
       }
     ]

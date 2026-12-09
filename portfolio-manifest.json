@@ -227,7 +227,8 @@
     "D-30": "Modeled network extent for each regional phase",
     "D-31": "Feature allocation to regional phases",
     "D-32": "Phase schedule (April 15 targets) and maintenance terms",
-    "D-33": "Write-back of DST-entered manual data to AQUARIUS and where calculation rules live (Acquisition API; data ownership)"
+    "D-33": "Write-back of DST-entered manual data to AQUARIUS and where calculation rules live (Acquisition API; data ownership)",
+    "D-34": "Network exposure of the DST: public or restricted, including phone access for ISOs"
   },
   "decisionOwners": {
     "D-01": "BIA (with FIIP)",
@@ -262,7 +263,8 @@
     "D-30": "FIIP with GEI",
     "D-31": "FIIP with GEI",
     "D-32": "FIIP with GEI (BIA for production hosting)",
-    "D-33": "FIIP with CSKT (Aquatic Informatics and GEI advise)"
+    "D-33": "FIIP with CSKT (Aquatic Informatics and GEI advise)",
+    "D-34": "FIIP with BIA and GEI"
   },
   "diagrams": [
     {
@@ -769,7 +771,8 @@
         "D-06",
         "D-22",
         "D-23",
-        "D-24"
+        "D-24",
+        "D-34"
       ]
     },
     {
@@ -777,7 +780,7 @@
       "number": "14",
       "title": "Feature Capability Map",
       "category": "System Architecture",
-      "description": "Proposed DST feature inventory as a capability map: 63 features in 10 capability areas, marked by phase and by whether diagrams, field notes or both support them.",
+      "description": "Proposed DST feature inventory as a capability map: 64 features in 10 capability areas, marked by phase and by whether diagrams, field notes or both support them.",
       "audience": "FIIP, CSKT, BIA and DST project stakeholders",
       "archifyType": "tree",
       "source": "diagrams/14-capability-map/capability-map.json",
@@ -818,7 +821,8 @@
         "D-25",
         "D-26",
         "D-27",
-        "D-31"
+        "D-31",
+        "D-34"
       ]
     },
     {

@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "tree",
   "quality": "showcase",
-  "startedAt": "2026-12-07T23:08:14.003Z",
+  "startedAt": "2026-12-09T22:05:54.292Z",
   "specification": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\14-capability-map\\capability-map.json",
-    "sha256": "d1051024e4d25aaca3f50373eb43f5870892f60033a5addb9334cc34fc87115a",
-    "bytes": 13790
+    "sha256": "cd8292ed3c7e56fa74c741b2ae4899b1493e0c8dd231b0243ef9dce848fdc17c",
+    "bytes": 14022
   },
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\14-capability-map\\capability-map.html",
-    "sha256": "ae414dafe2bec5b1fb9d6e993c62cf0f04833cf4f5f05d13201435bf6fd13760",
-    "bytes": 1061071
+    "sha256": "fdda4484813bfaa9720bab50fd6bc62502a5e37ffaef4de9715f73c523844323",
+    "bytes": 1062765
   },
   "stages": {
     "validate": {
@@ -38,8 +38,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "d1051024e4d25aaca3f50373eb43f5870892f60033a5addb9334cc34fc87115a",
-          "bytes": 13790
+          "sha256": "cd8292ed3c7e56fa74c741b2ae4899b1493e0c8dd231b0243ef9dce848fdc17c",
+          "bytes": 14022
         },
         "validation": {
           "checksPassed": 9,
@@ -54,7 +54,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 1300,
+      "durationMs": 1190,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -68,19 +68,19 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "60441871-f287-4577-ad0e-6d2cd41a648b",
+        "receiptId": "c2290b18-0939-4f17-8e53-bcabe70c62bc",
         "ok": true,
         "command": "deliver",
         "type": "tree",
         "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\14-capability-map\\capability-map.json",
         "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\14-capability-map\\capability-map.html",
         "specification": {
-          "sha256": "d1051024e4d25aaca3f50373eb43f5870892f60033a5addb9334cc34fc87115a",
-          "bytes": 13790
+          "sha256": "cd8292ed3c7e56fa74c741b2ae4899b1493e0c8dd231b0243ef9dce848fdc17c",
+          "bytes": 14022
         },
         "artifact": {
-          "sha256": "ae414dafe2bec5b1fb9d6e993c62cf0f04833cf4f5f05d13201435bf6fd13760",
-          "bytes": 1061071
+          "sha256": "fdda4484813bfaa9720bab50fd6bc62502a5e37ffaef4de9715f73c523844323",
+          "bytes": 1062765
         },
         "validation": {
           "checksPassed": 9,
@@ -111,7 +111,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 490,
+      "durationMs": 493,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -123,8 +123,8 @@
         "ok": true,
         "file": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\14-capability-map\\capability-map.html",
         "artifact": {
-          "sha256": "ae414dafe2bec5b1fb9d6e993c62cf0f04833cf4f5f05d13201435bf6fd13760",
-          "bytes": 1061071
+          "sha256": "fdda4484813bfaa9720bab50fd6bc62502a5e37ffaef4de9715f73c523844323",
+          "bytes": 1062765
         },
         "checks": [
           {
@@ -238,18 +238,18 @@
             },
             "minimumSourceTextPx": 11,
             "minimumProjectedTextPx": 11,
-            "semanticTextCount": 148
+            "semanticTextCount": 150
           },
           "issues": []
         },
         "provenance": "current",
-        "deliveryReceiptId": "60441871-f287-4577-ad0e-6d2cd41a648b"
+        "deliveryReceiptId": "c2290b18-0939-4f17-8e53-bcabe70c62bc"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 4788,
+      "durationMs": 5347,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -269,11 +269,11 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "60441871-f287-4577-ad0e-6d2cd41a648b",
+        "deliveryReceiptId": "c2290b18-0939-4f17-8e53-bcabe70c62bc",
         "artifact": {
           "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\14-capability-map\\capability-map.html",
-          "sha256": "ae414dafe2bec5b1fb9d6e993c62cf0f04833cf4f5f05d13201435bf6fd13760",
-          "bytes": 1061071
+          "sha256": "fdda4484813bfaa9720bab50fd6bc62502a5e37ffaef4de9715f73c523844323",
+          "bytes": 1062765
         },
         "state": {
           "detail": "read",
@@ -295,7 +295,7 @@
               "innerWidth": 1440,
               "innerHeight": 900,
               "scrollWidth": 1440,
-              "scrollHeight": 5881,
+              "scrollHeight": 5966,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -310,15 +310,15 @@
                 "bodyPaddingPx": 12,
                 "headerPx": 115,
                 "diagramChromePx": 78,
-                "svgPx": 5675,
+                "svgPx": 5761,
                 "cardsPx": 0,
-                "viewBoxHeight": 6240
+                "viewBoxHeight": 6334
               },
               "viewBoxWidth": 740,
               "minimumProjectedNodeTextPx": 10.004054054054054,
               "minimumProjectedNonEdgeTextPx": 10.004054054054054,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "PROPOSED - 63 features,10 capability areas",
+              "minimumProjectedNodeText": "PROPOSED - 64 features,10 capability areas",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -345,7 +345,7 @@
               "innerWidth": 1600,
               "innerHeight": 1000,
               "scrollWidth": 1600,
-              "scrollHeight": 5947,
+              "scrollHeight": 6032,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -360,15 +360,15 @@
                 "bodyPaddingPx": 64,
                 "headerPx": 123,
                 "diagramChromePx": 84,
-                "svgPx": 5675,
+                "svgPx": 5761,
                 "cardsPx": 0,
-                "viewBoxHeight": 6240
+                "viewBoxHeight": 6334
               },
               "viewBoxWidth": 740,
               "minimumProjectedNodeTextPx": 10.004054054054054,
               "minimumProjectedNonEdgeTextPx": 10.004054054054054,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "PROPOSED - 63 features,10 capability areas",
+              "minimumProjectedNodeText": "PROPOSED - 64 features,10 capability areas",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -395,7 +395,7 @@
               "innerWidth": 1920,
               "innerHeight": 1080,
               "scrollWidth": 1920,
-              "scrollHeight": 5947,
+              "scrollHeight": 6032,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -410,15 +410,15 @@
                 "bodyPaddingPx": 64,
                 "headerPx": 123,
                 "diagramChromePx": 84,
-                "svgPx": 5675,
+                "svgPx": 5761,
                 "cardsPx": 0,
-                "viewBoxHeight": 6240
+                "viewBoxHeight": 6334
               },
               "viewBoxWidth": 740,
               "minimumProjectedNodeTextPx": 10.004054054054054,
               "minimumProjectedNonEdgeTextPx": 10.004054054054054,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "PROPOSED - 63 features,10 capability areas",
+              "minimumProjectedNodeText": "PROPOSED - 64 features,10 capability areas",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -445,7 +445,7 @@
               "innerWidth": 2048,
               "innerHeight": 1320,
               "scrollWidth": 2048,
-              "scrollHeight": 5965,
+              "scrollHeight": 6050,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -460,15 +460,15 @@
                 "bodyPaddingPx": 64,
                 "headerPx": 131,
                 "diagramChromePx": 94,
-                "svgPx": 5675,
+                "svgPx": 5761,
                 "cardsPx": 0,
-                "viewBoxHeight": 6240
+                "viewBoxHeight": 6334
               },
               "viewBoxWidth": 740,
               "minimumProjectedNodeTextPx": 10.004054054054054,
               "minimumProjectedNonEdgeTextPx": 10.004054054054054,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "PROPOSED - 63 features,10 capability areas",
+              "minimumProjectedNodeText": "PROPOSED - 64 features,10 capability areas",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -548,7 +548,7 @@
               "innerWidth": 1440,
               "innerHeight": 900,
               "scrollWidth": 1440,
-              "scrollHeight": 5881,
+              "scrollHeight": 5966,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -563,15 +563,15 @@
                 "bodyPaddingPx": 12,
                 "headerPx": 115,
                 "diagramChromePx": 78,
-                "svgPx": 5675,
+                "svgPx": 5761,
                 "cardsPx": 0,
-                "viewBoxHeight": 6240
+                "viewBoxHeight": 6334
               },
               "viewBoxWidth": 740,
               "minimumProjectedNodeTextPx": 10.004054054054054,
               "minimumProjectedNonEdgeTextPx": 10.004054054054054,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "PROPOSED - 63 features,10 capability areas",
+              "minimumProjectedNodeText": "PROPOSED - 64 features,10 capability areas",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -598,7 +598,7 @@
               "innerWidth": 1600,
               "innerHeight": 1000,
               "scrollWidth": 1600,
-              "scrollHeight": 5947,
+              "scrollHeight": 6032,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -613,15 +613,15 @@
                 "bodyPaddingPx": 64,
                 "headerPx": 123,
                 "diagramChromePx": 84,
-                "svgPx": 5675,
+                "svgPx": 5761,
                 "cardsPx": 0,
-                "viewBoxHeight": 6240
+                "viewBoxHeight": 6334
               },
               "viewBoxWidth": 740,
               "minimumProjectedNodeTextPx": 10.004054054054054,
               "minimumProjectedNonEdgeTextPx": 10.004054054054054,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "PROPOSED - 63 features,10 capability areas",
+              "minimumProjectedNodeText": "PROPOSED - 64 features,10 capability areas",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -648,7 +648,7 @@
               "innerWidth": 1920,
               "innerHeight": 1080,
               "scrollWidth": 1920,
-              "scrollHeight": 5947,
+              "scrollHeight": 6032,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -663,15 +663,15 @@
                 "bodyPaddingPx": 64,
                 "headerPx": 123,
                 "diagramChromePx": 84,
-                "svgPx": 5675,
+                "svgPx": 5761,
                 "cardsPx": 0,
-                "viewBoxHeight": 6240
+                "viewBoxHeight": 6334
               },
               "viewBoxWidth": 740,
               "minimumProjectedNodeTextPx": 10.004054054054054,
               "minimumProjectedNonEdgeTextPx": 10.004054054054054,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "PROPOSED - 63 features,10 capability areas",
+              "minimumProjectedNodeText": "PROPOSED - 64 features,10 capability areas",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -698,7 +698,7 @@
               "innerWidth": 2048,
               "innerHeight": 1320,
               "scrollWidth": 2048,
-              "scrollHeight": 5965,
+              "scrollHeight": 6050,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -713,15 +713,15 @@
                 "bodyPaddingPx": 64,
                 "headerPx": 131,
                 "diagramChromePx": 94,
-                "svgPx": 5675,
+                "svgPx": 5761,
                 "cardsPx": 0,
-                "viewBoxHeight": 6240
+                "viewBoxHeight": 6334
               },
               "viewBoxWidth": 740,
               "minimumProjectedNodeTextPx": 10.004054054054054,
               "minimumProjectedNonEdgeTextPx": 10.004054054054054,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "PROPOSED - 63 features,10 capability areas",
+              "minimumProjectedNodeText": "PROPOSED - 64 features,10 capability areas",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -753,7 +753,7 @@
               "innerWidth": 1440,
               "innerHeight": 900,
               "scrollWidth": 1440,
-              "scrollHeight": 5881,
+              "scrollHeight": 5966,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -768,15 +768,15 @@
                 "bodyPaddingPx": 12,
                 "headerPx": 115,
                 "diagramChromePx": 78,
-                "svgPx": 5675,
+                "svgPx": 5761,
                 "cardsPx": 0,
-                "viewBoxHeight": 6240
+                "viewBoxHeight": 6334
               },
               "viewBoxWidth": 740,
               "minimumProjectedNodeTextPx": 10.004054054054054,
               "minimumProjectedNonEdgeTextPx": 10.004054054054054,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "PROPOSED - 63 features,10 capability areas",
+              "minimumProjectedNodeText": "PROPOSED - 64 features,10 capability areas",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -803,7 +803,7 @@
               "innerWidth": 1600,
               "innerHeight": 1000,
               "scrollWidth": 1600,
-              "scrollHeight": 5947,
+              "scrollHeight": 6032,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -818,15 +818,15 @@
                 "bodyPaddingPx": 64,
                 "headerPx": 123,
                 "diagramChromePx": 84,
-                "svgPx": 5675,
+                "svgPx": 5761,
                 "cardsPx": 0,
-                "viewBoxHeight": 6240
+                "viewBoxHeight": 6334
               },
               "viewBoxWidth": 740,
               "minimumProjectedNodeTextPx": 10.004054054054054,
               "minimumProjectedNonEdgeTextPx": 10.004054054054054,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "PROPOSED - 63 features,10 capability areas",
+              "minimumProjectedNodeText": "PROPOSED - 64 features,10 capability areas",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -853,7 +853,7 @@
               "innerWidth": 1920,
               "innerHeight": 1080,
               "scrollWidth": 1920,
-              "scrollHeight": 5947,
+              "scrollHeight": 6032,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -868,15 +868,15 @@
                 "bodyPaddingPx": 64,
                 "headerPx": 123,
                 "diagramChromePx": 84,
-                "svgPx": 5675,
+                "svgPx": 5761,
                 "cardsPx": 0,
-                "viewBoxHeight": 6240
+                "viewBoxHeight": 6334
               },
               "viewBoxWidth": 740,
               "minimumProjectedNodeTextPx": 10.004054054054054,
               "minimumProjectedNonEdgeTextPx": 10.004054054054054,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "PROPOSED - 63 features,10 capability areas",
+              "minimumProjectedNodeText": "PROPOSED - 64 features,10 capability areas",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -903,7 +903,7 @@
               "innerWidth": 2048,
               "innerHeight": 1320,
               "scrollWidth": 2048,
-              "scrollHeight": 5965,
+              "scrollHeight": 6050,
               "overflowX": false,
               "overflowY": true,
               "verticalScrollAccepted": true,
@@ -918,15 +918,15 @@
                 "bodyPaddingPx": 64,
                 "headerPx": 131,
                 "diagramChromePx": 94,
-                "svgPx": 5675,
+                "svgPx": 5761,
                 "cardsPx": 0,
-                "viewBoxHeight": 6240
+                "viewBoxHeight": 6334
               },
               "viewBoxWidth": 740,
               "minimumProjectedNodeTextPx": 10.004054054054054,
               "minimumProjectedNonEdgeTextPx": 10.004054054054054,
               "minimumProjectedEdgeTextPx": null,
-              "minimumProjectedNodeText": "PROPOSED - 63 features,10 capability areas",
+              "minimumProjectedNodeText": "PROPOSED - 64 features,10 capability areas",
               "minimumProjectedNodeTextDetail": "context",
               "minimumProjectedNodeTextOwner": {
                 "kind": "node",
@@ -972,8 +972,8 @@
     "browserCheckReceipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\14\\capability-map.browser-check.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-07T23:08:22.365Z",
-  "durationMs": 8362,
+  "finishedAt": "2026-12-09T22:06:03.098Z",
+  "durationMs": 8805,
   "update": {
     "status": "update_available",
     "installedVersion": "3.3.4",
@@ -981,10 +981,10 @@
     "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
     "severity": "normal",
     "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
-    "checkedAt": "2026-12-07T05:55:12.077Z",
+    "checkedAt": "2026-12-09T21:31:10.130Z",
     "source": "cache",
     "noticeRequired": true,
-    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-07T05:55:12.077Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-09T21:31:10.130Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
     "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
   }
 }

@@ -26,7 +26,7 @@
 
 ## Outstanding questions (running list)
 
-Questions are never removed. Each keeps its ID, and its status and answer are updated as answers arrive. Statuses: Open, Partly answered, Answered, Answered (provisional) for answers stated in the meeting but not yet written down, and Answered (tacit) where nobody objected. The list below is the open and partly answered questions: 13 high priority and 15 low priority of 45 in total.
+Questions are never removed. Each keeps its ID, and its status and answer are updated as answers arrive. Statuses: Open, Partly answered, Answered, Answered (provisional) for answers stated in the meeting but not yet written down, and Answered (tacit) where nobody objected. The list below is the open and partly answered questions: 9 high priority and 13 low priority of 45 in total.
 
 **High priority**
 
@@ -35,13 +35,9 @@ Questions are never removed. Each keeps its ID, and its status and answer are up
 - AQ-09 Prototype's Web Portal use (partly answered)
 - AQ-10 RDA series in AQUARIUS (open)
 - AQ-11 Polling pattern and interval (partly answered)
-- AQ-13 Ingest lag (open)
-- AQ-14 Support path (open)
-- AQ-15 License terms and FIIP ownership (partly answered)
 - AQ-16 Service account type and expiry (partly answered)
 - AQ-17 Machine-to-machine token mechanics (partly answered)
 - AQ-18 Credential rotation without outage (partly answered)
-- AQ-20 IP and network requirements (open)
 - AQ-22 API access logging (partly answered)
 
 **Low priority**
@@ -53,11 +49,9 @@ Questions are never removed. Each keeps its ID, and its status and answer are up
 - AQ-29 USGS series (open)
 - AQ-30 Time zones and daily boundaries (partly answered)
 - AQ-31 Alerts and thresholds (partly answered)
-- AQ-32 MEF values in AQUARIUS (open)
 - AQ-33 Uptime and maintenance schedule (open)
 - AQ-35 Health check or call log (partly answered)
 - AQ-36 Error behavior (partly answered)
-- AQ-37 Versioning and deprecation notice (partly answered)
 - AQ-39 Optional modules and new endpoints (open)
 - AQ-40 New telemetry (partly answered)
 - AQ-43 Value as of a past date (partly answered)
@@ -85,15 +79,15 @@ Questions are never removed. Each keeps its ID, and its status and answer are up
 ### C. Polling and change detection (P-06, C-05)
 | ID | Question | Status | Answer or note |
 |---|---|---|---|
-| AQ-11 | The changes-since token is documented (the response carries a next token and an expired-token flag). What polling interval is practical, and how should a poller recover after an expired token? | Partly answered | Pattern: changes-since token on the series list, with first changed point per series (files). Interval and expired-token recovery are open. |
+| AQ-11 | The changes-since token is documented (the response carries a next token and an expired-token flag). What polling interval is practical, and how should a poller recover after an expired token? | Partly answered | Pattern: changes-since token on the series list, with first changed point per series (files). Data is published hourly (AQ-13), so polling more often than hourly gains nothing. Expired-token recovery is open. |
 | AQ-12 | Confirm there are no webhooks or event notifications. Is anything on the roadmap, or do alerts offer a supported outbound path? | Answered (provisional) | Tom confirmed there is no push from AQUARIUS; it is designed as read-only for consumers, so the DST polls (C-05, P-06). No webhook or event operations appear in the API files either. This does not remove the Acquisition API's write operations (AQ-38, D-33). |
-| AQ-13 | What is the expected lag from a field reading to AQUARIUS Connect ingest to API availability, and does it vary by station type (GOES, DADDS, logger download)? | Open |  |
+| AQ-13 | What is the expected lag from a field reading to AQUARIUS Connect ingest to API availability, and does it vary by station type (GOES, DADDS, logger download)? | Answered (provisional) | Already known (project team): data is collected every 15 minutes but published hourly, so the lag is up to an hour. Whether it varies by station type was not stated. |
 
 ### D. Support and licensing (D-03)
 | ID | Question | Status | Answer or note |
 |---|---|---|---|
-| AQ-14 | What is the support path when the integration breaks? Does a third-party consumer get support through CSKT's contract? | Open |  |
-| AQ-15 | Aquatic Informatics raised no license or access restriction for GEI (CSKT grants the permissions). Does the same hold when FIIP owns and operates the DST, and does the DST need its own license or terms at that point? | Partly answered | No license or access restriction for GEI (Tom). Hold-over to FIIP ownership not discussed. |
+| AQ-14 | What is the support path when the integration breaks? Does a third-party consumer get support through CSKT's contract? | Answered (provisional) | GEI can connect openly with Tom as needed to stand up the DST, and he is the point of contact for support (Tom). He is out of office from 15 December 2026 through early January 2027. Changelogs for quarterly updates go to CSKT (AQ-37). Whether support is also available through CSKT's contract was not stated. |
+| AQ-15 | Aquatic Informatics raised no license or access restriction for GEI (CSKT grants the permissions). Does the same hold when FIIP owns and operates the DST, and does the DST need its own license or terms at that point? | Answered (provisional) | No license or access restriction for GEI (Tom). The DST would not need its own license: CSKT provides the access and grants the permissions (project team). |
 
 ### E. Authentication and identity (D-02, C-12)
 No authentication question had been answered before the meeting, so this block is high priority.
@@ -104,7 +98,7 @@ No authentication question had been answered before the meeting, so this block i
 | AQ-17 | The API files describe session sign-in with basic credentials and no OAuth flow. Tom described machine-to-machine tokens: how does that work in practice (a session token from a service account, or another flow)? | Partly answered | Tom: machine-to-machine token. Files: session token only. Mechanism to confirm (P-20). |
 | AQ-18 | Can a credential be rotated without an outage? | Partly answered | Provisioning can update a password user (files). Effect on open sessions is not documented. |
 | AQ-19 | Does AQUARIUS Cloud share an identity provider with other FIIP/CSKT systems? Our assumption is that AQUARIUS authentication is not reusable by the DST (C-12). | Answered (provisional) | DST users would not reuse CSKT's Microsoft login because FIIP owns the DST; user sign-in likely goes through BIA like Water Ticketing (Tom). P-21. |
-| AQ-20 | Are there IP allow-list or network requirements for the DST host once it moves from GEI test hosting to BIA production hosting (D-01, D-22)? | Open |  |
+| AQ-20 | Are there IP allow-list or network requirements for the DST host once it moves from GEI test hosting to BIA production hosting (D-01, D-22)? | Answered (provisional) | None as far as AQUARIUS is concerned, since it is available publicly (project team). Whether the DST itself is publicly reachable is a separate open decision, D-34. |
 | AQ-21 | Does AQUARIUS Cloud support federation with an external identity provider such as Microsoft Entra ID (a candidate, not confirmed, for the DST; C-07)? This matters only if the DST ever needs to act on behalf of an individual user. | Answered (provisional) | AQUARIUS handles OpenID, username and password, or Azure, presumed Entra ID (Tom; to confirm). The files show OpenID Connect relying-party configuration in Provisioning. |
 | AQ-22 | Is API access logged and auditable by CSKT, so a service credential's use can be reviewed? | Partly answered | Provisioning's audit trail covers user, user-role and role records only (files). Data-access logging is open. |
 
@@ -113,8 +107,8 @@ No authentication question had been answered before the meeting, so this block i
 ### F. Location model and mapping (P-15, D-29)
 | ID | Question | Status | Answer or note |
 |---|---|---|---|
-| AQ-23 | How are location groups (for example the five in Mission South) exposed, and can they be read programmatically? | Partly answered | Publish returns primary and secondary folders and tags per location and filters on both (files). Which folder or tag holds the five Mission South locations is open. |
-| AQ-24 | Which decision points fall outside the AQUARIUS location groups, and can the groups be extended? | Open |  |
+| AQ-23 | How are location groups (for example the five in Mission South) exposed, and can they be read programmatically? | Partly answered | Publish returns primary and secondary folders and tags per location and filters on both (files). Which folder or tag holds the five Mission South locations is open. Elijah handles the location grouping (see AQ-24). |
+| AQ-24 | Which decision points fall outside the AQUARIUS location groups, and can the groups be extended? | Partly answered | Elijah handles the location grouping (project team). A location cannot be added to more than one group. The manual data points the DST needs are not in AQUARIUS today. Note: the Publish API files list a primary folder and secondary folders per location, which seems to allow more than one; check with Elijah how CSKT's groups map to folders. Which decision points sit outside any group, and whether groups can be extended, are still open. |
 | AQ-25 | The API identifies locations and time series by a unique ID and a readable identifier; the portal's numeric dataset IDs used in the prototype do not appear in the API files. Confirm the unique IDs are permanent if a series is renamed or rebuilt, and how to map the portal IDs to them. (P-15.) | Partly answered | Unique ID and identifier exist (files). Permanence and the portal-ID mapping are open. |
 
 ### G. Ratings, derived data and time conventions
@@ -130,7 +124,7 @@ No authentication question had been answered before the meeting, so this block i
 | ID | Question | Status | Answer or note |
 |---|---|---|---|
 | AQ-31 | How do AQUARIUS alerts and thresholds work, and can they be read as a signal? (The DST keeps its own instream flow thresholds.) | Partly answered | Series carry thresholds (above or below, with periods and reference values), and there are no alert operations in any API (files). Alerts notify the hydrographer (field notes E). |
-| AQ-32 | MEF values are entered manually each month (34 MEFs). Does AQUARIUS hold them as series or threshold attributes, and could the API read them? (The DST administers MEFs itself, so this avoids duplication.) | Open | Threshold periods exist on series (files); whether CSKT stores MEFs that way is unknown. |
+| AQ-32 | MEF values are entered manually each month (34 MEFs). Does AQUARIUS hold them as series or threshold attributes, and could the API read them? (The DST administers MEFs itself, so this avoids duplication.) | Partly answered | CSKT updates the current MEFs in AQUARIUS manually on the first of every month (project team). The DST was asked to track MEFs separately because of this, so the DST stays the system of record for MEFs and does not depend on reading them from AQUARIUS. Threshold periods exist on series (files). Whether CSKT stores the MEFs as series or thresholds, and whether the API could read them, is no longer needed for the design and remains unknown. |
 
 ### I. Operations and observability
 | ID | Question | Status | Answer or note |
@@ -143,7 +137,7 @@ No authentication question had been answered before the meeting, so this block i
 ### J. Roadmap, versioning and data entry
 | ID | Question | Status | Answer or note |
 |---|---|---|---|
-| AQ-37 | Paths carry a version (publish/v2, provisioning/v1, Acquisition/v2), responses carry a version number and deprecated items are marked in the files. What notice is given before a version is retired, and who gives it (CSKT, Aquatic Informatics, release notes)? Low risk for the first development cut, but it sets the maintenance buffer in the proposal estimate. | Partly answered | Versioning and deprecation markers seen (files). Notice process is open. |
+| AQ-37 | Paths carry a version (publish/v2, provisioning/v1, Acquisition/v2), responses carry a version number and deprecated items are marked in the files. What notice is given before a version is retired, and who gives it (CSKT, Aquatic Informatics, release notes)? Low risk for the first development cut, but it sets the maintenance buffer in the proposal estimate. | Answered (provisional) | Tom: the endpoints the DST is likely to use have been stable for a long time and he has never seen a backwards-incompatible break. Policy: endpoints are always backwards compatible, with only added functionality or bug fixes. AQUARIUS is updated quarterly and CSKT is issued changelogs when versions change. This lowers the maintenance buffer for the estimate. Changelogs go to CSKT, so GEI would hear through CSKT (see AQ-14). |
 | AQ-38 | Confirm the API has no field-data write path (the DST is read-only toward AQUARIUS by design). | Answered | There is one: Acquisition v2 appends and overwrites points, and Tom said DST data can be stored back. Whether the DST does so is D-33. |
 | AQ-39 | Are optional modules (for example HydroCorrect) or newer endpoints on the roadmap that would change C-05? | Open | The files do not name HydroCorrect. |
 | AQ-40 | Acquisition v2 can append points, a possible path for pump or SCADA data. How would new telemetry (for example Crow pump flows via a GOES transmitter) enter AQUARIUS (AQUARIUS Connect or the Acquisition API), and how would it appear in the Publish API? | Partly answered | Acquisition append is a documented path (files). The intended path for Crow pumps is open (field notes A, B). |

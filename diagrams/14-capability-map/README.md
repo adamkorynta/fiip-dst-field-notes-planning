@@ -8,7 +8,8 @@ Archify `tree` diagram (blueprint preset, `showcase` profile, Archify 3.3.4). **
 Validation: `finalize` passes at showcase (validate, deliver, check, browser-check); automated visual-check captures pass. Only the top of the 2048×1320 light capture was looked at (root, CA-1 and the start of CA-2 rendered correctly); the rest of the tall layout was not reviewed by eye.
 
 How it reads
-- One root, ten capability areas (CA-1 to CA-10) and 63 features (F-01 to F-63). Each feature has exactly one parent; links show containment, not data flow or calls.
+- One root, ten capability areas (CA-1 to CA-10) and 64 features (F-01 to F-64). Each feature has exactly one parent; links show containment, not data flow or calls.
+- Added 2026-12-09 (source G): F-64 Phone entry of measurements by ISOs (CA-2, Later, notes only), recommended for regional Phase 3 or later; Open items add D-34. Counts are now CA-2 with 7 and 64 features in total.
 - Sublabel = phase and evidence: *Initial / Year 2 / Later / Unphased* and *diagrams + notes / diagrams only / notes only*. Bold nodes are Initial and supported by both diagrams and field notes.
 - Guided views: Initial scope, Heard in the field only, Designed but not yet heard, Year 2 and later.
 

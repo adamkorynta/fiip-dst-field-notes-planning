@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "architecture",
   "quality": "standard",
-  "startedAt": "2026-12-07T23:09:49.555Z",
+  "startedAt": "2026-12-09T22:05:43.770Z",
   "specification": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\13-deployment-architecture\\test-production-deployment.json",
-    "sha256": "04229c94b1d13e51db13f37ed9ede3993b849107b961d89c535891261581a8bf",
-    "bytes": 20387
+    "sha256": "20f5648cd185cc14970974a630f447b28cc2f53344ed73c14a29011a62d77be3",
+    "bytes": 20422
   },
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\13-deployment-architecture\\test-production-deployment.html",
-    "sha256": "85b62bfaa23d9672f06445a27b91a7297fab4de2e501de4f88ac7854c9330b5a",
-    "bytes": 1034455
+    "sha256": "e078d6ff6af10279f507626c749fe660900f36ddfb2e2c0da83b7e0accba3bc6",
+    "bytes": 1034490
   },
   "stages": {
     "validate": {
@@ -38,8 +38,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "04229c94b1d13e51db13f37ed9ede3993b849107b961d89c535891261581a8bf",
-          "bytes": 20387
+          "sha256": "20f5648cd185cc14970974a630f447b28cc2f53344ed73c14a29011a62d77be3",
+          "bytes": 20422
         },
         "validation": {
           "checksPassed": 9,
@@ -117,7 +117,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 1684,
+      "durationMs": 1921,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -131,19 +131,19 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "83059165-7416-467e-8f7c-116f2e815c3f",
+        "receiptId": "5fd7aadb-196f-4400-a4a8-c0c3b065f427",
         "ok": true,
         "command": "deliver",
         "type": "architecture",
         "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\13-deployment-architecture\\test-production-deployment.json",
         "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\13-deployment-architecture\\test-production-deployment.html",
         "specification": {
-          "sha256": "04229c94b1d13e51db13f37ed9ede3993b849107b961d89c535891261581a8bf",
-          "bytes": 20387
+          "sha256": "20f5648cd185cc14970974a630f447b28cc2f53344ed73c14a29011a62d77be3",
+          "bytes": 20422
         },
         "artifact": {
-          "sha256": "85b62bfaa23d9672f06445a27b91a7297fab4de2e501de4f88ac7854c9330b5a",
-          "bytes": 1034455
+          "sha256": "e078d6ff6af10279f507626c749fe660900f36ddfb2e2c0da83b7e0accba3bc6",
+          "bytes": 1034490
         },
         "validation": {
           "checksPassed": 9,
@@ -237,7 +237,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 522,
+      "durationMs": 589,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -249,8 +249,8 @@
         "ok": true,
         "file": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\13-deployment-architecture\\test-production-deployment.html",
         "artifact": {
-          "sha256": "85b62bfaa23d9672f06445a27b91a7297fab4de2e501de4f88ac7854c9330b5a",
-          "bytes": 1034455
+          "sha256": "e078d6ff6af10279f507626c749fe660900f36ddfb2e2c0da83b7e0accba3bc6",
+          "bytes": 1034490
         },
         "checks": [
           {
@@ -528,13 +528,13 @@
           ]
         },
         "provenance": "current",
-        "deliveryReceiptId": "83059165-7416-467e-8f7c-116f2e815c3f"
+        "deliveryReceiptId": "5fd7aadb-196f-4400-a4a8-c0c3b065f427"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 4822,
+      "durationMs": 5244,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -554,11 +554,11 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "83059165-7416-467e-8f7c-116f2e815c3f",
+        "deliveryReceiptId": "5fd7aadb-196f-4400-a4a8-c0c3b065f427",
         "artifact": {
           "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\13-deployment-architecture\\test-production-deployment.html",
-          "sha256": "85b62bfaa23d9672f06445a27b91a7297fab4de2e501de4f88ac7854c9330b5a",
-          "bytes": 1034455
+          "sha256": "e078d6ff6af10279f507626c749fe660900f36ddfb2e2c0da83b7e0accba3bc6",
+          "bytes": 1034490
         },
         "state": {
           "detail": "read",
@@ -1281,8 +1281,8 @@
     "browserCheckReceipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\13\\test-production-deployment.browser-check.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-07T23:09:58.285Z",
-  "durationMs": 8729,
+  "finishedAt": "2026-12-09T22:05:53.481Z",
+  "durationMs": 9711,
   "update": {
     "status": "update_available",
     "installedVersion": "3.3.4",
@@ -1290,10 +1290,10 @@
     "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
     "severity": "normal",
     "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
-    "checkedAt": "2026-12-07T05:55:12.077Z",
+    "checkedAt": "2026-12-09T21:31:10.130Z",
     "source": "cache",
     "noticeRequired": true,
-    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-07T05:55:12.077Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-09T21:31:10.130Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
     "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
   }
 }

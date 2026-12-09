@@ -7,13 +7,13 @@
   "quality": "standard",
   "specification": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\13-deployment-architecture\\test-production-deployment.json",
-    "sha256": "04229c94b1d13e51db13f37ed9ede3993b849107b961d89c535891261581a8bf",
-    "bytes": 20387
+    "sha256": "20f5648cd185cc14970974a630f447b28cc2f53344ed73c14a29011a62d77be3",
+    "bytes": 20422
   },
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\13-deployment-architecture\\test-production-deployment.html",
-    "sha256": "85b62bfaa23d9672f06445a27b91a7297fab4de2e501de4f88ac7854c9330b5a",
-    "bytes": 1034455
+    "sha256": "e078d6ff6af10279f507626c749fe660900f36ddfb2e2c0da83b7e0accba3bc6",
+    "bytes": 1034490
   },
   "gates": {
     "validate": "pass",
@@ -39,14 +39,14 @@
     "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
     "severity": "normal",
     "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
-    "checkedAt": "2026-12-07T05:55:12.077Z",
+    "checkedAt": "2026-12-09T21:31:10.130Z",
     "source": "cache",
     "noticeRequired": true,
-    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-07T05:55:12.077Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-09T21:31:10.130Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
     "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
   },
   "visualReview": "not-requested",
-  "durationMs": 8729,
+  "durationMs": 9711,
   "browserCheck": {
     "requested": true,
     "ran": true

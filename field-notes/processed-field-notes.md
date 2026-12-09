@@ -369,11 +369,25 @@ Source: Adam Korynta's provisional notes **(G)**. Attendees: Tom Jurenka (Aquati
 **Versions of the data**
 - A time series has two versions only: raw data (provisional or accepted) and corrected data. There are no intermediate versions, so an AQUARIUS time series is not immutable for audit purposes and the DST must capture snapshots.
 
+**Network, mobile entry and location groups**
+- AQUARIUS is available publicly, so it places no IP allow-list or network requirement on the DST host. Whether the DST itself is public stays open (D-34).
+- The idea of ISOs entering measurements from their phones, instead of phoning them in or bringing them to the daily meeting, was raised in discussion. Adam's recommendation is a later phase (regional Phase 3 or later); recorded as F-64 in the feature inventory.
+- Elijah handles the AQUARIUS location grouping. A location cannot be added to more than one group. The manual data points the DST needs are not in AQUARIUS today.
+
+**MEFs**
+- CSKT updates the current MEFs in AQUARIUS manually on the first of every month. The DST was asked to track MEFs separately because of this.
+
+**Support contact**
+- GEI can connect openly with Tom as needed to stand up the DST, and he is the point of contact for support. He is out of office from 15 December 2026 through early January 2027.
+
+**API stability**
+- Tom said the endpoints the DST is likely to use have been stable for a long time and he has never seen a backwards-incompatible break. Endpoint policy is that they stay backwards compatible, with only added functionality or bug fixes. AQUARIUS applications are updated quarterly and CSKT is issued changelogs when versions change.
+
 **Push and events**
 - Tom confirmed there is no push from AQUARIUS; it is designed as read-only for consumers, so the DST has to poll.
 
 **Licensing, access and snapshot copies**
-- Aquatic Informatics raised no licensing concern or restriction on GEI's access to CSKT's AQUARIUS. GEI needs permissions made available, and CSKT does that.
+- Aquatic Informatics raised no licensing concern or restriction on GEI's access to CSKT's AQUARIUS. GEI needs permissions made available, and CSKT does that. The DST would not need a license of its own, because CSKT provides the access (project team).
 - No concern was raised about Aquatic Informatics owning the CSKT data, so the DST holding snapshot copies internally has tacit approval (no objection). Brian (CSKT) also raised no objection to snapshotting the data into the DST database. Both are tacit, not stated and not in writing.
 
 **Follow-up (G):** Elijah still owes the AQUARIUS workflow diagram and the telemetry flow diagram.
@@ -430,6 +444,7 @@ Rows marked **promoted 2026-12-09** (G) became C-18, P-19 to P-23 and D-33. Rows
 | DST website can be hosted on AWS (F); otherwise hosting unknown (E: FIIP office, BIA Portland or Denver) | Hosting and ownership (11 to 13); still proposed and not approved (C-03, D-01, D-22) |
 | Telemetry path: field stations, NOAA and DADDS, AQUARIUS Connect, CSKT on-premises server (E) | AQUARIUS reconstructed functional view (03); Elijah's flow diagram is pending |
 | Whole-system view with one area highlighted and the rest faded; workflow ordered reservoirs first (E) | Tabular, GIS and schematic views share operational state (02, 06) |
+| Network exposure of the DST; ISO phone entry of measurements recommended for a later phase (G) | **Promoted 2026-12-09** as open decision D-34 and feature F-64 (feature inventory, diagram 14) |
 | Writing DST-entered data back to AQUARIUS; calculations run in AQUARIUS; ownership concern (G) | **Promoted 2026-12-09** as open decision D-33 (conflicts with a read-only assumption; C-08, C-15, C-17) |
 | Machine-to-machine token for the DST; DST user sign-in through BIA like Water Ticketing, not CSKT's Microsoft login (G) | **Promoted 2026-12-09** as P-20 and P-21; D-02 narrowed, C-07 unchanged |
 | Time series have raw and corrected versions only; not an immutable audit record (G); no objection to snapshot copies or to GEI access (tacit) | **Promoted 2026-12-09** as P-22 (tacit non-objection noted) and P-20; D-03 and D-18 |

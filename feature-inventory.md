@@ -16,7 +16,7 @@ A proposed inventory of what the DST would do, built from the architecture diagr
 
 ## 1. Feature catalog
 
-63 features in 10 capability areas. Evidence: Diagrams and notes 32, Diagrams only 16, Notes only 15. Phase: Initial 39, Unphased 20, Year 2 1, Later 3.
+64 features in 10 capability areas. Evidence: Diagrams and notes 32, Diagrams only 16, Notes only 16. Phase: Initial 39, Unphased 20, Year 2 1, Later 4.
 
 ### CA-1 Data integration
 
@@ -48,6 +48,7 @@ A proposed inventory of what the DST would do, built from the architecture diagr
 | F-15 | Derived flows from reservoir elevation change | Compute discharge from elevation change or back-calculation and show the result, so staff need not calculate by hand. | notes A | Notes only | Unphased |
 | F-16 | Default losses and travel times | Keep editable default loss and travel-time values per reach and "stick with known defaults", tunable up or down. | notes A; D-14 | Notes only | Initial |
 | F-17 | Trended losses and gains | Derive loss and gain trends from accumulating data and suggest updated values. | notes A; D-14 | Notes only | Later |
+| F-64 | Phone entry of measurements by ISOs | Let an ISO enter a measurement from a phone at the site, instead of phoning it in or bringing it to the daily meeting. Entries follow the manual-entry rules (separate from synchronized data, C-08). Needs the DST to be reachable from phones: D-34. Suggested for a later phase (regional Phase 3 or later, P-18, D-31); an idea raised in discussion, not a stakeholder request. | notes G; C-08, D-31, D-34 | Notes only | Later |
 
 ### CA-3 Reference data and rules
 
@@ -133,7 +134,7 @@ A proposed inventory of what the DST would do, built from the architecture diagr
 
 | ID | Feature | Description | Basis | Evidence | Phase |
 |---|---|---|---|---|---|
-| F-54 | Sign-in to every view | Authenticate users for all views; the DST is not public-facing; Entra ID is only a candidate. | diagrams 01, 02, 10; notes A; C-07, D-02 | Diagrams and notes | Initial |
+| F-54 | Sign-in to every view | Authenticate users for all views; whether the DST is public-facing is open (D-34); Entra ID is only a candidate. | diagrams 01, 02, 10; notes A; C-07, D-02, D-34 | Diagrams and notes | Initial |
 | F-55 | DST-specific role-based access | Roles and permissions held by the DST and enforced in the backend. | diagrams 10; notes A; C-12, P-01, P-02, D-05 | Diagrams and notes | Initial |
 | F-56 | Audit history | Audit decisions and permission changes. | diagrams 10; P-02 | Diagrams only | Initial |
 | F-57 | User and permission administration | Administer users, permissions and reference data without gaining finalization authority. | diagrams 10; C-09, P-01, D-05 | Diagrams only | Initial |
@@ -199,6 +200,7 @@ Each story names the features it relies on. Acceptance criteria are not written 
 |---|---|---|
 | US-19 | As an ISO field person, I want to receive a clear instruction for only my headgates so that I change the right gates by the right amount. | F-50, F-51 |
 | US-20 | As an ISO field person, I want to report what I actually did and any deviation so that the record shows what really happened. | F-52, F-47 |
+| US-34 | As an ISO field person, I want to enter a measurement from my phone at the site so that the water master has it without my calling it in or waiting for the daily meeting. | F-64, F-12 |
 
 ### Hydrologist (BIA or CSKT)
 
@@ -257,7 +259,7 @@ Capability areas against the diagrams that show them (● shows the capability d
 | Area | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 | Diagrams and notes | Diagrams only | Notes only |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | CA-1 Data integration | ● | ● | ● | ● | ● | ○ |  |  |  |  |  |  | ○ | 8 | 1 | 2 |
-| CA-2 Manual data and inputs |  | ● | ○ |  | ● |  |  | ○ |  |  |  |  |  | 1 | 2 | 3 |
+| CA-2 Manual data and inputs |  | ● | ○ |  | ● |  |  | ○ |  |  |  |  |  | 1 | 24 |
 | CA-3 Reference data and rules |  | ● |  |  | ● |  |  | ○ |  | ○ |  |  |  | 8 | 0 | 2 |
 | CA-4 Calculation and analysis |  | ● |  |  | ● | ○ |  |  |  |  |  |  |  | 4 | 1 | 2 |
 | CA-5 Operational views |  | ● |  |  |  | ● |  |  |  |  |  |  |  | 4 | 0 | 3 |
@@ -311,6 +313,7 @@ Capability areas against the diagrams that show them (● shows the capability d
 - **Promoted on 2026-12-06:** F-04, F-23, F-25, F-26, F-31, F-32 and F-40 were added to the architecture reference as proposed approaches P-08 to P-13 (with open decisions D-26 and D-27) and to diagrams 02, 04, 05 and 06 as explanation or note text, not as new nodes. Their phase is unchanged. Diagram layouts were not changed, so a reservoir-data store or BiOp schedule has no node of its own yet.
 - **Promoted on 2026-12-07 (source C):** P-14 to P-17 and decisions D-28 to D-30 were added to the architecture reference; F-09, F-10, F-12, F-18, F-22, F-23, F-24 and F-26 descriptions and source columns were extended. Diagrams 02 and 05 gained explanation text only (no node or layout change). Phase and evidence-label values are unchanged, so diagram 14 needed no regeneration. The MEF natural-flow exemption (D-28) contradicts the earlier "met at all times" reading and is unconfirmed.
 - **Promoted on 2026-12-07 (phased delivery):** P-18 and decisions D-31 and D-32 were added to the architecture reference and D-30 was re-scoped to per-phase network extent. No feature was assigned to a regional phase and no feature's Phase value changed, so diagram 14 only gained scope and open-item text.
+- **Added on 2026-12-09 (source G):** F-64 (phone entry of measurements by ISOs) was raised in discussion and recommended for a later phase (regional Phase 3 or later); D-34 (network exposure of the DST) was added to the reference, and F-54 no longer states that the DST is not public-facing. F-64 is not part of the 22 features on the prioritization worksheet, which covers the field trip only.
 - **Quota** (F-33) may belong to Water Ticketing (BIA) rather than the DST; the notes do not say.
 - **Pump entry units** (cfs or ac-ft) and the Flathead SCADA path are unsettled (processed notes §4.4).
 - **Granularity:** the notes ask that the foundation allow a lateral-level DST later; no feature here assumes it.

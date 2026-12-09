@@ -968,7 +968,7 @@
    "dot": "amber",
    "title": "Open items",
    "items": [
-    "D-01 Production hosting approval; network connectivity",
+    "D-01 / D-34 Production hosting approval; public vs restricted network exposure of the DST",
     "D-03 / D-06 External API permissions; test interface availability",
     "D-02 / D-05 Authentication arrangements; security authorization",
     "D-04 / D-22 Test hosting; production deployment technology",
