@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generates index.html from portfolio-manifest.json and syncs thumbnails.
+// Generates index.html and diagrams.html from portfolio-manifest.json and syncs thumbnails.
 // Plain Node (no dependencies). Run from anywhere:  node scripts/generate-portfolio.mjs [--check]
 //   (default)  copy thumbnails from validation/captures/, write index.html, verify links
 //   --check    verify manifest links and that index.html is current; write nothing
@@ -137,47 +137,63 @@ const sections = manifest.sections.map((s) => {
   const ds = manifest.diagrams.filter((d) => d.category === s.title);
   return `
     <section id="${esc(s.id)}" class="group" data-group="${esc(s.id)}">
-      <h2>${esc(s.title)}</h2>
+      <h3>${esc(s.title)}</h3>
       <p class="lead">${esc(s.description)}</p>
       <div class="grid">${ds.map(card).join("")}
       </div>
     </section>`;
 }).join("");
 
-const nav = manifest.sections.map((s) => `<a href="#${esc(s.id)}">${esc(s.title)}</a>`).join("");
+const areaOf = (id) => manifest.areas.find((a) => a.id === id);
 const filters = `<button type="button" class="f on" data-f="all">All</button>` +
   manifest.sections.map((s) => `<button type="button" class="f" data-f="${esc(s.id)}">${esc(s.title)}</button>`).join("");
-const docs = `<li><a href="docs/decisions.html">Open decisions</a><span>All unresolved decisions in one table: ID, description, who needs to answer, affected diagrams.</span></li>` + manifest.docs.map((x) => `<li><a href="${esc(pageOf(x.path))}">${esc(x.label)}</a><span>${esc(x.description)}</span></li>`).join("");
+const docCard = (href, label, blurb, ext) => `<li><a href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(label)}</a><span>${esc(blurb)}</span></li>`;
+const areaHead = (id, title = areaOf(id).title) => `<h2>${esc(title)}</h2>\n    <p class="lead">${esc(areaOf(id).blurb)}</p>`;
+const docArea = (id, first = "") => `
+  <section id="${id}" class="wrap docs area">
+    ${areaHead(id)}
+    <ul>${first}${manifest.docs.filter((x) => x.area === id).map((x) => docCard(pageOf(x.path), x.label, x.description)).join("")}</ul>${id === "project" ? `
+    <p class="note">Diagrams open in a new tab; close it to return here. Validation badges reflect Archify's automated gates (${manifest.diagrams.length - nStd} diagrams at the showcase profile, ${nStd} at the standard profile for dense layouts); see the validation report for details and limitations. Thumbnails are Archify's own captures.</p>` : ""}
+  </section>`;
 const fieldLink = (x) => x.path.endsWith(".md") ? pageOf(x.path) : x.path;
+const fieldItem = (x) => `<li>${x.thumbnail ? `<a class="fthumb" href="${esc(x.path)}" target="_blank" rel="noopener"><img src="${esc(x.thumbnail)}" alt="${esc(x.label)}" loading="lazy"></a>` : ""}<a href="${esc(fieldLink(x))}"${x.path.endsWith(".md") ? "" : ' target="_blank" rel="noopener"'}>${esc(x.label)}</a><span>${esc(x.description)}</span></li>`;
 const fieldNotes = manifest.fieldNotes ? `
-  <section id="field-notes" class="wrap docs">
-    <h2>${esc(manifest.fieldNotes.title)}</h2>
-    <p class="lead">${esc(manifest.fieldNotes.description)}</p>
-    ${manifest.fieldNotes.groups.map((g) => `<h3>${esc(g.title)}</h3>
-    <ul>${g.items.map((x) => `<li>${x.thumbnail ? `<a class="fthumb" href="${esc(x.path)}" target="_blank" rel="noopener"><img src="${esc(x.thumbnail)}" alt="${esc(x.label)}" loading="lazy"></a>` : ""}<a href="${esc(fieldLink(x))}"${x.path.endsWith(".md") ? "" : ' target="_blank" rel="noopener"'}>${esc(x.label)}</a><span>${esc(x.description)}</span></li>`).join("")}</ul>`).join("")}
+  <section id="field-notes" class="wrap docs area">
+    ${areaHead("field-notes", manifest.fieldNotes.title)}
+    <p class="note">${esc(manifest.fieldNotes.description)}</p>
+    ${manifest.fieldNotes.groups.map((g, i) => i === 0
+      ? `<ul>${g.items.map(fieldItem).join("")}</ul>`
+      : `<details class="more"><summary>${esc(g.title)} <span>${g.items.length} item${g.items.length === 1 ? "" : "s"}</span></summary><ul>${g.items.map(fieldItem).join("")}</ul></details>`).join("")}
   </section>` : "";
 const READER_PAGE = "docs/compact-bluebook.html";
 const TABLES_PAGE = "docs/compact-tables.html";
 const referenceSection = book ? `
-  <section id="reference" class="wrap docs">
-    <h2>${esc(book.sectionTitle)}</h2>
-    <p class="lead">${esc(book.description)}</p>
+  <section id="reference" class="wrap docs area">
+    ${areaHead("reference", book.sectionTitle)}
+    <p class="note"><strong>${esc(book.title)}.</strong> ${esc(book.description)}</p>
     <ul>
-      <li><a href="${READER_PAGE}">${esc(book.title)} — searchable reader</a><span>${esc(book.readerBlurb)}</span></li>
-      <li><a href="${TABLES_PAGE}">${esc(book.title)} — lookup tables</a><span>${esc(book.tablesBlurb)}</span></li>
-      <li><a href="${esc(book.pdf)}" target="_blank" rel="noopener">${esc(book.title)} — original PDF</a><span>${esc(book.pdfBlurb)}</span></li>
+      ${docCard(READER_PAGE, `${book.title} — searchable reader`, book.readerBlurb)}
+      ${docCard(TABLES_PAGE, `${book.title} — lookup tables`, book.tablesBlurb)}
+      ${docCard(book.pdf, `${book.title} — original PDF`, book.pdfBlurb, true)}
     </ul>
   </section>` : "";
-const nStd =manifest.diagrams.filter((d) => d.validation.declaredProfile === "standard").length;
+const nStd = manifest.diagrams.filter((d) => d.validation.declaredProfile === "standard").length;
+const nDecisions = Object.keys(manifest.decisions).length;
+const DIAGRAMS_PAGE = "diagrams.html";
+const areaHref = (a) => a.id === "diagrams" ? DIAGRAMS_PAGE : `#${a.id}`;
+const nav = manifest.areas.map((a) => `<a href="${esc(areaHref(a))}">${esc(a.short || a.title)}</a>`).join("");
+const tileCount = { diagrams: `${manifest.diagrams.length} diagrams`, requirements: `${nDecisions} open decisions`, "field-notes": `${fieldItems.length} files` };
+const tiles = manifest.areas.filter((a) => a.id !== "reference" || book).map((a) => `<li><a class="tile" href="${esc(areaHref(a))}"><strong>${esc(a.title)}</strong><span>${esc(a.blurb)}</span>${tileCount[a.id] ? `<em>${esc(tileCount[a.id])}</em>` : ""}</a></li>`).join("");
 
-const html = `<!DOCTYPE html>
+// Shared shell for the two root-level pages (landing page and diagram gallery).
+const rootPage = ({ title, description, nav, main }) => `<!DOCTYPE html>
 <!-- Generated by scripts/generate-portfolio.mjs from portfolio-manifest.json. Do not edit by hand. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(manifest.title)}</title>
-<meta name="description" content="${esc(manifest.subtitle)}">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
 <script>try{var t=localStorage.getItem("fiip-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/styles.css">
@@ -185,53 +201,21 @@ const html = `<!DOCTYPE html>
 <body>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>FIIP DST Architecture</a>
-    <nav aria-label="Sections">${nav}${manifest.fieldNotes ? '<a href="#field-notes">Field notes</a>' : ""}${book ? '<a href="#reference">Reference</a>' : ""}<a href="#documentation">Documentation</a></nav>
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>${esc(manifest.brand)}</a>
+    <nav aria-label="Sections">${nav}</nav>
     <button type="button" id="theme" class="icon-btn" aria-label="Toggle light/dark theme">◐</button>
   </div>
 </header>
 <main id="top">
-  <section class="hero wrap">
-    <p class="eyebrow">Blueprint · Proposed architecture</p>
-    <h1>${esc(manifest.title)}</h1>
-    <p class="sub">${esc(manifest.subtitle)}</p>
-    <p class="intro">${esc(manifest.introduction)}</p>
-    <p class="status" role="note"><strong>Status.</strong> ${esc(manifest.status)}</p>
-    <p class="links">
-      <a class="btn primary" href="#system-architecture">Browse diagrams</a>
-      <a class="btn" href="docs/decisions.html">Open decisions (${Object.keys(manifest.decisions).length})</a>
-      ${manifest.fieldNotes ? '<a class="btn" href="#field-notes">Field notes</a>' : ""}
-      ${book ? `<a class="btn" href="${READER_PAGE}">Compact booklet</a><a class="btn" href="${TABLES_PAGE}">Compact tables</a>` : ""}
-      <a class="btn" href="${pageOf("architecture-reference.md")}">Architecture reference</a>
-      <a class="btn" href="${pageOf("validation/validation-report.md")}">Validation report</a>
-    </p>
-  </section>
-
-  <div class="wrap tools">
-    <div class="filters" role="group" aria-label="Filter by section">${filters}</div>
-    <label class="search"><span class="sr">Search diagrams</span><input id="q" type="search" placeholder="Search ${manifest.diagrams.length} diagrams…" autocomplete="off"></label>
-  </div>
-
-  <div class="wrap" id="diagrams">${sections}
-    <p id="none" class="none" hidden>No diagrams match.</p>
-  </div>
-
-  ${fieldNotes}
-
-  ${referenceSection}
-
-  <section id="documentation" class="wrap docs">
-    <h2>Documentation</h2>
-    <ul>${docs}</ul>
-    <p class="note">Diagrams open in a new tab; close it to return here. Validation badges reflect Archify's automated gates (${manifest.diagrams.length - nStd} diagrams at the showcase profile, ${nStd} at the standard profile for dense layouts) — see the validation report for details and limitations. Thumbnails are Archify's own captures.</p>
-  </section>
+${main}
 </main>
 <footer class="wrap foot">Proposed architecture under development · GEI Consultants · Diagrams authored with Archify ${esc(manifest.archify.version)}</footer>
 <script>
 (function(){
   var d=document.documentElement,b=document.getElementById("theme");
   b.addEventListener("click",function(){var n=(d.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark"?"light":"dark";d.dataset.theme=n;try{localStorage.setItem("fiip-theme",n)}catch(e){}});
-  var cards=[].slice.call(document.querySelectorAll(".card")),groups=[].slice.call(document.querySelectorAll(".group")),q=document.getElementById("q"),f="all";
+  var q=document.getElementById("q");if(!q)return;
+  var cards=[].slice.call(document.querySelectorAll(".card")),groups=[].slice.call(document.querySelectorAll(".group")),f="all";
   function apply(){var s=q.value.trim().toLowerCase(),n=0;
     cards.forEach(function(c){var ok=(f==="all"||c.dataset.cat===f)&&(!s||c.dataset.search.indexOf(s)>-1);c.hidden=!ok;if(ok)n++});
     groups.forEach(function(g){g.hidden=!g.querySelector(".card:not([hidden])")});
@@ -244,8 +228,51 @@ const html = `<!DOCTYPE html>
 </html>
 `;
 
+const html = rootPage({
+  title: manifest.title, description: manifest.subtitle, nav,
+  main: `  <section class="hero wrap">
+    <p class="eyebrow">Project hub · Proposed, under development</p>
+    <h1>${esc(manifest.title)}</h1>
+    <p class="sub">${esc(manifest.subtitle)}</p>
+    <p class="intro">${esc(manifest.introduction)}</p>
+    <p class="status" role="note"><strong>Status.</strong> ${esc(manifest.status)}</p>
+    <p class="links">
+      <a class="btn primary" href="${DIAGRAMS_PAGE}">Browse ${manifest.diagrams.length} diagrams</a>
+      <a class="btn" href="docs/decisions.html">Open decisions (${nDecisions})</a>
+      <a class="btn" href="${pageOf("architecture-reference.md")}">Architecture reference</a>
+    </p>
+    <h2 class="sr">What is in this hub</h2>
+    <ul class="tiles">${tiles}</ul>
+  </section>
+
+  ${docArea("requirements", docCard("docs/decisions.html", "Open decisions", "All unresolved decisions in one table: ID, description, who needs to answer, affected diagrams."))}
+
+  ${docArea("engagement")}
+
+  ${fieldNotes}
+
+  ${referenceSection}
+
+  ${docArea("project")}`,
+});
+
+const diagramsHtml = rootPage({
+  title: `${areaOf("diagrams").title} — ${manifest.title}`, description: areaOf("diagrams").blurb,
+  nav: `<a href="index.html">&larr; Hub</a>${manifest.sections.map((x) => `<a href="#${esc(x.id)}">${esc(x.title)}</a>`).join("")}`,
+  main: `  <div class="wrap area">
+    <p class="eyebrow">Proposed architecture</p>
+    <h1>${esc(areaOf("diagrams").title)}</h1>
+    <p class="lead">${esc(areaOf("diagrams").blurb)} Diagrams open in a new tab; close it to return here.</p>
+    <div class="tools">
+      <div class="filters" role="group" aria-label="Filter by section">${filters}</div>
+      <label class="search"><span class="sr">Search diagrams</span><input id="q" type="search" placeholder="Search ${manifest.diagrams.length} diagrams…" autocomplete="off"></label>
+    </div>${sections}
+    <p id="none" class="none" hidden>No diagrams match.</p>
+  </div>`,
+});
+
 // ---- render doc pages ----
-const outputs = { "index.html": html };
+const outputs = { "index.html": html, [DIAGRAMS_PAGE]: diagramsHtml };
 const pageHtml = ({ md, label }) => {
   const out = pageOf(md);
   const link = (href) => {
@@ -277,8 +304,8 @@ function docShell({ out, label, body, headings, srcnote, from, script = "" }) {
 <body>
 <header class="top">
   <div class="wrap wide bar">
-    <a class="brand" href="${up}"><span class="mark" aria-hidden="true"></span>FIIP DST Architecture</a>
-    <nav aria-label="Documentation"><a href="${up}">&larr; Portfolio</a><a href="${up}#documentation">Documentation</a></nav>
+    <a class="brand" href="${up}"><span class="mark" aria-hidden="true"></span>${esc(manifest.brand)}</a>
+    <nav aria-label="Documentation"><a href="${up}">&larr; Hub</a><a href="${rel(out, "diagrams.html")}">Diagrams</a><a href="${up}#requirements">Requirements</a><a href="${up}#field-notes">Field notes</a><a href="${up}#reference">Reference</a></nav>
     <button type="button" id="theme" class="icon-btn" aria-label="Toggle light/dark theme">◐</button>
   </div>
 </header>
@@ -371,12 +398,12 @@ for (const [file, content] of Object.entries(outputs)) {
 for (const [file, content] of Object.entries(outputs)) {
   for (const m of content.matchAll(/(?:href|src)="([^"#][^"]*)"/g)) {
     const ref = m[1];
-    if (/^[a-z][a-z0-9+.-]*:/i.test(ref)) { if (file === "index.html") problems.push(`non-relative link in ${file}: ${ref}`); }
+    if (/^[a-z][a-z0-9+.-]*:/i.test(ref)) { if (!file.includes("/")) problems.push(`non-relative link in ${file}: ${ref}`); }
     else if (!fs.existsSync(path.join(path.dirname(at(file)), decodeURI(ref.split("#")[0])))) problems.push(`${file} link does not resolve: ${ref}`);
   }
 }
 
-console.log(`${checkOnly ? "Checked" : "Generated"} index.html + ${Object.keys(outputs).length - 1} doc pages — ${manifest.diagrams.length} diagrams${copied.length ? `, ${copied.length} thumbnails synced` : ""}`);
+console.log(`${checkOnly ? "Checked" : "Generated"} index.html, diagrams.html + ${Object.keys(outputs).length - 2} doc pages — ${manifest.diagrams.length} diagrams${copied.length ? `, ${copied.length} thumbnails synced` : ""}`);
 if (problems.length) {
   console.error(problems.map((p) => " - " + p).join("\n"));
   process.exit(1);

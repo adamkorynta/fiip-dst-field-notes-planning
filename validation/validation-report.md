@@ -1,4 +1,4 @@
-# Validation Report — FIIP DST Architecture Portfolio
+# Validation Report — FIIP DST Project Hub
 
 Date: 2026-12-04 · Archify 3.3.4 (`~/.claude/skills/archify`) · Chrome (Archify's browser checks) · Node v26.
 

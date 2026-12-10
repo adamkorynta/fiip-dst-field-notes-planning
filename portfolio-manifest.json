@@ -1,6 +1,7 @@
 {
-  "title": "FIIP Decision Support Tool — Architecture Portfolio",
-  "subtitle": "System Architecture, Operational Workflows, and Deployment Design",
+  "title": "FIIP Decision Support Tool — Project Hub",
+  "brand": "FIIP DST",
+  "subtitle": "Architecture, requirements, field notes and reference material",
   "status": "Proposed architecture under development. Nothing in this portfolio is a verified, approved or contractually established implementation.",
   "introduction": "GEI Consultants is developing the FIIP Decision Support Tool (DST) to support daily irrigation operations on the Flathead Indian Irrigation Project: integrating hydrologic measurements and canal irrigation demand, running water balance calculations, evaluating operational alternatives, recording the daily operational decision, distributing instructions to ISO field personnel, and keeping a historical record of every decision. People decide and act; the DST supports and records.",
   "archify": {
@@ -29,39 +30,54 @@
       "description": "Identity, organizational ownership and hosting, and the path from development to production."
     }
   ],
+  "areas": [
+    { "id": "diagrams", "short": "Diagrams", "title": "Architecture diagrams", "blurb": "Interactive diagrams of the proposed system, data integration, operational workflows, security and deployment." },
+    { "id": "requirements", "short": "Requirements", "title": "Requirements and decisions", "blurb": "The architecture reference, the proposed feature inventory and every decision still open." },
+    { "id": "engagement", "short": "Engagement", "title": "Stakeholder engagement", "blurb": "Worksheets and agendas for getting answers from FIIP, CITT, CSKT and Aquatic Informatics." },
+    { "id": "field-notes", "short": "Field notes", "title": "Field-trip notes", "blurb": "What the team heard and saw on the December 2026 field trip: merged notes, raw notes and photos." },
+    { "id": "reference", "short": "Reference", "title": "Reference material", "blurb": "The CSKT-Montana Water Compact booklet as a searchable reader, lookup tables and the original PDF." },
+    { "id": "project", "short": "About", "title": "About this project", "blurb": "How the portfolio is built and validated, and the conventions used to maintain it." }
+  ],
   "docs": [
     {
       "label": "Architecture reference",
+      "area": "requirements",
       "path": "architecture-reference.md",
       "description": "Terminology, responsibilities, established requirements, proposed approaches, unresolved decisions."
     },
     {
       "label": "Feature inventory",
+      "area": "requirements",
       "path": "feature-inventory.md",
       "description": "Proposed DST features: catalog, user stories by role and traceability matrix against the diagrams and field notes."
     },
     {
       "label": "Prioritization worksheet",
+      "area": "engagement",
       "path": "prioritization-worksheet.md",
       "description": "Printable worksheet for FIIP and CITT reviewers to set priority on the 22 features heard on the field trip."
     },
     {
       "label": "AQUARIUS meeting agenda",
+      "area": "engagement",
       "path": "aquarius-meeting-agenda.md",
       "description": "Proposed agenda and prioritized questions for the Aquatic Informatics meeting (test instance, Publish API scope, provisional data, revisions)."
     },
     {
       "label": "Project README",
+      "area": "project",
       "path": "README.md",
       "description": "How to view, edit and regenerate the portfolio."
     },
     {
       "label": "Validation report",
+      "area": "project",
       "path": "validation/validation-report.md",
       "description": "Per-diagram validation results and known limitations."
     },
     {
       "label": "Agent instructions",
+      "area": "project",
       "path": "CLAUDE.md",
       "description": "Maintenance conventions for Claude Code sessions."
     }

@@ -1,4 +1,4 @@
-# FIIP Decision Support Tool — Architecture Portfolio
+# FIIP Decision Support Tool — Project Hub
 
 Interactive architecture documentation for the Flathead Indian Irrigation Project (FIIP) Decision Support Tool (DST), being developed by GEI Consultants. The DST supports daily irrigation operations: hydrologic measurement and canal-demand integration, water balance calculations, evaluation of operational alternatives, the daily operational decision, instructions to ISO field personnel, and historical decision records.
 
@@ -49,7 +49,8 @@ Categories: *System Architecture* (boundaries and structure), *Data Integration*
 ## Directory structure
 
 ```
-index.html                  Landing page (generated from the manifest)
+index.html                  Project hub landing page (generated from the manifest)
+diagrams.html               Diagram gallery with filters and search (generated)
 docs/decisions.html         Open decisions table: ID, description, proposed responder, diagrams (generated from the manifest)
 architecture-reference.md   Authoritative architecture reference
 feature-inventory.md        Proposed DST feature inventory: catalog, user stories by role, traceability matrix (diagram 14 is its capability map)
@@ -166,6 +167,8 @@ The CSKT-Montana Water Compact booklet (the "blue book" FIIP and CSKT use to che
 All 15 diagrams pass Archify's `validate`, `deliver`, strict `check` and real-browser `browser-check` gates, and automated visual-check captures. 6 diagrams (01, 07, 09, 11, 14, 15) also pass the stricter **showcase** profile; the other 9 are dense and are delivered at the **standard** profile. See [validation/validation-report.md](validation/validation-report.md).
 
 ## Field notes
+
+The landing page is a project hub organized into areas (diagrams on their own page, `diagrams.html`; requirements and decisions, stakeholder engagement, field-trip notes, reference material, about) defined by `areas` in `portfolio-manifest.json`; each `docs` entry chooses its area with `area`.
 
 The notes from the 2026-12-01 to 2026-12-03 field trip are linked from the landing page ("Field-trip notes"). They record what was heard and seen and are **not** confirmed requirements. To add or change an entry, edit `fieldNotes` in `portfolio-manifest.json` (Markdown entries are rendered to `docs/`; other files such as PDFs and images link directly), then regenerate. Raw files stay unedited; correct the processed notes instead.
 

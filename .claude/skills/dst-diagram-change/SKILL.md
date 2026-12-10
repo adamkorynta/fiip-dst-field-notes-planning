@@ -1,6 +1,6 @@
 ---
 name: dst-diagram-change
-description: Use when changing the FIIP DST architecture portfolio in a way that touches diagrams: a new or changed requirement, term, node ID, decision, relationship or label; editing, adding, removing or regenerating any diagrams/NN-slug diagram. Runs the full reference-first, impact-analysis, Archify finalize, visual-check, manifest, regenerate and report loop.
+description: Use when changing the FIIP DST project hub in a way that touches diagrams: a new or changed requirement, term, node ID, decision, relationship or label; editing, adding, removing or regenerating any diagrams/NN-slug diagram. Runs the full reference-first, impact-analysis, Archify finalize, visual-check, manifest, regenerate and report loop.
 ---
 
 # DST diagram change

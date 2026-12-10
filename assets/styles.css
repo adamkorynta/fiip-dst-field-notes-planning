@@ -1,4 +1,4 @@
-/* FIIP DST Architecture Portfolio — landing page styles.
+/* FIIP DST Project Hub — landing page styles.
    Palette follows Archify's "blueprint" preset (teal/cyan on a faint grid; amber and violet accents).
    No external fonts, images or scripts. */
 :root {
@@ -58,15 +58,17 @@ h1 { font-size: clamp(1.8rem, 4.2vw, 2.9rem); line-height: 1.12; margin: 0 0 .5r
 .btn.primary:hover { filter: brightness(1.08); }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
 
-.tools { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; justify-content: space-between; padding-top: 1rem; padding-bottom: .5rem; }
+.tools { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; justify-content: space-between; padding: .5rem 0; }
 .filters { display: flex; flex-wrap: wrap; gap: .4rem; }
 .f { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 2rem; padding: .3rem .8rem; font-size: .85rem; cursor: pointer; }
 .f.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .search input { width: min(20rem, 100%); padding: .45rem .75rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--panel); color: var(--ink); font: inherit; font-size: .9rem; }
 
+.area { padding-top: 2.5rem; }
 .group { padding: 1.5rem 0 .5rem; }
+.group h3 { margin: 0; font-size: 1.1rem; color: var(--cyan); }
 .group[hidden], .card[hidden] { display: none; }
-.group h2, .docs h2 { margin: 0; font-size: 1.4rem; letter-spacing: -.01em; padding-top: .25rem; border-top: 2px solid var(--accent); display: inline-block; padding-right: 2rem; }
+.area > h2, .docs h2 { margin: 0; font-size: 1.4rem; letter-spacing: -.01em; padding-top: .25rem; border-top: 2px solid var(--accent); display: inline-block; padding-right: 2rem; }
 .lead { color: var(--muted); margin: .35rem 0 1rem; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1.1rem; }
 .card { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: .7rem; overflow: hidden; box-shadow: var(--shadow); }
@@ -90,7 +92,15 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; padding-top: .5rem; }
 .none { color: var(--muted); padding: 2rem 0; text-align: center; }
 
-.docs { padding-top: 2.5rem; }
+.tiles { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: .8rem; }
+.tile { display: flex; flex-direction: column; gap: .3rem; height: 100%; padding: .9rem 1rem; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: .5rem; color: var(--ink); text-decoration: none; }
+.tile:hover, .tile:focus-visible { border-color: var(--cyan); border-left-color: var(--cyan); }
+.tile span { color: var(--muted); font-size: .86rem; }
+.tile em { margin-top: auto; padding-top: .3rem; font: 600 .74rem var(--mono); font-style: normal; color: var(--accent); }
+.more { margin: 1.2rem 0; border: 1px solid var(--line); border-radius: .6rem; background: var(--panel-2); }
+.more > summary { cursor: pointer; padding: .7rem 1rem; font-weight: 600; }
+.more > summary span { margin-left: .5rem; color: var(--muted); font: .78rem var(--mono); }
+.more > ul { margin: 0; padding: 0 1rem 1rem; }
 .docs ul { list-style: none; margin: 1rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: .8rem; }
 .docs li { background: var(--panel); border: 1px solid var(--line); border-radius: .6rem; padding: .8rem 1rem; display: flex; flex-direction: column; gap: .2rem; }
 .docs li a { font-weight: 600; }
