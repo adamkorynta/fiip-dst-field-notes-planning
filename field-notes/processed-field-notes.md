@@ -12,6 +12,7 @@ Combined, de-duplicated and organized by theme from raw notes taken during the F
 | **D** | Adam Korynta, outcomes of the Wednesday meeting on the 2026-11-16 data-call questions, relayed in chat (no raw file) |
 | **E** | Peter Morris (GEI), meeting report for the 2026-12-02 IT data call with CSKT (Elijah Cahoon, Cody Goklish, Brian Hogenson): [converted text](raw/peter-morris-2026-12-02-it-data-call-report.md) and [original Word document](raw/peter-morris-2026-12-02-it-data-call-report.docx) |
 | **F** | Peter Morris (GEI), meeting report for the 2026-12-03 Data Call 2 with BIA (Craig Eller, Riley Berry) on demand and Water Ticketing: [converted text](raw/peter-morris-2026-12-03-data-call-2-report.md) and [original Word document](raw/peter-morris-2026-12-03-data-call-2-report.docx) |
+| **H** | Bryan Thoreson (GEI), "Examples from FIIP" email of 2026-12-10 with a scanned PDF of current daily-decision-meeting artifacts: a blank green-sheet Water Orders form and a page of handwritten ISO notes (pages 2 and 3 only, kept in [raw/bryan-2026-12-10-green-sheet-and-iso-notes.pdf](raw/bryan-2026-12-10-green-sheet-and-iso-notes.pdf)). Page 1 of the PDF is the attendee roster already indexed as IMG_7731, so it is not repeated (it carries email addresses) |
 | **G** | Adam Korynta, provisional notes from the 2026-12-09 meeting with Aquatic Informatics (Tom Jurenka), relayed in chat (no raw file), plus the OpenAPI documents CSKT's AQUARIUS tenant publishes (checked 2026-12-09) |
 
 - Items tagged **A, B** (or with **C**) were captured independently by more than one note-taker. Items with one tag come from one source only.
@@ -395,6 +396,30 @@ Source: Adam Korynta's provisional notes **(G)**. Attendees: Tom Jurenka (Aquati
 **APIs available at CSKT**
 - Tom pointed to the Swagger (OpenAPI) pages for the Publish and Provisioning APIs and mentioned an acquisition API. The files were read on 2026-12-09: Publish v2, Provisioning v1 and Acquisition v2 are all published on `cskt.aquaticinformatics.net` (see C-18). Findings and the questions they answer are in the agenda's "Documented in the OpenAPI files" table.
 
+### 6.10 Current paper artifacts: green sheet and ISO notes (2026-12-10) (H)
+
+Two scans from today's daily decision process, sent by Bryan. Handwriting was read from the scan, so abbreviations and units below are readings, not confirmed. See [the scan](raw/bryan-2026-12-10-green-sheet-and-iso-notes.pdf) (pages 1 and 2).
+
+**Green sheet (page 1, "Water Orders", marked "GREEN OFFICE COPY", printed in landscape).** The irrigators' current demand request form, to be phased into Water Ticketing (F: FIIP is getting green sheets back online; 6.2).
+
+- Header: **Ditchrider** and **Date**. One row per order (about 20 rows per sheet).
+- Columns: **Operator**, **Tract number**, **Type**, **Delivery date**, **Time**, **Flow**, **Lateral or canal**, **Turnout number**, **Comments**.
+- **Type** codes printed on the form: **1-ON** (total flow currently being delivered to the tract), **2-CHANGE FLOW** (total flow currently being delivered to the tract), **3-OFF** (no flow, written "0.0"). So Flow is always the **total flow to the tract after the order**, not the increment, and an order has a type separate from the requested/active/completed state (P-10).
+- The sheet is addressed by tract, lateral or canal and turnout, which are GIS-side identifiers (D-12). The tract-level key supports quota tracking at tract level (D-35). The form is a blank example; no real orders are shown.
+
+**Handwritten ISO notes (page 2, dated "6/29" and "7/1", year not written).** The sheet the team takes to the ISOs after the morning decision.
+
+- **Readings block.** Seven labeled values, each as a 6/29 value with a number in parentheses, then a 7/1 value: `9 3009.95 (10)` then `3009.96`; `KH 3058.93 (60)` then `3059.63`; `Mac 3597.97 (98)` then `3597.43`; `Mis 3405.19 (65)` then `3405.64` (an intermediate `3405.63` is also written); `Tab 4022.8 (24.6)` then `4024.47`; `Jac 4311.80 (40)` then `4311.44`; `Blk 4428.50 (0)` then `4427.79`. These are read as **reservoir surface elevations in feet** (McDonald "Mac" 3597.97 sits inside the 3,592.5 to 3,598.0 ft band in P-24; Tabor about 4,022; "9" is read as Ninepipe, "KH" as Kicking Horse, "Mis" as Mission, "Tab" as Tabor, "Jac" and "Blk" unidentified). The parenthetical is **not identified**: possibly the outflow in cfs (Blk 0, Tab 24.6) *(unit unclear)*. This matches the meeting opening with reservoir elevations (3.1) and the fill spreadsheet that P-27 would replace.
+- **Instructions below the readings** (several carry a slash in the margin, possibly meaning done; not confirmed):
+  - "Cut flow into 9 pipes in half"; "Take the rest late afternoon / leave".
+  - "Push Mission out. Put up 450 cfs".
+  - "Close KH feeder / Post Creek side 85.75 cfs. Put in creek".
+  - "Pull couple boards at Post & Pablo flume".
+  - Gate settings in percent with a flow per gate: "15% to 20%: 20 cfs per gate", "22%: 30 cfs per gate", "15% to 24%: 3 gates later afternoon (now), 2 gates late afternoon".
+  - "Gan 120 cfs" ("Gan" not identified).
+  - "7/1 stage down 50 cfs at a time. Tabor 1st (afternoon)". This agrees with the Tabor feeder change limit of about 40 to 50 cfs (P-24, unit unconfirmed): it is the first handwriting evidence of that rate.
+- What the instructions show about content: each line names a **structure or reach** (reservoir outlet, feeder, flume, gate group), an **action** (cut, put up, close, pull boards, open or adjust gates, stage down) with a **flow target in cfs or a gate setting in percent**, and often a **timing or order** ("now", "late afternoon", "Tabor first", "50 cfs at a time"). Setpoints can be a rate of change as well as a level.
+
 ## 7. Reference documents received
 
 Sent to Bryan on 2026-12-01 by Maya Rao Singer (DNRC Compact Implementation Program), with Brian Hogenson (CSKT) copied, and forwarded to the project team on 2026-12-06:
@@ -406,7 +431,7 @@ These answer the notes' requests for updated capacity tables and curves. They ar
 
 ## 8. Possible effects on the architecture (not yet applied)
 
-Rows marked **promoted 2026-12-09** (G, or the draft field trip report) became C-18, P-19 to P-27 and D-33, D-35 and D-36. Rows marked **promoted 2026-12-07** were added to [architecture-reference.md](../architecture-reference.md) as proposed approaches (P-14 to P-17, with open decisions D-28 to D-30) and to diagrams 02 and 05 as explanation text. Other rows have not been applied; each needs a decision on whether to promote it. Earlier promotions (P-08 to P-13) are recorded in the reference and `feature-inventory.md`.
+Rows marked **promoted 2026-12-10** (H) became P-28 and P-29 and extended D-07 and D-19. Rows marked **promoted 2026-12-09** (G, or the draft field trip report) became C-18, P-19 to P-27 and D-33, D-35 and D-36. Rows marked **promoted 2026-12-07** were added to [architecture-reference.md](../architecture-reference.md) as proposed approaches (P-14 to P-17, with open decisions D-28 to D-30) and to diagrams 02 and 05 as explanation text. Other rows have not been applied; each needs a decision on whether to promote it. Earlier promotions (P-08 to P-13) are recorded in the reference and `feature-inventory.md`.
 
 | Observation | Where it may touch the architecture |
 |---|---|
@@ -448,6 +473,8 @@ Rows marked **promoted 2026-12-09** (G, or the draft field trip report) became C
 | DST website can be hosted on AWS (F); otherwise hosting unknown (E: FIIP office, BIA Portland or Denver) | Hosting and ownership (11 to 13); still proposed and not approved (C-03, D-01, D-22) |
 | Telemetry path: field stations, NOAA and DADDS, AQUARIUS Connect, CSKT on-premises server (E) | AQUARIUS reconstructed functional view (03); Elijah's flow diagram is pending |
 | Whole-system view with one area highlighted and the rest faded; workflow ordered reservoirs first (E) | Tabular, GIS and schematic views share operational state (02, 06) |
+| Green sheet: orders typed 1-ON, 2-CHANGE FLOW, 3-OFF, with flow as the total to the tract; addressed by tract, lateral or canal and turnout (H) | **Promoted 2026-12-10** as P-29; D-07 extended; keys tie to D-12 and D-35 (Water Ticketing integration, diagram 04) |
+| Handwritten ISO sheet: per-structure actions with a flow target or gate percent and a timing or order; opens with reservoir elevations (H) | **Promoted 2026-12-10** as P-28; D-19 extended (ISO instructions, diagram 09; decision record, 06 and 07) |
 | Network exposure of the DST; ISO phone entry of measurements recommended for a later phase (G) | **Promoted 2026-12-09** as open decision D-34 and feature F-64 (feature inventory, diagram 14) |
 | Writing DST-entered data back to AQUARIUS; calculations run in AQUARIUS; ownership concern (G) | **Promoted 2026-12-09** as open decision D-33 (conflicts with a read-only assumption; C-08, C-15, C-17) |
 | Machine-to-machine token for the DST; DST user sign-in through BIA like Water Ticketing, not CSKT's Microsoft login (G) | **Promoted 2026-12-09** as P-20 and P-21; D-02 narrowed, C-07 unchanged |
@@ -473,3 +500,5 @@ Rows marked **promoted 2026-12-09** (G, or the draft field trip report) became C
 - Water order phases: **F** says FIIP uses three (request, active, completed) with "scheduled" deferred to year two; earlier notes recorded three, then four with "conveyance". Confirm the canonical list.
 - Hosting: **F** says the DST can be hosted on AWS; **E** says where it will be hosted is not known. Both are consistent with production hosting being unapproved.
 - **E** and **F** are second-hand summaries by one writer; **F** lists attendees as "others to confirm" and neither records a meeting time. Spellings are not verified.
+- Handwritten ISO notes (H): the number in parentheses after each reservoir elevation is unidentified (possibly outflow in cfs); "Gan", "Jac" and "Blk" are not identified; the year of the 6/29 and 7/1 dates is not written; the slash marks beside some instructions are unexplained. Ask Bryan or the water masters.
+- Page 1 of the 2026-12-10 PDF repeats the field-trip attendee roster (IMG_7731), so it is not a separate meeting's attendance sheet; the "199" written above the first name is unexplained.

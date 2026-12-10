@@ -255,6 +255,8 @@ Semantic identifiers: node IDs in diagram 02 are the canonical set (for example 
 | P-25 | The daily working draft (F-42) carries a 15-day reservoir marching order, entered and adjusted daily and prepopulated from the previous day's draft, so decisions record the planned reservoir sequence. It is part of the Daily Decisions record, not a separate system. Whether it also drives projected levels in the water balance is open (D-14, D-15). *(Field trip, source F, draft report; proposed.)* |
 | P-26 | The water balance is calibrated against the 1992-to-present record for dry, normal and wet years to fine-tune default travel times, losses and gains (F-16, F-17), with canal efficiency values users can override (an aggregate of about 18 to 20 percent loss was reported; about 3 percent could be modeled as tail-end operational loss). Calibration is a method question and stays tied to the methodology decision (D-14). *(Field trip, source C and the draft report; proposed.)* |
 | P-27 | Reservoir status is shown as teacup diagrams that distinguish operating level from total storage, alongside the previous day's storage so the recent fill or drawdown rate is visible. This is intended to replace the reservoir fill spreadsheet used in operations meetings. Part of Data Views (P-13); calculations are P-12. *(Field trip, sources A and C and the draft report; proposed.)* |
+| P-28 | A decision's ISO instruction items (diagram 09, PDF instructions) are structured per structure or reach: an **action** (for example cut, put up, close, pull boards, open or adjust gates, stage down), a **target** that is either a flow in cfs, a gate setting (percent open, with a flow per gate) or a rate of change (for example 50 cfs at a time), and a **timing or order** (now, late afternoon, which structure first). The instructions open with the day's reservoir elevations, as the handwritten sheet does today, taken from the same inputs as the finalized decision (C-11). The DST still issues text for people to carry out (C-01). Grouping and contents: D-19. *(Field trip, source H: handwritten ISO notes of 6/29 and 7/1; proposed; readings of the handwriting unconfirmed.)* |
+| P-29 | A Water Ticketing order retrieved as demand (P-10) keeps the fields of the current green sheet where Water Ticketing holds them: operator, tract number, **order type** (1-ON, 2-CHANGE FLOW, 3-OFF), delivery date and time, flow, lateral or canal, turnout number and comments. Flow is the **total flow to the tract after the order**, so a change or an off order (0.0) replaces the prior total rather than adding to it, and the order type is separate from the state (requested, active, completed). Aggregation to canal-level demand is the DST's job and uses the GIS tract and canal keys (D-12). Which of these fields Water Ticketing exposes to the DST: D-07. *(Field trip, source H: blank green-sheet Water Orders form; proposed; the digital form is BIA's design, so this is a request for retrieval content, not a design of Water Ticketing.)* |
 
 ### 10.3 Unresolved decisions (do not invent answers)
 
@@ -266,7 +268,7 @@ Semantic identifiers: node IDs in diagram 02 are the canonical set (for example 
 | D-04 | Final GEI test hosting arrangement |
 | D-05 | Actual DST roles and permissions; security authorization requirements |
 | D-06 | Availability of external-system test interfaces. AQUARIUS: zoned test locations and series in CSKT's tenant proposed (P-19); Water Ticketing and GIS still open |
-| D-07 | Water Ticketing demand retrieval interface |
+| D-07 | Water Ticketing demand retrieval interface, including which order fields it returns (the green-sheet fields and order type in P-29) |
 | D-08 | Message queue technology and event schema |
 | D-09 | Measurement freshness and quality acceptance rules |
 | D-10 | Override precedence, expiration and carry-forward behavior |
@@ -278,7 +280,7 @@ Semantic identifiers: node IDs in diagram 02 are the canonical set (for example 
 | D-16 | Handling of new source data during active meetings |
 | D-17 | Formal decision amendment procedures |
 | D-18 | Historical snapshot implementation |
-| D-19 | ISO report grouping and contents |
+| D-19 | ISO report grouping and contents, including how an instruction states its target (cfs, gate percent with flow per gate, or rate of change), its timing and order, and where the gate-percent to flow relationship comes from (P-28). *(Field trip, source H.)* |
 | D-20 | Electronic versus physical instruction distribution |
 | D-21 | Automated email delivery (not a confirmed requirement) |
 | D-22 | Production deployment technology |
