@@ -26,7 +26,7 @@
 
 ## Outstanding questions (running list)
 
-Questions are never removed. Each keeps its ID, and its status and answer are updated as answers arrive. Statuses: Open, Partly answered, Answered, Answered (provisional) for answers stated in the meeting but not yet written down, and Answered (tacit) where nobody objected. The list below is the open and partly answered questions: 9 high priority and 13 low priority of 45 in total.
+Questions are never removed. Each keeps its ID, and its status and answer are updated as answers arrive. Statuses: Open, Partly answered, Answered, Answered (provisional) for answers stated in the meeting but not yet written down, and Answered (tacit) where nobody objected. The list below is the open and partly answered questions: 9 high priority and 12 low priority of 45 in total.
 
 **High priority**
 
@@ -52,7 +52,6 @@ Questions are never removed. Each keeps its ID, and its status and answer are up
 - AQ-33 Uptime and maintenance schedule (open)
 - AQ-35 Health check or call log (partly answered)
 - AQ-36 Error behavior (partly answered)
-- AQ-39 Optional modules and new endpoints (open)
 - AQ-40 New telemetry (partly answered)
 - AQ-43 Value as of a past date (partly answered)
 
@@ -139,7 +138,7 @@ No authentication question had been answered before the meeting, so this block i
 |---|---|---|---|
 | AQ-37 | Paths carry a version (publish/v2, provisioning/v1, Acquisition/v2), responses carry a version number and deprecated items are marked in the files. What notice is given before a version is retired, and who gives it (CSKT, Aquatic Informatics, release notes)? Low risk for the first development cut, but it sets the maintenance buffer in the proposal estimate. | Answered (provisional) | Tom: the endpoints the DST is likely to use have been stable for a long time and he has never seen a backwards-incompatible break. Policy: endpoints are always backwards compatible, with only added functionality or bug fixes. AQUARIUS is updated quarterly and CSKT is issued changelogs when versions change. This lowers the maintenance buffer for the estimate. Changelogs go to CSKT, so GEI would hear through CSKT (see AQ-14). |
 | AQ-38 | Confirm the API has no field-data write path (the DST is read-only toward AQUARIUS by design). | Answered | There is one: Acquisition v2 appends and overwrites points, and Tom said DST data can be stored back. Whether the DST does so is D-33. |
-| AQ-39 | Are optional modules (for example HydroCorrect) or newer endpoints on the roadmap that would change C-05? | Open | The files do not name HydroCorrect. |
+| AQ-39 | Are optional modules (for example HydroCorrect) or newer endpoints on the roadmap that would change C-05? | Answered (provisional) | Tom named three APIs for the DST's use: Publish v2, Provisioning v1 and Acquisition v2 (project team). C-05 stands: no optional modules are assumed, and the files do not name HydroCorrect. A roadmap was not discussed. |
 | AQ-40 | Acquisition v2 can append points, a possible path for pump or SCADA data. How would new telemetry (for example Crow pump flows via a GOES transmitter) enter AQUARIUS (AQUARIUS Connect or the Acquisition API), and how would it appear in the Publish API? | Partly answered | Acquisition append is a documented path (files). The intended path for Crow pumps is open (field notes A, B). |
 
 ### K. Provisional data, revisions and historical reconstruction (D-03, D-09, D-18)
