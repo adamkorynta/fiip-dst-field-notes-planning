@@ -7,13 +7,13 @@
   "quality": "standard",
   "specification": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\05-mass-balance-dataflow\\mass-balance-data-lineage.json",
-    "sha256": "6749fbefa6f4fcf15199c04f7348727c4900aca95e16e3ea9d84d5d4ebe24c60",
-    "bytes": 13760
+    "sha256": "37947aee3fb7561bdce6ce9254ba58ecda50e4509a7c067450bd7871002016d1",
+    "bytes": 14099
   },
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\05-mass-balance-dataflow\\mass-balance-data-lineage.html",
-    "sha256": "f36f3a8dd859612efc060c6c4b3341f7b3f18e4ef72c2cfc9ceb4fd4a11b0309",
-    "bytes": 978477
+    "sha256": "109148d775874ec5d9a0a6f9cbc459ff9947cfcb686a51f4951cc7732b10dcdb",
+    "bytes": 978816
   },
   "gates": {
     "validate": "pass",
@@ -39,14 +39,14 @@
     "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
     "severity": "normal",
     "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
-    "checkedAt": "2026-12-07T05:55:12.077Z",
+    "checkedAt": "2026-12-09T21:31:10.130Z",
     "source": "cache",
     "noticeRequired": true,
-    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-07T05:55:12.077Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-09T21:31:10.130Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
     "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
   },
   "visualReview": "not-requested",
-  "durationMs": 7767,
+  "durationMs": 8348,
   "browserCheck": {
     "requested": true,
     "ran": true

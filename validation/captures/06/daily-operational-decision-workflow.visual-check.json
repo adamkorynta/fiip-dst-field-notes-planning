@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "pending",
   "provenance": "current",
-  "deliveryReceiptId": "432d8ae3-b9e7-485f-b00c-e00af3cc1274",
+  "deliveryReceiptId": "95ed5447-339a-470b-b765-d6313b9840b0",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\06-daily-decision-workflow\\daily-operational-decision-workflow.html",
-    "sha256": "0339673265644771818c3db4f291eb40ff96776d5823eadbe472b5a055012f40",
-    "bytes": 973126
+    "sha256": "7289b07e0fbc640b9164d50ed09ba1ad0e2d238da780dbb5edeba86bba93c868",
+    "bytes": 973409
   },
   "state": {
     "detail": "read",

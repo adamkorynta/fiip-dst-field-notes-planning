@@ -351,7 +351,7 @@
         },
         "visualCheck": {
           "automated": "pass",
-          "perceptualReview": "performed"
+          "perceptualReview": "not performed (re-captured 2026-12-09 after text edits)"
         },
         "receipt": "validation/receipts/02/logical-application-architecture.finalize-summary.json",
         "captures": "validation/captures/02"
@@ -474,7 +474,7 @@
         },
         "visualCheck": {
           "automated": "pass",
-          "perceptualReview": "not performed (re-captured 2026-12-06 after text edits)"
+          "perceptualReview": "not performed (re-captured 2026-12-09 after text edits)"
         },
         "receipt": "validation/receipts/05/mass-balance-data-lineage.finalize-summary.json",
         "captures": "validation/captures/05"
@@ -518,7 +518,7 @@
         },
         "visualCheck": {
           "automated": "pass",
-          "perceptualReview": "not performed (re-captured 2026-12-06 after text edits)"
+          "perceptualReview": "partial (1440x900 light looked at; re-captured 2026-12-09 after text edits)"
         },
         "receipt": "validation/receipts/06/daily-operational-decision-workflow.finalize-summary.json",
         "captures": "validation/captures/06"

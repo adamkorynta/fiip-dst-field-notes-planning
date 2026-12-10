@@ -16,4 +16,5 @@ Notes
 - Distribution (step 12) is placed in the program manager lane as an assumption; who distributes is TBD.
 - Cards: `Scope` and `Open items` (with `D-` IDs matching the manifest) are the first two cards, as in every diagram (added 2026-12-04).
 
+- Field-trip report additions (2026-12-09, proposed, text only; no node or layout change): Prepopulate Draft mentions the 15-day reservoir marching order (P-25) and Review + Revise mentions reservoir teacup diagrams and operating-limit warnings (P-24, P-27).
 - Field-trip addition (2026-12-06, proposed): the Review + Revise explanation mentions instream-flow status, fill projection and RDA burn-down views (P-12, P-13).

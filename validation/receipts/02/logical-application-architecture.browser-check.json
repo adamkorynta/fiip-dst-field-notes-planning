@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "5f77ba23-6e23-4cad-9f07-48e2adefdfac",
+  "deliveryReceiptId": "53351ae3-4b6b-4197-9afe-6e765764822f",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\02-logical-architecture\\logical-application-architecture.html",
-    "sha256": "7b5334fbd5583ac7e05306146dec0ecc15032c067a1a083f61f449835dae3fc2",
-    "bytes": 1021115
+    "sha256": "bef27fd34948350ab05d5133d5ddb8411396a036fc2619e221b429934f294bdb",
+    "bytes": 1021873
   },
   "state": {
     "detail": "read",

@@ -86,7 +86,7 @@
       "type": "backend",
       "label": "Prepopulate Draft",
       "sublabel": "inputs + rules",
-      "explanation": "Step 3. The DST prepopulates measurements, demand, compact requirements and regional water year classifications into the draft. Preparation only; nothing is decided."
+      "explanation": "Step 3. The DST prepopulates measurements, demand, compact requirements and regional water year classifications into the draft. Proposed (P-25): the draft also carries a 15-day reservoir marching order, prepopulated from the previous day and adjusted daily. Preparation only; nothing is decided."
     },
     {
       "id": "review",
@@ -135,7 +135,7 @@
       "type": "external",
       "label": "Review + Revise",
       "sublabel": "views, weather, scenarios",
-      "explanation": "Steps 6-7. Participants review tabular views, GIS views, hydraulic schematics, weather context and scenario results, and iteratively evaluate and revise proposed operational actions. Proposed (P-12, P-13): views can also show instream-flow status against MEFs and TIFs, reservoir fill projection and RDA burn-down.",
+      "explanation": "Steps 6-7. Participants review tabular views, GIS views, hydraulic schematics, weather context and scenario results, and iteratively evaluate and revise proposed operational actions. Proposed (P-12, P-13): views can also show instream-flow status against MEFs and TIFs, reservoir fill projection and RDA burn-down. Proposed (P-24, P-27): reservoir teacup diagrams with the previous day's storage, and warnings when a scenario would exceed a reservoir operating limit.",
       "icon": "person"
     },
     {

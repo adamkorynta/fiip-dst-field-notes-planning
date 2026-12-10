@@ -5,16 +5,16 @@
   "status": "pass",
   "type": "architecture",
   "quality": "standard",
-  "startedAt": "2026-12-09T21:31:09.085Z",
+  "startedAt": "2026-12-10T00:56:54.055Z",
   "specification": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\02-logical-architecture\\logical-application-architecture.json",
-    "sha256": "464611a71e24800d349aa76734bf07d2668750dc5e3f9bdf92622c0f00c82be1",
-    "bytes": 19800
+    "sha256": "b0e3d9db5665821bb96b3702ffe89217112694a7f0762afb33503170ff61b915",
+    "bytes": 20558
   },
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\02-logical-architecture\\logical-application-architecture.html",
-    "sha256": "7b5334fbd5583ac7e05306146dec0ecc15032c067a1a083f61f449835dae3fc2",
-    "bytes": 1021115
+    "sha256": "bef27fd34948350ab05d5133d5ddb8411396a036fc2619e221b429934f294bdb",
+    "bytes": 1021873
   },
   "stages": {
     "validate": {
@@ -38,8 +38,8 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "464611a71e24800d349aa76734bf07d2668750dc5e3f9bdf92622c0f00c82be1",
-          "bytes": 19800
+          "sha256": "b0e3d9db5665821bb96b3702ffe89217112694a7f0762afb33503170ff61b915",
+          "bytes": 20558
         },
         "validation": {
           "checksPassed": 9,
@@ -80,7 +80,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 3494,
+      "durationMs": 2460,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -94,19 +94,19 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "5f77ba23-6e23-4cad-9f07-48e2adefdfac",
+        "receiptId": "53351ae3-4b6b-4197-9afe-6e765764822f",
         "ok": true,
         "command": "deliver",
         "type": "architecture",
         "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\02-logical-architecture\\logical-application-architecture.json",
         "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\02-logical-architecture\\logical-application-architecture.html",
         "specification": {
-          "sha256": "464611a71e24800d349aa76734bf07d2668750dc5e3f9bdf92622c0f00c82be1",
-          "bytes": 19800
+          "sha256": "b0e3d9db5665821bb96b3702ffe89217112694a7f0762afb33503170ff61b915",
+          "bytes": 20558
         },
         "artifact": {
-          "sha256": "7b5334fbd5583ac7e05306146dec0ecc15032c067a1a083f61f449835dae3fc2",
-          "bytes": 1021115
+          "sha256": "bef27fd34948350ab05d5133d5ddb8411396a036fc2619e221b429934f294bdb",
+          "bytes": 1021873
         },
         "validation": {
           "checksPassed": 9,
@@ -163,7 +163,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 660,
+      "durationMs": 576,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -175,8 +175,8 @@
         "ok": true,
         "file": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\02-logical-architecture\\logical-application-architecture.html",
         "artifact": {
-          "sha256": "7b5334fbd5583ac7e05306146dec0ecc15032c067a1a083f61f449835dae3fc2",
-          "bytes": 1021115
+          "sha256": "bef27fd34948350ab05d5133d5ddb8411396a036fc2619e221b429934f294bdb",
+          "bytes": 1021873
         },
         "checks": [
           {
@@ -362,13 +362,13 @@
           ]
         },
         "provenance": "current",
-        "deliveryReceiptId": "5f77ba23-6e23-4cad-9f07-48e2adefdfac"
+        "deliveryReceiptId": "53351ae3-4b6b-4197-9afe-6e765764822f"
       }
     },
     "browser-check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 8137,
+      "durationMs": 6127,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "C:\\Users\\adam\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -388,11 +388,11 @@
         "status": "pass",
         "visualReview": "not-requested",
         "provenance": "current",
-        "deliveryReceiptId": "5f77ba23-6e23-4cad-9f07-48e2adefdfac",
+        "deliveryReceiptId": "53351ae3-4b6b-4197-9afe-6e765764822f",
         "artifact": {
           "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\02-logical-architecture\\logical-application-architecture.html",
-          "sha256": "7b5334fbd5583ac7e05306146dec0ecc15032c067a1a083f61f449835dae3fc2",
-          "bytes": 1021115
+          "sha256": "bef27fd34948350ab05d5133d5ddb8411396a036fc2619e221b429934f294bdb",
+          "bytes": 1021873
         },
         "state": {
           "detail": "read",
@@ -1115,8 +1115,8 @@
     "browserCheckReceipt": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\validation\\receipts\\02\\logical-application-architecture.browser-check.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-09T21:31:23.799Z",
-  "durationMs": 14713,
+  "finishedAt": "2026-12-10T00:57:05.718Z",
+  "durationMs": 11662,
   "update": {
     "status": "update_available",
     "installedVersion": "3.3.4",
@@ -1125,9 +1125,9 @@
     "severity": "normal",
     "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
     "checkedAt": "2026-12-09T21:31:10.130Z",
-    "source": "network",
+    "source": "cache",
     "noticeRequired": true,
-    "noticeText": "Archify update: 3.3.4 → 3.3.5. A newer release is available. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-09T21:31:10.130Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
     "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
   }
 }

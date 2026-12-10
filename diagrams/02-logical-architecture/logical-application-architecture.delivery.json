@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "5f77ba23-6e23-4cad-9f07-48e2adefdfac",
+  "receiptId": "53351ae3-4b6b-4197-9afe-6e765764822f",
   "status": "current",
   "command": "deliver",
   "type": "architecture",
   "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\02-logical-architecture\\logical-application-architecture.json",
   "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\02-logical-architecture\\logical-application-architecture.html",
   "specification": {
-    "sha256": "464611a71e24800d349aa76734bf07d2668750dc5e3f9bdf92622c0f00c82be1",
-    "bytes": 19800
+    "sha256": "b0e3d9db5665821bb96b3702ffe89217112694a7f0762afb33503170ff61b915",
+    "bytes": 20558
   },
   "artifact": {
-    "sha256": "7b5334fbd5583ac7e05306146dec0ecc15032c067a1a083f61f449835dae3fc2",
-    "bytes": 1021115
+    "sha256": "bef27fd34948350ab05d5133d5ddb8411396a036fc2619e221b429934f294bdb",
+    "bytes": 1021873
   }
 }

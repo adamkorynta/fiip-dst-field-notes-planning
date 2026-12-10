@@ -349,7 +349,7 @@
    "type": "database",
    "label": "Rules + Water Year",
    "sublabel": "MEFs, RDAs, TIFs",
-   "explanation": "MEFs, RDAs and TIFs, plus regional water year classifications. Proposed from field notes (P-08, P-09): also reservoir reference data (CITT capacity tables, seasonal target and minimum pool elevations) and BiOp nodes with an adjustable flow schedule, kept separate from MEFs and TIFs. Source and update process TBD (D-26). Seasonal guide curves and storage-dependent leakage curves (for example Tabor) are part of the reservoir data.",
+   "explanation": "MEFs, RDAs and TIFs, plus regional water year classifications. Proposed from field notes (P-08, P-09): also reservoir reference data (CITT capacity tables, seasonal target and minimum pool elevations) and BiOp nodes with an adjustable flow schedule, kept separate from MEFs and TIFs. Source and update process TBD (D-26). Seasonal guide curves and storage-dependent leakage curves (for example Tabor) are part of the reservoir data. Proposed (P-24): also reservoir operating limits (drawdown rates, level schedules, discharge and fill restrictions); values and update process TBD (D-26).",
    "pos": [
     380,
     290
@@ -424,7 +424,7 @@
    "type": "backend",
    "label": "Rule Resolver",
    "sublabel": "compact rules",
-   "explanation": "Compact Rule Resolver. Selects the applicable MEFs, RDAs and TIFs. RDA selection depends on the regional water year type. Proposed (P-09): also applies the BiOp node list and flow schedule, treated separately from MEFs. Proposed (P-14): an MEF is not required when natural flow cannot support it and is shown as excused; exemption and natural-flow definition TBD (D-28).",
+   "explanation": "Compact Rule Resolver. Selects the applicable MEFs, RDAs and TIFs. RDA selection depends on the regional water year type. Proposed (P-09): also applies the BiOp node list and flow schedule, treated separately from MEFs. Proposed (P-14): an MEF is not required when natural flow cannot support it and is shown as excused; exemption and natural-flow definition TBD (D-28). Proposed (P-24): applies reservoir operating limits as warnings only; the DST never controls infrastructure.",
    "pos": [
     380,
     420
@@ -439,7 +439,7 @@
    "type": "backend",
    "label": "Water Balance Calculator",
    "sublabel": "calculations",
-   "explanation": "Water Balance Calculator. Runs the water balance from resolved inputs, applicable rules and network topology and returns results. Proposed (P-12): analysis outputs also include reservoir fill projection and RDA burn-down by division, from the same resolved local inputs.",
+   "explanation": "Water Balance Calculator. Runs the water balance from resolved inputs, applicable rules and network topology and returns results. Proposed (P-12): analysis outputs also include reservoir fill projection and RDA burn-down by division, from the same resolved local inputs. Proposed (P-26): default travel times, losses and gains are calibrated against the 1992-to-present record for dry, normal and wet years, with user-overridable canal efficiency; method TBD (D-14).",
    "pos": [
     720,
     550
@@ -454,7 +454,7 @@
    "type": "backend",
    "label": "Daily Decisions",
    "sublabel": "working drafts",
-   "explanation": "Daily Decision Management. Drafts, scenarios and review of daily decisions. Authorized finalization creates a historical snapshot.",
+   "explanation": "Daily Decision Management. Drafts, scenarios and review of daily decisions. Authorized finalization creates a historical snapshot. Proposed (P-25): the working draft carries a 15-day reservoir marching order, entered and adjusted daily and prepopulated from the previous day.",
    "pos": [
     1080,
     550
@@ -529,7 +529,7 @@
    "type": "frontend",
    "label": "Data Views",
    "sublabel": "tabular, GIS map, schematic",
-   "explanation": "Tabular data entry, GIS map and hydraulic network schematic. Proposed (P-13): includes an instream-flow status view of every site against its MEF or TIF.",
+   "explanation": "Tabular data entry, GIS map and hydraulic network schematic. Proposed (P-13): includes an instream-flow status view of every site against its MEF or TIF. Proposed (P-27): also reservoir teacup diagrams (operating level against total storage) with the previous day's storage, replacing the fill spreadsheet.",
    "pos": [
     118,
     810

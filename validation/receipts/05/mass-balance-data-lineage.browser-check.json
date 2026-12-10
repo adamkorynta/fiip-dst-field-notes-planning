@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "5aa490aa-8f7a-42be-b009-293be76070d7",
+  "deliveryReceiptId": "4e431d11-6706-4c73-816b-1ec9cb9a9234",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\05-mass-balance-dataflow\\mass-balance-data-lineage.html",
-    "sha256": "f36f3a8dd859612efc060c6c4b3341f7b3f18e4ef72c2cfc9ceb4fd4a11b0309",
-    "bytes": 978477
+    "sha256": "109148d775874ec5d9a0a6f9cbc459ff9947cfcb686a51f4951cc7732b10dcdb",
+    "bytes": 978816
   },
   "state": {
     "detail": "read",

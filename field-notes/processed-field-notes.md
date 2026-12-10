@@ -439,7 +439,7 @@ Rows marked **promoted 2026-12-09** (G, or the draft field trip report) became C
 | DST overrides of demand recording who and when; expected reach losses defaulted from actual loss trend, overridable; gains and losses both ways (F) | Water Ticketing integration (04), mass balance (05), decision records (07); overrides stay separate from synchronized data |
 | Tail-end check and about 3% operational loss; two types of manually entered sites, tied to a canal rather than an exact location (F) | New concept not in the reference; manual entry (C-08), mass balance inputs (05), shared GIS layer (D-12) |
 | Green-sheet completed ticket updates the water ticket before reaching the DST; gap between ticket and physical operation (F) | Water Ticketing integration (04), demand retrieval (P-04, D-07, D-08); snapshot timing in decision records (07) |
-| 15-day marching order for reservoirs entered and adjusted daily (F) | **Promoted 2026-12-09** as P-25 and F-65 (decision workflow 06 not yet given text) |
+| 15-day marching order for reservoirs entered and adjusted daily (F) | **Promoted 2026-12-09** as P-25 and F-65 (diagrams 02 and 06) |
 | Calibrate for dry, normal and wet years from the 1992-to-present record; overridable canal efficiency (C, draft report) | **Promoted 2026-12-09** as P-26 and F-66; tied to D-14 |
 | Teacup diagrams for reservoirs; replace the fill spreadsheet with previous-day storage (A, C, draft report) | **Promoted 2026-12-09** as P-27 and F-68 |
 | Mission two-stage fill, McDonald 2.0 ft/day drawdown, Lower Crow 400 cfs and level schedule, Tabor Feeder 40 to 50 cfs/day (B, C, draft report) | **Promoted 2026-12-09** as P-24 and F-67 (values unverified; D-26) |

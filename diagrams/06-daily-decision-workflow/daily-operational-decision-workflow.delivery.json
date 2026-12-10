@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "432d8ae3-b9e7-485f-b00c-e00af3cc1274",
+  "receiptId": "95ed5447-339a-470b-b765-d6313b9840b0",
   "status": "current",
   "command": "deliver",
   "type": "workflow",
   "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\06-daily-decision-workflow\\daily-operational-decision-workflow.json",
   "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\06-daily-decision-workflow\\daily-operational-decision-workflow.html",
   "specification": {
-    "sha256": "98b2d50a5f7002159133a771789e0314c42f6b06f90889f355edba6a80d44689",
-    "bytes": 10466
+    "sha256": "1a8bc4505159ec2070544da582a37e604c6ec494db57317b2d542b065b621cdd",
+    "bytes": 10749
   },
   "artifact": {
-    "sha256": "0339673265644771818c3db4f291eb40ff96776d5823eadbe472b5a055012f40",
-    "bytes": 973126
+    "sha256": "7289b07e0fbc640b9164d50ed09ba1ad0e2d238da780dbb5edeba86bba93c868",
+    "bytes": 973409
   }
 }
