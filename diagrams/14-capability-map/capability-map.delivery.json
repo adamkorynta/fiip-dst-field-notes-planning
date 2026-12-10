@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "receiptId": "c2290b18-0939-4f17-8e53-bcabe70c62bc",
+  "receiptId": "4ed86cb9-cdc4-4174-a690-e1f2c4397648",
   "status": "current",
   "command": "deliver",
   "type": "tree",
   "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\14-capability-map\\capability-map.json",
   "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\14-capability-map\\capability-map.html",
   "specification": {
-    "sha256": "cd8292ed3c7e56fa74c741b2ae4899b1493e0c8dd231b0243ef9dce848fdc17c",
-    "bytes": 14022
+    "sha256": "0f0db8a606a2a5ade73732c24a6be442eafa953d0051295c56ce0adbeb78ce7a",
+    "bytes": 15723
   },
   "artifact": {
-    "sha256": "fdda4484813bfaa9720bab50fd6bc62502a5e37ffaef4de9715f73c523844323",
-    "bytes": 1062765
+    "sha256": "72d85ade7d0f184e5fd18887e0f1ab17b1373f8a8aefb836676a59dc03e085c8",
+    "bytes": 1072665
   }
 }

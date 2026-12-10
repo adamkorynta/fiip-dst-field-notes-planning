@@ -50,7 +50,8 @@
      "f57",
      "f58",
      "f60",
-     "f61"
+     "f61",
+     "f65"
     ],
     "note": "Features in the proposed daily decision loop; Initial is a proposal, not an agreed phase."
    },
@@ -73,7 +74,13 @@
      "f49",
      "f53",
      "f59",
-     "f64"
+     "f64",
+     "f65",
+     "f66",
+     "f67",
+     "f68",
+     "f69",
+     "f70"
     ],
     "note": "In the field notes but in no diagram yet; candidates for the reference and diagrams."
    },
@@ -121,13 +128,13 @@
   {
    "id": "dst",
    "label": "FIIP DST feature inventory",
-   "sublabel": "PROPOSED - 64 features, 10 capability areas"
+   "sublabel": "PROPOSED - 70 features, 10 capability areas"
   },
   {
    "id": "ca1",
    "label": "CA-1 Data integration",
    "parent": "dst",
-   "sublabel": "11 features"
+   "sublabel": "12 features"
   },
   {
    "id": "ca2",
@@ -139,25 +146,25 @@
    "id": "ca3",
    "label": "CA-3 Reference data and rules",
    "parent": "dst",
-   "sublabel": "10 features"
+   "sublabel": "11 features"
   },
   {
    "id": "ca4",
    "label": "CA-4 Calculation and analysis",
    "parent": "dst",
-   "sublabel": "7 features"
+   "sublabel": "8 features"
   },
   {
    "id": "ca5",
    "label": "CA-5 Operational views",
    "parent": "dst",
-   "sublabel": "7 features"
+   "sublabel": "8 features"
   },
   {
    "id": "ca6",
    "label": "CA-6 Daily decision",
    "parent": "dst",
-   "sublabel": "4 features"
+   "sublabel": "5 features"
   },
   {
    "id": "ca7",
@@ -181,7 +188,7 @@
    "id": "ca10",
    "label": "CA-10 Platform and delivery",
    "parent": "dst",
-   "sublabel": "4 features"
+   "sublabel": "5 features"
   },
   {
    "id": "f01",
@@ -256,6 +263,12 @@
    "parent": "ca1",
    "sublabel": "Initial - diagrams + notes",
    "emphasis": true
+  },
+  {
+   "id": "f69",
+   "label": "F-69 Pump data path",
+   "parent": "ca1",
+   "sublabel": "Unphased - notes only"
   },
   {
    "id": "f12",
@@ -366,6 +379,12 @@
    "sublabel": "Unphased - notes only"
   },
   {
+   "id": "f67",
+   "label": "F-67 Reservoir operating limits",
+   "parent": "ca3",
+   "sublabel": "Unphased - notes only"
+  },
+  {
    "id": "f28",
    "label": "F-28 Water balance",
    "parent": "ca4",
@@ -406,6 +425,12 @@
   {
    "id": "f34",
    "label": "F-34 Travel-time-aware decisions",
+   "parent": "ca4",
+   "sublabel": "Unphased - notes only"
+  },
+  {
+   "id": "f66",
+   "label": "F-66 Water balance calibration",
    "parent": "ca4",
    "sublabel": "Unphased - notes only"
   },
@@ -455,6 +480,12 @@
    "sublabel": "Later - notes only"
   },
   {
+   "id": "f68",
+   "label": "F-68 Reservoir status view and fill-sheet replacement",
+   "parent": "ca5",
+   "sublabel": "Unphased - notes only"
+  },
+  {
    "id": "f42",
    "label": "F-42 Daily working draft",
    "parent": "ca6",
@@ -479,6 +510,12 @@
    "label": "F-45 Decision amendment",
    "parent": "ca6",
    "sublabel": "Unphased - diagrams only"
+  },
+  {
+   "id": "f65",
+   "label": "F-65 15-day reservoir marching order",
+   "parent": "ca6",
+   "sublabel": "Initial - notes only"
   },
   {
    "id": "f46",
@@ -592,6 +629,12 @@
    "label": "F-63 Long-term maintenance",
    "parent": "ca10",
    "sublabel": "Unphased - diagrams only"
+  },
+  {
+   "id": "f70",
+   "label": "F-70 Training and onboarding support",
+   "parent": "ca10",
+   "sublabel": "Unphased - notes only"
   }
  ],
  "cards": [
@@ -600,7 +643,7 @@
    "title": "Scope",
    "items": [
     "Proposed feature inventory, not approved requirements",
-    "Built from diagrams 01-13, the architecture reference and the 2026-12-01 to 03 field notes",
+    "Built from diagrams 01-13, the architecture reference, the 2026-12-01 to 03 field notes and the draft field trip report",
     "Bold = Initial and supported by both diagrams and notes; sublabel shows phase and evidence",
     "Phase is conservative: only the notes set Year 2 or Later; priorities are still to be set",
     "Full catalog, user stories and traceability matrix: feature-inventory.md",
@@ -627,7 +670,9 @@
     "D-26 Source and update process for reservoir and BiOp reference data",
     "D-27 Secretarial ditch accounting approach",
     "D-31 Feature allocation to regional phases",
-    "D-34 Network exposure of the DST (public or restricted)"
+    "D-34 Network exposure of the DST (public or restricted)",
+    "D-35 Where quota is tracked (DST or Water Ticketing)",
+    "D-36 Path for pump data into the DST"
    ]
   }
  ]

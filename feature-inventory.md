@@ -16,7 +16,7 @@ A proposed inventory of what the DST would do, built from the architecture diagr
 
 ## 1. Feature catalog
 
-64 features in 10 capability areas. Evidence: Diagrams and notes 32, Diagrams only 16, Notes only 16. Phase: Initial 39, Unphased 20, Year 2 1, Later 4.
+70 features in 10 capability areas. Evidence: Diagrams and notes 32, Diagrams only 16, Notes only 22. Phase: Initial 40, Unphased 25, Year 2 1, Later 4.
 
 ### CA-1 Data integration
 
@@ -35,6 +35,7 @@ A proposed inventory of what the DST would do, built from the architecture diagr
 | F-09 | Location mapping across systems | Map AQUARIUS, Water Ticketing and GIS identifiers to one canonical set of locations; let staff correct a wrong node; also resolve location aliases (FIIP names displayed, CSKT names kept). | diagrams 02, 05; notes A, B, C, D; C-15, P-15, D-29 | Diagrams and notes | Initial |
 | F-10 | Data status and freshness | Show last sync time, source and quality state for each data feed; flag stale, questionable or missing data and recently overridden points. | diagrams 02, 05, 06; notes A, C; P-16, D-09 | Diagrams and notes | Initial |
 | F-11 | On-demand refresh | Let an authorized user refresh measurements, demand, GIS or weather during the meeting. | diagrams 04, 06; notes A; P-04, D-16 | Diagrams and notes | Initial |
+| F-69 | Pump data path | Bring Crow Creek and Flathead River pump flows into the DST by manual entry, FIIP's SCADA server (through the Helena integrator) or CSKT's data, whichever is chosen. Pump flows count toward RDAs; Crow Creek has a magnetic flow meter on each pump. Unit (cfs or acre-feet) and the Flathead SCADA path are unsettled. | notes A, B, E; draft report; C-08, D-03, D-33, D-36 | Notes only | Unphased |
 
 ### CA-2 Manual data and inputs
 
@@ -42,7 +43,8 @@ A proposed inventory of what the DST would do, built from the architecture diagr
 
 | ID | Feature | Description | Basis | Evidence | Phase |
 |---|---|---|---|---|---|
-| F-12 | Manual measurement entry | Enter readings for sites without telemetry (for example Ninepipes, Kicking Horse and Tabor outlets, pumps, wasteway tail ends), kept separate from synchronized data; overrides for AQUARIUS and ungaged-point flows. | diagrams 02, 03, 05; notes A, B, C; C-08, C-17, P-16 | Diagrams and notes | Initial |
+| F-12 | Manual measurement entry | Enter readings for sites without telemetry (for example Ninepipes, Kicking Horse and Tabor outlets, pumps, wasteway tail ends), kept separate from synchronized data; overrides for AQUARIUS and ungaged-point flows. Named manual sites include Ashley Creek (about 300 cfs peaks; a gage is being added), Dry Creek and the Marsh Creek flumes. | diagrams 02, 03, 05; notes A, B, C; C-08, C-17, P-16 | Diagrams and notes | Initial |
+
 | F-13 | Overrides with precedence | Override a synchronized value; synchronization never overwrites an active override; precedence and expiry rules apply. | diagrams 05, 08; C-08, D-10 | Diagrams only | Initial |
 | F-14 | Input resolution and missing-data warnings | Resolve measurements and demand into the locally resolved inputs the calculation uses, and warn when an input is missing. | diagrams 02, 05; C-15, D-09 | Diagrams only | Initial |
 | F-15 | Derived flows from reservoir elevation change | Compute discharge from elevation change or back-calculation and show the result, so staff need not calculate by hand. | notes A | Notes only | Unphased |
@@ -66,6 +68,7 @@ A proposed inventory of what the DST would do, built from the architecture diagr
 | F-25 | BiOp nodes and flow schedule | Hold the list of BiOp nodes and a highly adjustable flow schedule, with the BiOp memo one click away; treated separately from MEFs. | diagrams 02, 05; notes A, B; P-09, D-26 | Diagrams and notes | Unphased |
 | F-26 | Secretarial ditch handling | Flag when a secretarial ditch is diverting, provide an entry point for its demand and account for C-acre delivery against the RDA; also flag secretarial demand as the likely cause when MEF18 is missed although the balance says it is met. | diagrams 02, 05; notes A, B, C; P-11, D-11, D-27 | Diagrams and notes | Later |
 | F-27 | Diversion-period rule sets | Hold diversion periods that may differ from the Compact tables and flag diversions outside them. | notes A; D-11 | Notes only | Unphased |
+| F-67 | Reservoir operating limits | Hold rate-of-change, level-schedule and discharge restrictions per reservoir (Mission two-stage fill, McDonald 2.0 ft/day drawdown, Lower Crow 400 cfs and level schedule, Tabor Feeder 40 to 50 cfs/day) and warn when a decision would exceed one; warnings only, no control. | notes B, C; draft report; C-01, P-24, D-26 | Notes only | Unphased |
 
 ### CA-4 Calculation and analysis
 
@@ -80,6 +83,7 @@ A proposed inventory of what the DST would do, built from the architecture diagr
 | F-32 | RDA burn-down and equity by division | Roll up RDA use, show burn-down and trend lines, project exhaustion and compare division shares. | diagrams 02, 05, 06; notes A, B; C-10, P-12 | Diagrams and notes | Unphased |
 | F-33 | Quota tracking and proration | Track contingent quota at tract level and prorate it. | notes A, B | Notes only | Unphased |
 | F-34 | Travel-time-aware decisions | Show how long a change takes to reach downstream points and what the result looks like some hours after a decision. | notes A, B | Notes only | Unphased |
+| F-66 | Water balance calibration | Calibrate default travel times, losses and gains for dry, normal and wet years against the 1992-to-present record; canal efficiency values users can override. | notes C; draft report; P-26, D-14 | Notes only | Unphased |
 
 ### CA-5 Operational views
 
@@ -94,6 +98,7 @@ A proposed inventory of what the DST would do, built from the architecture diagr
 | F-39 | Red flags with known-and-accepted markers | Flag issues and let staff mark known ones as accepted with a note. | notes A | Notes only | Unphased |
 | F-40 | Instream flow status view | First-check view of every site against its MEF or TIF, showing sites below target. | diagrams 02, 06; notes A, B; P-13 | Diagrams and notes | Unphased |
 | F-41 | Optional map layers | Show lower-priority items such as wasteways and tailwater locations as layers, not in the default schematic. | notes A | Notes only | Later |
+| F-68 | Reservoir status view and fill-sheet replacement | Teacup diagrams showing operating level against total storage, with the previous day's storage to show the recent fill or drawdown rate; replaces the reservoir fill spreadsheet used in operations meetings. | notes A, C; draft report; P-12, P-13, P-27 | Notes only | Unphased |
 
 ### CA-6 Daily decision
 
@@ -105,6 +110,7 @@ A proposed inventory of what the DST would do, built from the architecture diagr
 | F-43 | Decision workspace with notes | Record corrections, notes and institutional knowledge at decision points. | diagrams 06; notes A, B; D-16 | Diagrams and notes | Initial |
 | F-44 | Authorized finalization | Finalize the schedule; requires its own permission that technical administration does not grant. | diagrams 06, 07, 10; C-09, P-01, D-05 | Diagrams only | Initial |
 | F-45 | Decision amendment | Change a decision after finalization through a defined procedure. | diagrams 07; C-11, D-17 | Diagrams only | Unphased |
+| F-65 | 15-day reservoir marching order | Enter and adjust a 15-day reservoir plan in the daily working draft, prepopulated from the previous day, and record it with the decision. | notes F; draft report; P-25, D-14, D-15 | Notes only | Initial |
 
 ### CA-7 History and records
 
@@ -151,6 +157,7 @@ A proposed inventory of what the DST would do, built from the architecture diagr
 | F-61 | Hosting | GEI test servers during development; BIA production hosting proposed, not approved; BIA offered to host the web app. | diagrams 11, 13; notes A, B; C-03, P-05, P-07, D-01, D-04 | Diagrams and notes | Initial |
 | F-62 | Monitoring, backup and recovery | Monitor the service, back up data and recover from failure. | diagrams 13; D-23 | Diagrams only | Unphased |
 | F-63 | Long-term maintenance | Name who maintains the application over time. | diagrams 11, 12; D-24 | Diagrams only | Unphased |
+| F-70 | Training and onboarding support | Keep the interface simple and support training for FIIP staff. | draft report | Notes only | Unphased |
 
 ## 2. User stories by role
 
@@ -168,6 +175,8 @@ Each story names the features it relies on. Acceptance criteria are not written 
 | US-06 | As a FIIP project manager, I want to see how long a change takes to reach each downstream point so that I time changes so water is not lost past a diversion. | F-34, F-16 |
 | US-07 | As a FIIP project manager, I want to distribute the finalized instructions in the way each ISO prefers so that changes reach the field on time. | F-50, F-51 |
 | US-08 | As a FIIP project manager, I want to print a decision summary for supervisors so that there is a written record of the day's decisions. | F-53, F-46 |
+| US-35 | As a FIIP project manager, I want to enter and adjust a 15-day reservoir marching order in the daily draft so that the planned reservoir sequence is recorded with each decision. | F-65, F-42 |
+| US-36 | As a FIIP project manager, I want reservoir teacup diagrams with the previous day's storage so that I can drop the fill spreadsheet and see the recent fill or drawdown rate. | F-68, F-31 |
 
 ### Meeting participant
 
@@ -193,6 +202,7 @@ Each story names the features it relies on. Acceptance criteria are not written 
 | US-16 | As a water master, I want to see losses between the headworks and the turnout, using default values I can adjust so that I order enough water without overshooting. | F-16, F-17 |
 | US-17 | As a water master, I want to enter a flow for a site that has no telemetry so that the balance includes it. | F-12, F-13 |
 | US-18 | As a water master, I want to record a diversion by a secretarial ditch and see its effect on the balance so that a red flag does not send us hunting. | F-26, F-12 |
+| US-37 | As a water master, I want a warning when a decision would exceed a reservoir's drawdown, discharge or level limit so that we stay within Safety of Dams and fill restrictions. | F-67, F-23 |
 
 ### ISO field personnel
 
@@ -218,6 +228,7 @@ Each story names the features it relies on. Acceptance criteria are not written 
 | US-25 | As a Compact administrator, I want to change a region's water year classification and see which RDAs change so that the right requirements apply. | F-21, F-20 |
 | US-26 | As a Compact administrator, I want to maintain the BiOp node list and flow schedule and open the BiOp memo so that the correct flows are enforced. | F-25 |
 | US-27 | As a Compact administrator, I want to load the CITT reservoir capacity tables and target elevations so that reservoir calculations use current capacity. | F-23 |
+| US-38 | As a Compact administrator, I want to calibrate default losses and travel times against the 1992-to-present record so that the water balance fits dry, normal and wet years. | F-66, F-16, F-17 |
 
 ### DST administrator
 
@@ -225,6 +236,7 @@ Each story names the features it relies on. Acceptance criteria are not written 
 |---|---|---|
 | US-28 | As a DST administrator, I want to maintain the canal network and add decision points so that the model follows the real system. | F-22, F-24, F-09 |
 | US-29 | As a DST administrator, I want to manage users and permissions without gaining finalization authority so that administration and operations stay separate. | F-57, F-55, F-56 |
+| US-39 | As a DST administrator, I want pump flows to arrive by the chosen route (manual entry, SCADA or CSKT data) so that pumped water counts toward the RDA. | F-69, F-12 |
 
 ### Historical reviewer
 
@@ -250,7 +262,7 @@ Each story names the features it relies on. Acceptance criteria are not written 
 |---|---|---|
 | US-33 | As a GEI release engineer, I want to promote a tested release to production without copying test data so that production runs independently of GEI infrastructure. | F-60, F-61 |
 
-Features no story uses yet: F-05, F-07, F-08, F-33, F-41, F-62, F-63.
+Features no story uses yet: F-05, F-07, F-08, F-33, F-41, F-62, F-63, F-70.
 
 ## 3. Traceability matrix
 
@@ -258,20 +270,20 @@ Capability areas against the diagrams that show them (● shows the capability d
 
 | Area | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 | Diagrams and notes | Diagrams only | Notes only |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| CA-1 Data integration | ● | ● | ● | ● | ● | ○ |  |  |  |  |  |  | ○ | 8 | 1 | 2 |
+| CA-1 Data integration | ● | ● | ● | ● | ● | ○ |  |  |  |  |  |  | ○ | 8 | 1 | 3 |
 | CA-2 Manual data and inputs |  | ● | ○ |  | ● |  |  | ○ |  |  |  |  |  | 1 | 24 |
-| CA-3 Reference data and rules |  | ● |  |  | ● |  |  | ○ |  | ○ |  |  |  | 8 | 0 | 2 |
-| CA-4 Calculation and analysis |  | ● |  |  | ● | ○ |  |  |  |  |  |  |  | 4 | 1 | 2 |
-| CA-5 Operational views |  | ● |  |  |  | ● |  |  |  |  |  |  |  | 4 | 0 | 3 |
-| CA-6 Daily decision |  | ● |  |  |  | ● | ● |  |  | ○ |  |  |  | 2 | 2 | 0 |
+| CA-3 Reference data and rules |  | ● |  |  | ● |  |  | ○ |  | ○ |  |  |  | 8 | 0 | 3 |
+| CA-4 Calculation and analysis |  | ● |  |  | ● | ○ |  |  |  |  |  |  |  | 4 | 1 | 3 |
+| CA-5 Operational views |  | ● |  |  |  | ● |  |  |  |  |  |  |  | 4 | 0 | 4 |
+| CA-6 Daily decision |  | ● |  |  |  | ● | ● |  |  | ○ |  |  |  | 2 | 2 | 1 |
 | CA-7 History and records |  | ○ |  |  |  |  | ● | ● |  |  |  |  |  | 1 | 2 | 1 |
 | CA-8 Instructions and reporting |  |  |  |  |  | ○ | ○ |  | ● |  |  |  |  | 1 | 2 | 1 |
 | CA-9 Identity, access and audit | ○ | ○ |  |  |  |  |  |  |  | ● |  |  | ○ | 2 | 3 | 1 |
-| CA-10 Platform and delivery | ○ |  |  |  |  |  |  |  |  |  | ● | ● | ● | 1 | 3 | 0 |
+| CA-10 Platform and delivery | ○ |  |  |  |  |  |  |  |  |  | ● | ● | ● | 1 | 3 | 1 |
 
 ### Gaps the matrix exposes
 
-**Heard in the field, not in any diagram** (the 15 not promoted wait for priorities; see the prioritization worksheet):
+**Heard in the field, not in any diagram** (the 21 not promoted wait for priorities; see the prioritization worksheet):
 
 - F-05 Scheduled demand tier (CA-1, notes A, B, Year 2)
 - F-08 Snowpack data (SNOTEL, SWE) (CA-1, notes A, Unphased)
@@ -288,6 +300,12 @@ Capability areas against the diagrams that show them (● shows the capability d
 - F-49 Post-mortems and retention (CA-7, notes A, Unphased)
 - F-53 Printable decision summary (CA-8, notes A, Unphased)
 - F-59 Read-only or partial access for partners (CA-9, notes A, Unphased)
+- F-65 15-day reservoir marching order (CA-6, notes F, Initial)
+- F-66 Water balance calibration (CA-4, notes C, Unphased)
+- F-67 Reservoir operating limits (CA-3, notes B, C, Unphased)
+- F-68 Reservoir status view and fill-sheet replacement (CA-5, notes A, C, Unphased)
+- F-69 Pump data path (CA-1, notes A, B, E, Unphased)
+- F-70 Training and onboarding support (CA-10, Unphased)
 
 **Designed in the diagrams, not heard in the field notes** (not contradicted, but not yet validated with users):
 
@@ -314,7 +332,8 @@ Capability areas against the diagrams that show them (● shows the capability d
 - **Promoted on 2026-12-07 (source C):** P-14 to P-17 and decisions D-28 to D-30 were added to the architecture reference; F-09, F-10, F-12, F-18, F-22, F-23, F-24 and F-26 descriptions and source columns were extended. Diagrams 02 and 05 gained explanation text only (no node or layout change). Phase and evidence-label values are unchanged, so diagram 14 needed no regeneration. The MEF natural-flow exemption (D-28) contradicts the earlier "met at all times" reading and is unconfirmed.
 - **Promoted on 2026-12-07 (phased delivery):** P-18 and decisions D-31 and D-32 were added to the architecture reference and D-30 was re-scoped to per-phase network extent. No feature was assigned to a regional phase and no feature's Phase value changed, so diagram 14 only gained scope and open-item text.
 - **Added on 2026-12-09 (source G):** F-64 (phone entry of measurements by ISOs) was raised in discussion and recommended for a later phase (regional Phase 3 or later); D-34 (network exposure of the DST) was added to the reference, and F-54 no longer states that the DST is not public-facing. F-64 is not part of the 22 features on the prioritization worksheet, which covers the field trip only.
-- **Quota** (F-33) may belong to Water Ticketing (BIA) rather than the DST; the notes do not say.
+- **Added on 2026-12-09 (draft field trip report, 2026-12-08):** F-65 to F-70 were added from a comparison of the draft report with this inventory (marching order, calibration, operating limits, reservoir status view, pump data path, training support), with P-24 to P-27 and D-35 and D-36 in the architecture reference and a note on F-12 (named manual sites). F-65 is Initial because the notes say it is entered daily; the rest are Unphased. Diagram 14 gained the six nodes; no other diagram changed. These are not on the prioritization worksheet, which covers the field trip only.
+- **Quota** (F-33) may belong to Water Ticketing (BIA) rather than the DST. The draft field trip report says quota is tracked at tract level in ordering and delivery accounting, which points to Water Ticketing; open as D-35.
 - **Pump entry units** (cfs or ac-ft) and the Flathead SCADA path are unsettled (processed notes §4.4).
 - **Granularity:** the notes ask that the foundation allow a lateral-level DST later; no feature here assumes it.
 - **Phase** values other than *Initial* come only from the notes. All priorities are still to be set with FIIP and the CITT.

@@ -406,14 +406,14 @@ These answer the notes' requests for updated capacity tables and curves. They ar
 
 ## 8. Possible effects on the architecture (not yet applied)
 
-Rows marked **promoted 2026-12-09** (G) became C-18, P-19 to P-23 and D-33. Rows marked **promoted 2026-12-07** were added to [architecture-reference.md](../architecture-reference.md) as proposed approaches (P-14 to P-17, with open decisions D-28 to D-30) and to diagrams 02 and 05 as explanation text. Other rows have not been applied; each needs a decision on whether to promote it. Earlier promotions (P-08 to P-13) are recorded in the reference and `feature-inventory.md`.
+Rows marked **promoted 2026-12-09** (G, or the draft field trip report) became C-18, P-19 to P-27 and D-33, D-35 and D-36. Rows marked **promoted 2026-12-07** were added to [architecture-reference.md](../architecture-reference.md) as proposed approaches (P-14 to P-17, with open decisions D-28 to D-30) and to diagrams 02 and 05 as explanation text. Other rows have not been applied; each needs a decision on whether to promote it. Earlier promotions (P-08 to P-13) are recorded in the reference and `feature-inventory.md`.
 
 | Observation | Where it may touch the architecture |
 |---|---|
 | Demand order states: requested, active, completed; "scheduled" deferred to year 2 | Water Ticketing integration (diagram 04), daily decision workflow (06); demand retrieval open items D-07, D-08 |
 | BIA staff say they can host the web app long-term; hosting discussed on 2026-12-03 | Hosting and ownership (diagrams 11–13); production hosting remains proposed, not approved (C-03, D-01) |
 | Event messages / queue and "how often to grab data" | Message queue (D-08), retrieval (P-04, D-07) |
-| Pump flows entered manually; unit (cfs vs ac-ft) unsettled; Crow pump data path unsettled | Manual entry (C-08), measurement inputs (diagram 05) |
+| Pump flows entered manually; unit (cfs vs ac-ft) unsettled; Crow pump data path unsettled | Manual entry (C-08), measurement inputs (diagram 05). **Promoted 2026-12-09** as open decision D-36 and F-69 |
 | Secretarial ditches: separate right, counts toward RDA, red flag | New concept; not in the reference. Mass balance (diagram 05), data model |
 | Wasteways, tail-end readings, known-and-accepted warning flags | Mass balance inputs (diagram 05), decision workflow (06) |
 | BiOp nodes as manual entries with an adjustable schedule and memo reference | New concept distinct from MEF/TIF; reference data and administration (diagram 02) |
@@ -432,14 +432,18 @@ Rows marked **promoted 2026-12-09** (G) became C-18, P-19 to P-23 and D-33. Rows
 | Wider extent: Placid Creek, Upper/Lower Jocko, Crow Reservoir and pumps, Pablo; Mission North reservoir and MEF display | **Promoted 2026-12-07** as P-17, open decision D-30 |
 | Data-quality and recent-override flags; overrides for AQUARIUS flows, ungaged flows and operational capacities | **Promoted 2026-12-07** as P-16 (uses D-09, D-10) |
 | Tabor guide curve and storage-dependent leakage; staff gage entered manually | **Promoted 2026-12-07** as an extension of P-08 (D-26); the gage uses manual entry (C-08) |
-| BIA AWS hosting heard from Craig | **Noted 2026-12-07** under P-07 only; deployment technology stays open (D-22) and production hosting is not approved (C-03, D-01) |
+| BIA AWS hosting heard from Craig; FIIP office, BIA Portland or Denver as other options | **Noted 2026-12-07 and 2026-12-09** under P-07 only; deployment technology stays open (D-22) and production hosting is not approved (C-03, D-01) |
 | Read-only AQUARIUS API account, view groups, provisional data needed because decisions use data available at the time (E) | AQUARIUS Publish API integration and service credentials (diagrams 03, 13). **Updated 2026-12-09:** P-20 (machine-to-machine credential), P-22 (raw and corrected versions only); D-03 narrowed |
 | Manual overrides: unclear behavior at next import; weekend processing (E) | Override handling (C-08, diagram 05); may need a stated rule for overrides repeated daily, given synchronization never overwrites active overrides |
 | Per-site data age with stale-data flag; entries color-coded by age; queried versus hand-entered values distinguished (E, F) | Extends P-16 (data-quality and recent-override flags); mass balance inputs (05), decision workflow (06) |
 | DST overrides of demand recording who and when; expected reach losses defaulted from actual loss trend, overridable; gains and losses both ways (F) | Water Ticketing integration (04), mass balance (05), decision records (07); overrides stay separate from synchronized data |
 | Tail-end check and about 3% operational loss; two types of manually entered sites, tied to a canal rather than an exact location (F) | New concept not in the reference; manual entry (C-08), mass balance inputs (05), shared GIS layer (D-12) |
 | Green-sheet completed ticket updates the water ticket before reaching the DST; gap between ticket and physical operation (F) | Water Ticketing integration (04), demand retrieval (P-04, D-07, D-08); snapshot timing in decision records (07) |
-| 15-day marching order for reservoirs entered and adjusted daily (F) | Decision workflow (06); not in the reference |
+| 15-day marching order for reservoirs entered and adjusted daily (F) | **Promoted 2026-12-09** as P-25 and F-65 (decision workflow 06 not yet given text) |
+| Calibrate for dry, normal and wet years from the 1992-to-present record; overridable canal efficiency (C, draft report) | **Promoted 2026-12-09** as P-26 and F-66; tied to D-14 |
+| Teacup diagrams for reservoirs; replace the fill spreadsheet with previous-day storage (A, C, draft report) | **Promoted 2026-12-09** as P-27 and F-68 |
+| Mission two-stage fill, McDonald 2.0 ft/day drawdown, Lower Crow 400 cfs and level schedule, Tabor Feeder 40 to 50 cfs/day (B, C, draft report) | **Promoted 2026-12-09** as P-24 and F-67 (values unverified; D-26) |
+| Quota tracked at tract level in ordering and delivery accounting (A, B, draft report) | **Promoted 2026-12-09** as open decision D-35 (F-33) |
 | Turnout detail excluded; lateral-level DST as a later separate application; no automation (F) | Scope statement; consistent with the DST never controlling infrastructure; no diagram change |
 | DST website can be hosted on AWS (F); otherwise hosting unknown (E: FIIP office, BIA Portland or Denver) | Hosting and ownership (11 to 13); still proposed and not approved (C-03, D-01, D-22) |
 | Telemetry path: field stations, NOAA and DADDS, AQUARIUS Connect, CSKT on-premises server (E) | AQUARIUS reconstructed functional view (03); Elijah's flow diagram is pending |
