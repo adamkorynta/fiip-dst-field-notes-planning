@@ -174,6 +174,16 @@
             "label": "Morris — 2026-12-03 Data Call 2 report (text)",
             "path": "field-notes/raw/peter-morris-2026-12-03-data-call-2-report.md",
             "description": "Text conversion of the Word report, content unchanged."
+          },
+          {
+            "label": "Morris — 2026-12-09 Aquatic Informatics call report (Word)",
+            "path": "field-notes/raw/peter-morris-2026-12-09-aquatic-informatics-call-report-r2.docx",
+            "description": "Peter Morris's meeting report (revision 2) for the AQUARIUS call with Aquatic Informatics and CSKT. The original document."
+          },
+          {
+            "label": "Morris — 2026-12-09 Aquatic Informatics call report (text)",
+            "path": "field-notes/raw/peter-morris-2026-12-09-aquatic-informatics-call-report-r2.md",
+            "description": "Text conversion of the Word report, content unchanged."
           }
         ]
       },
@@ -213,10 +223,10 @@
   "decisions": {
     "D-01": "BIA production hosting approval",
     "D-02": "Authentication provider, tenant arrangements, cross-organizational identity federation; proposed: DST users sign in through BIA like Water Ticketing (P-21)",
-    "D-03": "AQUARIUS API permissions (documented Publish operations, client-credential flow) and historical revision capabilities (raw and corrected only)",
+    "D-03": "AQUARIUS API permissions (documented Publish operations, client-credential flow or service user ID and password) and historical revision capabilities (raw and corrected only; approval makes data immutable)",
     "D-04": "Final GEI test hosting arrangement",
     "D-05": "Actual DST roles and permissions; security authorization requirements",
-    "D-06": "Availability of external-system test interfaces (AQUARIUS: zoned test series in CSKT tenant proposed, P-19)",
+    "D-06": "Availability of external-system test interfaces (AQUARIUS: zoned test series in CSKT tenant proposed, P-19; folder placement and contractor licensing unconfirmed)",
     "D-07": "Water Ticketing demand retrieval interface and returned order fields",
     "D-08": "Message queue technology and event schema",
     "D-09": "Measurement freshness and quality acceptance rules",
@@ -246,7 +256,8 @@
     "D-33": "Write-back of DST-entered manual data to AQUARIUS and where calculation rules live (Acquisition API; data ownership)",
     "D-34": "Network exposure of the DST: public or restricted, including phone access for ISOs",
     "D-35": "Where quota is tracked and prorated: DST or Water Ticketing",
-    "D-36": "Path for pump data (Crow Creek, Flathead River) into the DST: manual, SCADA, CSKT data"
+    "D-36": "Path for pump data (Crow Creek, Flathead River) into the DST: manual, SCADA, CSKT data",
+    "D-37": "Details of today's daily process, to confirm the as-is diagram with FIIP"
   },
   "decisionOwners": {
     "D-01": "BIA (with FIIP)",
@@ -284,8 +295,68 @@
     "D-33": "FIIP with CSKT (Aquatic Informatics and GEI advise)",
     "D-34": "FIIP with BIA and GEI",
     "D-35": "FIIP with BIA (Water Ticketing) and GEI",
-    "D-36": "FIIP with CSKT and BIA (GEI advises)"
+    "D-36": "FIIP with CSKT and BIA (GEI advises)",
+    "D-37": "FIIP (GEI facilitates)"
   },
+  "comparisons": [
+    {
+      "id": "daily-workflow",
+      "page": "docs/compare-daily-workflow.html",
+      "title": "Daily workflow: today and proposed",
+      "blurb": "Diagram 16 (as observed) beside diagram 06 (proposed with the DST), with a step-by-step mapping.",
+      "intro": "The left diagram is how FIIP runs the daily decision today, as observed on the field trip. The right diagram is the proposed process with the DST. In both, people decide and ISOs implement by hand; the DST never controls gates. The proposed side is not approved.",
+      "left": {
+        "diagram": "current-daily-workflow",
+        "label": "Today (as observed)"
+      },
+      "right": {
+        "diagram": "daily-decision-workflow",
+        "label": "Proposed with the DST"
+      },
+      "mapping": [
+        [
+          "Reconcile Yesterday (from resulting flows only)",
+          "Create / Open Draft, prepopulated from the previous day; History"
+        ],
+        [
+          "Reservoirs First, Check Instream Flows (CSKT web portal, fill spreadsheet)",
+          "Prepopulate Draft, Review + Revise (reservoir teacup diagrams, instream-flow status)"
+        ],
+        [
+          "Manual Readings (phoned in or brought to the meeting)",
+          "Correct Data (manual measurements and overrides, kept separate from synchronized data)"
+        ],
+        [
+          "Water Orders, Deliver + Green Sheet",
+          "Background Sync of demand from Water Ticketing"
+        ],
+        [
+          "Estimate Effects (travel times, experience)",
+          "Prepare Scenarios, Run Water Balance"
+        ],
+        [
+          "Decide Changes (verbal, no authorization step)",
+          "Acceptable?, then Finalize Schedule by an authorized user"
+        ],
+        [
+          "Meeting Recording (no decision log)",
+          "Preserve Record (decision and supporting snapshot)"
+        ],
+        [
+          "Handwritten ISO Notes",
+          "Generate PDFs, Distribute"
+        ],
+        [
+          "Implement in Field (manual)",
+          "Implement at Headworks (still manual)"
+        ],
+        [
+          "Nothing recorded about the change",
+          "Record Actual Actions, History"
+        ]
+      ]
+    }
+  ],
   "diagrams": [
     {
       "id": "system-context",
@@ -884,6 +955,41 @@
         "D-30",
         "D-31",
         "D-32"
+      ]
+    },
+    {
+      "id": "current-daily-workflow",
+      "number": "16",
+      "title": "Current Daily Workflow (as observed)",
+      "category": "Operational Workflows",
+      "description": "The daily process FIIP runs today, before the DST: CSKT web portal, reservoir spreadsheet, manual readings, green-sheet orders, verbal decision, handwritten ISO notes. Observed, not proposed; shown beside diagram 06.",
+      "audience": "FIIP operational staff and project stakeholders",
+      "archifyType": "workflow",
+      "source": "diagrams/16-current-daily-workflow/current-daily-workflow.json",
+      "html": "diagrams/16-current-daily-workflow/current-daily-workflow.html",
+      "thumbnail": "assets/thumbnails/16-current-daily-workflow.png",
+      "validation": {
+        "declaredProfile": "showcase",
+        "status": "pass",
+        "gates": {
+          "validate": "pass",
+          "deliver": "pass",
+          "check": "pass",
+          "browser-check": "pass"
+        },
+        "showcase": {
+          "status": "pass",
+          "note": "passes at showcase"
+        },
+        "visualCheck": {
+          "automated": "pass",
+          "perceptualReview": "partial (2048x1320 light looked at; cards and legend below the fold not seen)"
+        },
+        "receipt": "validation/receipts/16/current-daily-workflow.finalize-summary.json",
+        "captures": "validation/captures/16"
+      },
+      "unresolvedDecisions": [
+        "D-37"
       ]
     }
   ]

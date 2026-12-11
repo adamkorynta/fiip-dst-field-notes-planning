@@ -8,12 +8,12 @@ This report states only what was actually run. "Reviewed" means the authoring ag
 
 | Result | Count |
 |---|---|
-| Native Archify JSON source + rendered HTML | 15 / 15 |
-| `finalize` (validate → deliver → strict check → real-browser check) passes at the declared profile | 15 / 15 |
-| Strict `check --require-provenance` on the final HTML (13 re-run after last edits; 14 checked at delivery) | 15 / 15 pass, provenance `current` (01, 02, 05, 11, 12, 13, 14 and 15 re-run on 2026-12-07; the rest earlier) |
-| Automated `visual-check` captures (1440×900 and 2048×1320, light and dark) | 15 / 15 pass |
-| Also pass the stricter **showcase** profile | 5 / 15 (01, 07, 09, 11, 14) |
-| Captures reviewed by the agent | 5 / 13 (02, 04, 08, 11, 13) |
+| Native Archify JSON source + rendered HTML | 16 / 16 |
+| `finalize` (validate → deliver → strict check → real-browser check) passes at the declared profile | 16 / 16 |
+| Strict `check --require-provenance` on the final HTML (13 re-run after last edits; 14 checked at delivery) | 16 / 16 pass, provenance `current` (01, 02, 05, 11, 12, 13, 14 and 15 re-run on 2026-12-07; 16 on 2026-12-11; the rest earlier) |
+| Automated `visual-check` captures (1440×900 and 2048×1320, light and dark) | 16 / 16 pass |
+| Also pass the stricter **showcase** profile | 6 / 16 (01, 07, 09, 11, 14, 16) |
+| Captures reviewed by the agent | 6 / 16 (02, 04, 08, 11, 13, 16) |
 
 ## 2. Diagram-by-diagram results
 
@@ -36,6 +36,7 @@ Profile = `meta.quality_profile` in the JSON. All use `visual_preset: blueprint`
 | 13 Test and Production Deployment Architecture | architecture | standard | pass | fail | `composition/desktop-readability`: 1740px canvas, 7.8px → 4.2px |
 | 14 Feature Capability Map (added 2026-12-06) | tree | showcase | pass | pass | — (a tall single-column layout of 74 nodes; only its top was inspected) |
 | 15 Phased Delivery Roadmap (added 2026-12-07; redone as Gantt 2026-12-07) | waterfall | standard | pass | pass | — |
+| 16 Current Daily Workflow (as observed; added 2026-12-11) | workflow | showcase | pass | pass | — (first run failed on one crossing and a return edge crossing the order loop; fixed by reordering lanes and replacing the long return edge with AQUARIUS to Reconcile) |
 
 The standard-profile diagrams are deliberately dense (up to 36 nodes) and were not re-laid-out to satisfy the showcase width budget; doing so would have meant dropping content or restructuring them. They remain readable through the viewer's zoom and Route/Lens controls.
 
@@ -149,3 +150,5 @@ Earlier iteration evidence (old captures, receipts, a scaffold script and the pa
 Display terminology changed across the reference, feature inventory (F-28), manifest and 10 diagrams (01, 02, 03, 05, 06, 08, 10, 12, 13, 14). Node IDs and the diagram 05 slug are unchanged. Nodes `mb` (02, 05) and `t_mb`/`p_mb` (13) were widened to fit the longer label. All 10 re-finalized (same profiles) and re-captured; native gates passed. Captures for 02, 05 and 13 were viewed (dark, 1440x900, above the fold only); the others were not re-inspected visually.
 
 - **Phased delivery Gantt (2026-12-07).** Diagram 15 was rebuilt from a workflow into a native `waterfall` (Gantt-style) after feedback that maintenance is ongoing and only its budget follows the region. It now uses the `standard` profile and passes all four gates; it was not tried at `showcase`. Archify waterfall axes are labelled in seconds only, so 1 s = 1 month is stated in the subtitle and Scope card. Looked at: 2048x1320 light (bars, axis, cards, legend legible). Not looked at: dark and 1440x900 captures, and the node index below the fold.
+
+- **Current daily workflow added (2026-12-11).** Diagram 16 shows the as-observed process (architecture-reference §5.1, open details D-37) for side-by-side use with 06. Finalize passes at showcase; the 2048x1320 light capture was looked at, cards and part of the legend below the fold were not. A generated side-by-side page (`docs/compare-daily-workflow.html`, diagrams 16 and 06 in iframes) passes the link check but was not viewed rendered: the preview server was blocked, so the iframe layout is unverified. One long dashed link (Water Orders to Estimate Effects, labelled unconfirmed) runs below the lanes; it is readable but not elegant.

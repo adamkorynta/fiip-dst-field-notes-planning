@@ -1,0 +1,203 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "FIIP - Current Daily Workflow (as observed)",
+    "subtitle": "Today's process, before the DST. Observed on the 2026-12 field trip; not a requirement and not proposed. Compare with diagram 06.",
+    "output": "current-daily-workflow.html",
+    "visual_preset": "blueprint",
+    "animation": "trace",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "cloud": { "label": "Existing system (AQUARIUS)" },
+        "database": { "label": "Paper, spreadsheet or recording" },
+        "external": { "label": "People and manual steps" },
+        "security": { "label": "Human decision" }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "aq", "label": "CSKT AQUARIUS" },
+    { "id": "team", "label": "FIIP meeting team" },
+    { "id": "paper", "label": "Paper, spreadsheets, recordings" },
+    { "id": "iso", "label": "ISO field personnel" },
+    { "id": "orders", "label": "Water orders" }
+  ],
+  "mainPath": ["recon", "res", "flows", "est", "decide", "notes", "implement"],
+  "nodes": [
+    {
+      "id": "aq",
+      "lane": "aq",
+      "col": 0,
+      "type": "cloud",
+      "label": "CSKT Web Portal",
+      "sublabel": "AQUARIUS data, CSKT QA/QC",
+      "explanation": "The team meets around the AQUARIUS display, read here as CSKT's AQUARIUS web portal (the notes say 'AQUARIUS screen'; unconfirmed, D-37). It shows discharge at all gauges and reservoir levels. CSKT's Water Measurement Team reviews and corrects the data. Overrides of AQUARIUS values are made by hand and may be repeated daily (sources A, B, E, G)."
+    },
+    {
+      "id": "recon",
+      "lane": "team",
+      "col": 0,
+      "type": "external",
+      "label": "Reconcile Yesterday",
+      "sublabel": "next morning",
+      "explanation": "Each morning operators reconcile the previous day's decisions, then make the day's decisions (source F). Headgate, check, reservoir-outlet and pump changes are not recorded as events, so the only trace of what was done is the resulting flow measurements (sources F, G). How reconciliation is done is unconfirmed (D-37).",
+      "icon": "person"
+    },
+    {
+      "id": "res",
+      "lane": "team",
+      "col": 1,
+      "type": "external",
+      "label": "Reservoirs First",
+      "sublabel": "elevations, fill estimate",
+      "explanation": "The meeting opens with reservoir elevations (sources A, H). A reservoir fill estimate spreadsheet is used in weekly meetings (sources A, B).",
+      "icon": "person"
+    },
+    {
+      "id": "fill",
+      "lane": "paper",
+      "col": 1,
+      "type": "database",
+      "label": "Fill Spreadsheet",
+      "sublabel": "weekly meetings",
+      "explanation": "Reservoir fill estimate spreadsheet: yellow cells are data entry and it includes the maximum of the rating curve. Used in weekly meetings (sources A, B). The DST would replace it (P-27, proposed)."
+    },
+    {
+      "id": "flows",
+      "lane": "team",
+      "col": 2,
+      "type": "external",
+      "label": "Check Instream Flows",
+      "sublabel": "red dots first",
+      "explanation": "Instream flows are the first thing checked each day. Gauges below their instream flow (red dots) are the first targets. Some are known issues such as natural shortage or private diversions; others need a quick adjustment (sources A, B).",
+      "icon": "person"
+    },
+    {
+      "id": "readings",
+      "lane": "iso",
+      "col": 2,
+      "type": "external",
+      "label": "Manual Readings",
+      "sublabel": "phoned in or brought",
+      "explanation": "Readings at sites without telemetry, such as tail ends and unmetered locations, are taken by ISOs or ditch riders and phoned in or brought to the daily meeting (sources B, E, G). Phone entry by ISOs is a later-phase idea (F-64).",
+      "icon": "person"
+    },
+    {
+      "id": "est",
+      "lane": "team",
+      "col": 3,
+      "type": "external",
+      "label": "Estimate Effects",
+      "sublabel": "travel times, experience",
+      "explanation": "Participants judge where to move water, south to north, using travel times (for example about 6 hours from A canal to Post and Pablo) and experience. Hand calculation is implied by the wish for back-calculated flows 'to avoid hand calculation' (source A); no calculation tool was described. Unconfirmed (D-37).",
+      "icon": "person"
+    },
+    {
+      "id": "decide",
+      "lane": "team",
+      "col": 4,
+      "type": "security",
+      "label": "Decide Changes",
+      "sublabel": "daily meeting",
+      "explanation": "Human decision point. The project manager works with the water masters to give decisions to the ISOs (sources A, B). Decisions are not normally changed on Fridays or over the weekend except for major shifts. There is no formal finalization step or authorization record today.",
+      "icon": "decision",
+      "tag": "human decision"
+    },
+    {
+      "id": "rec",
+      "lane": "paper",
+      "col": 4,
+      "type": "database",
+      "label": "Meeting Recording",
+      "sublabel": "no decision log",
+      "explanation": "Operating decisions are not currently captured. They are sometimes on handwritten notes; the notable record is the Teams meeting call recording (source D). Recordings serve as the action list (source A)."
+    },
+    {
+      "id": "notes",
+      "lane": "paper",
+      "col": 5,
+      "type": "database",
+      "label": "Handwritten ISO Notes",
+      "sublabel": "readings + instructions",
+      "explanation": "The sheet the team takes to the ISOs after the morning decision (source H). It lists reservoir elevations, then per-structure instructions: an action (cut, put up, close, pull boards, adjust gates), a flow or gate setting, and often a timing or order. Who writes and carries it is unconfirmed (D-37). Handwriting readings are unconfirmed."
+    },
+    {
+      "id": "orders",
+      "lane": "orders",
+      "col": 0,
+      "type": "external",
+      "label": "Water Orders",
+      "sublabel": "calls, green sheet, ArcGIS",
+      "explanation": "Landowners call the main office or an ISO. The office records and dispatches the request; the ISO enters it or delivers right away. A request must be filled within 48 hours. Orders are entered through an ArcGIS notebook (BIA Water Ticketing); green sheets are being brought back online (sources A, B, F).",
+      "icon": "person"
+    },
+    {
+      "id": "deliver",
+      "lane": "iso",
+      "col": 0,
+      "type": "external",
+      "label": "Deliver + Green Sheet",
+      "sublabel": "ISO fills the order",
+      "explanation": "The ISO decides how to supply when water is short and delivers the order. On delivery the ISO fills out a green sheet, which is the completed ticket; the water ticket is updated from it (source F). Without an iPad an ISO cannot report operations, so tickets can lag the field.",
+      "icon": "person"
+    },
+    {
+      "id": "implement",
+      "lane": "iso",
+      "col": 5,
+      "type": "external",
+      "label": "Implement in Field",
+      "sublabel": "manual by ISO",
+      "explanation": "ISO field personnel change gates and structures by hand, starting at upper Jocko and following the water down. They check and re-adjust partway through the day. Effects can take up to two days to show downstream (sources A, B). Nothing is recorded about the change itself; only the resulting flows appear in AQUARIUS, which the next morning's reconciliation uses (sources F, G).",
+      "icon": "person",
+      "tag": "manual"
+    }
+  ],
+  "edges": [
+    { "from": "aq", "to": "res", "label": "elevations" },
+    { "from": "aq", "to": "flows", "label": "discharge", "role": "branch" },
+    { "from": "fill", "to": "res", "label": "fill estimate", "role": "branch", "variant": "dashed" },
+    { "from": "recon", "to": "res", "label": "then reservoirs" },
+    { "from": "res", "to": "flows", "label": "then flows" },
+    { "from": "readings", "to": "flows", "label": "manual values", "role": "branch", "variant": "dashed" },
+    { "from": "flows", "to": "est", "label": "problems" },
+    { "from": "orders", "to": "est", "label": "demand: how seen is unconfirmed", "role": "branch", "variant": "dashed" },
+    { "from": "est", "to": "decide", "label": "proposal" },
+    { "from": "decide", "to": "rec", "label": "recorded", "role": "branch", "variant": "dashed" },
+    { "from": "decide", "to": "notes", "label": "written up", "role": "main", "variant": "emphasis" },
+    { "from": "notes", "to": "implement", "label": "instructions", "role": "main", "variant": "emphasis" },
+    { "from": "orders", "to": "deliver", "label": "order", "role": "branch" },
+    { "from": "deliver", "to": "orders", "label": "ticket updated", "role": "return", "variant": "dashed" },
+    { "from": "aq", "to": "recon", "label": "resulting flows", "role": "return", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Current process as observed, not proposed; shown to compare with diagram 06",
+        "No DST: CSKT web portal, paper, spreadsheet and a meeting recording",
+        "People decide and ISOs implement by hand, as in the proposed process"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Open items",
+      "items": [
+        "D-37 Details of today's process to confirm with FIIP"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Gaps the DST addresses",
+      "items": [
+        "No decision log; no change-event record",
+        "Manual readings and overrides are repeated daily",
+        "Fill estimate and fill-rate checks are by spreadsheet"
+      ]
+    }
+  ]
+}

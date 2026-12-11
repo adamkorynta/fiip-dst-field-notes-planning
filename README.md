@@ -36,6 +36,7 @@ Then browse to `http://localhost:8080/`. Any static web server works.
 | 07 | Daily Decision Record Lifecycle | lifecycle | Engineers, program management |
 | 08 | Historical Data and Provenance | dataflow | Program management, engineers |
 | 09 | ISO Instructions and Physical Implementation | workflow | FIIP operations, leadership |
+| 16 | Current Daily Workflow (as observed) | workflow | FIIP operational staff, stakeholders |
 | **Security and Deployment** | | | |
 | 10 | Identity and Access Management | architecture | IT, security, engineers |
 | 11 | Organizational Ownership and Hosting | architecture | FIIP, CSKT, BIA, GEI, leadership |
@@ -67,7 +68,7 @@ assets/styles.css           Landing page styles
 assets/favicon.png          GEI Consultants favicon (from geiconsultants.com)
 assets/thumbnails/          Previews (copied from Archify's own captures)
 docs/                       Generated HTML renderings of the Markdown docs and diagram READMEs (themed, with contents list)
-scripts/generate-portfolio.mjs   Generates index.html and docs/, syncs thumbnails, verifies links
+scripts/generate-portfolio.mjs   Generates index.html and docs/, syncs thumbnails, verifies links; also side-by-side comparison pages from manifest `comparisons` (docs/compare-daily-workflow.html)
 scripts/render-markdown.mjs      Dependency-free Markdown renderer used for docs/
 scripts/compact-tables.mjs       Builds the lookup-tables page (docs/compact-tables.html) from reference/compact-bluebook/tables/*.json and structure-checks the data
 scripts/compact-reader.mjs       Builds the searchable booklet reader page (docs/compact-bluebook.html)
@@ -164,7 +165,7 @@ The CSKT-Montana Water Compact booklet (the "blue book" FIIP and CSKT use to che
 
 ## Validation
 
-All 15 diagrams pass Archify's `validate`, `deliver`, strict `check` and real-browser `browser-check` gates, and automated visual-check captures. 6 diagrams (01, 07, 09, 11, 14, 15) also pass the stricter **showcase** profile; the other 9 are dense and are delivered at the **standard** profile. See [validation/validation-report.md](validation/validation-report.md).
+All 16 diagrams pass Archify's `validate`, `deliver`, strict `check` and real-browser `browser-check` gates, and automated visual-check captures. 7 diagrams (01, 07, 09, 11, 14, 15, 16) also pass the stricter **showcase** profile; the other 9 are dense and are delivered at the **standard** profile. See [validation/validation-report.md](validation/validation-report.md).
 
 ## Field notes
 

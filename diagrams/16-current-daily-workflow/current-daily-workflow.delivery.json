@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "50735400-d9f8-4c90-8f41-9e25d44c87a3",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\16-current-daily-workflow\\current-daily-workflow.json",
+  "output": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\16-current-daily-workflow\\current-daily-workflow.html",
+  "specification": {
+    "sha256": "def39f70dc57498f545e65efd66d95c7daf0fec083d52b616ff91db7a19b6eaf",
+    "bytes": 9620
+  },
+  "artifact": {
+    "sha256": "2d45c8ebd2383b42641e80d531dd25454b044f4e1add809a593326e1ec408806",
+    "bytes": 962903
+  }
+}

@@ -256,6 +256,10 @@ const html = rootPage({
   ${docArea("project")}`,
 });
 
+// ---- side-by-side comparison pages (manifest.comparisons) ----
+const comparisons = manifest.comparisons ?? [];
+const byId = (id, ctx) => manifest.diagrams.find((d) => d.id === id) ?? (problems.push(`${ctx}: unknown diagram ${id}`), null);
+const comparisonLinks = comparisons.length ? `<div class="compare-links">${comparisons.map((c) => `<a class="btn primary" href="${esc(c.page)}">${esc(c.title)}</a><span>${esc(c.blurb)}</span>`).join("")}</div>` : "";
 const diagramsHtml = rootPage({
   title: `${areaOf("diagrams").title} — ${manifest.title}`, description: areaOf("diagrams").blurb,
   nav: `<a href="index.html">&larr; Hub</a>${manifest.sections.map((x) => `<a href="#${esc(x.id)}">${esc(x.title)}</a>`).join("")}`,
@@ -263,6 +267,7 @@ const diagramsHtml = rootPage({
     <p class="eyebrow">Proposed architecture</p>
     <h1>${esc(areaOf("diagrams").title)}</h1>
     <p class="lead">${esc(areaOf("diagrams").blurb)} Diagrams open in a new tab; close it to return here.</p>
+    ${comparisonLinks}
     <div class="tools">
       <div class="filters" role="group" aria-label="Filter by section">${filters}</div>
       <label class="search"><span class="sr">Search diagrams</span><input id="q" type="search" placeholder="Search ${manifest.diagrams.length} diagrams…" autocomplete="off"></label>
@@ -382,6 +387,29 @@ ${decisionRows}
 </table></div>`,
   srcnote: `Generated from <code>decisions</code> and <code>decisionOwners</code> in <code>portfolio-manifest.json</code> and each diagram's <code>unresolvedDecisions</code>. Edit the manifest, then run <code>node scripts/generate-portfolio.mjs</code>.`,
 });
+
+for (const c of comparisons) {
+  const L = byId(c.left.diagram, c.id), R = byId(c.right.diagram, c.id);
+  if (!L || !R) continue;
+  const pane = (side, d) => `<section class="cmp-pane" aria-label="${esc(side.label)}">
+  <h2>${esc(side.label)} <span>diagram ${esc(d.number)}</span></h2>
+  <iframe src="${esc(rel(c.page, d.html))}" title="${esc(d.title)}" loading="lazy"></iframe>
+  <p><a href="${esc(rel(c.page, d.html))}" target="_blank" rel="noopener">Open full size</a> &middot; <a href="${esc(pageOf(diagramDir(d) + "/README.md").replace(/^docs\//, ""))}">Notes</a></p>
+</section>`;
+  const rows = c.mapping.map(([l, r]) => `<tr><td>${esc(l)}</td><td>${esc(r)}</td></tr>`).join("");
+  outputs[c.page] = docShell({
+    out: c.page, label: c.title, from: "portfolio-manifest.json", headings: [],
+    body: `<h1>${esc(c.title)}</h1>
+<p>${esc(c.intro)}</p>
+<div class="cmp">${pane(c.left, L)}${pane(c.right, R)}</div>
+<h2>Step mapping</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>${esc(c.left.label)}</th><th>${esc(c.right.label)}</th></tr></thead>
+<tbody>${rows}</tbody>
+</table></div>`,
+    srcnote: `Generated from <code>comparisons</code> in <code>portfolio-manifest.json</code> and the two diagrams. Edit the manifest, then run <code>node scripts/generate-portfolio.mjs</code>.`,
+  });
+}
 
 // ---- write (or, with --check, compare) ----
 for (const [file, content] of Object.entries(outputs)) {

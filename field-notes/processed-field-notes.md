@@ -14,6 +14,7 @@ Combined, de-duplicated and organized by theme from raw notes taken during the F
 | **F** | Peter Morris (GEI), meeting report for the 2026-12-03 Data Call 2 with BIA (Craig Eller, Riley Berry) on demand and Water Ticketing: [converted text](raw/peter-morris-2026-12-03-data-call-2-report.md) and [original Word document](raw/peter-morris-2026-12-03-data-call-2-report.docx) |
 | **H** | Bryan Thoreson (GEI), "Examples from FIIP" email of 2026-12-10 with a scanned PDF of current daily-decision-meeting artifacts: a blank green-sheet Water Orders form and a page of handwritten ISO notes (pages 2 and 3 only, kept in [raw/bryan-2026-12-10-green-sheet-and-iso-notes.pdf](raw/bryan-2026-12-10-green-sheet-and-iso-notes.pdf)). Page 1 of the PDF is the attendee roster already indexed as IMG_7731, so it is not repeated (it carries email addresses) |
 | **G** | Adam Korynta, provisional notes from the 2026-12-09 meeting with Aquatic Informatics (Tom Jurenka), relayed in chat (no raw file), plus the OpenAPI documents CSKT's AQUARIUS tenant publishes (checked 2026-12-09) |
+| **I** | Peter Morris (GEI), meeting report for the same 2026-12-09 meeting with Aquatic Informatics (revision 2): [converted text](raw/peter-morris-2026-12-09-aquatic-informatics-call-report-r2.md) and [original Word document](raw/peter-morris-2026-12-09-aquatic-informatics-call-report-r2.docx). Reconciled with G in [6.9](#69-meeting-with-aquatic-informatics-2026-12-09-g-i); I is the fuller written record and G keeps points I does not mention |
 
 - Items tagged **A, B** (or with **C**) were captured independently by more than one note-taker. Items with one tag come from one source only.
 - **B is machine-converted handwriting and is heavily garbled.** B items are used only where the converted text is legible and consistent with A or with other B passages. Numbers or units that could not be read reliably are marked *(unit unclear)* or left out. Check the handwritten PDF before relying on any B-only number.
@@ -352,9 +353,9 @@ Source: Peter Morris's meeting report **(F)**. Attendees: Craig Eller and Riley 
 
 **Follow-up (F):** BIA to provide test demand data and its format. Craig and Riley return to the Program Review and asked to be kept in the loop (contact emails are in the raw report). Open: on-deck requests for tomorrow; the gap between tickets and field operations where ISOs have no iPad; whether operations must be recorded explicitly; which canals and laterals need tail-end sites; scheduled demands in year two; DST hosting.
 
-### 6.9 Meeting with Aquatic Informatics (2026-12-09) (G)
+### 6.9 Meeting with Aquatic Informatics (2026-12-09) (G, I)
 
-Source: Adam Korynta's provisional notes **(G)**. Attendees: Tom Jurenka (Aquatic Informatics); Elijah Cahoon, Cody Goklish and Brian Hogenson (CSKT); Bryan Thoreson, Peter Morris and Adam Korynta (GEI). Agenda and question list: [aquarius-meeting-agenda.md](../aquarius-meeting-agenda.md). The notes end with an empty bullet; only the four written items are recorded.
+Source: Adam Korynta's provisional notes **(G)**. Attendees: Tom Jurenka (Aquatic Informatics); Elijah Cahoon, Cody Goklish and Brian Hogenson (CSKT); Bryan Thoreson, Peter Morris and Adam Korynta (GEI). Agenda and question list: [aquarius-meeting-agenda.md](../aquarius-meeting-agenda.md). The notes end with an empty bullet; only the four written items are recorded. Peter Morris's report **(I)** covers the same meeting (11:00 AM to 12:00 PM; Brian Hogenson organized it and left early) and was reconciled with G on 2026-12-10: where the two agree the G text below stands; additions and differences from I are in the sub-sections marked *(I)* and in the reconciliation table at the end of this section.
 
 **Test environment and load**
 - Tom did not think a separate AQUARIUS test instance is needed. Locations and time series can be zoned so production data stays clearly separate, and the cost of a test instance would not be worth the access the DST needs. He had no concern about rate limiting or about affecting production performance.
@@ -391,7 +392,36 @@ Source: Adam Korynta's provisional notes **(G)**. Attendees: Tom Jurenka (Aquati
 - Aquatic Informatics raised no licensing concern or restriction on GEI's access to CSKT's AQUARIUS. GEI needs permissions made available, and CSKT does that. The DST would not need a license of its own, because CSKT provides the access (project team).
 - No concern was raised about Aquatic Informatics owning the CSKT data, so the DST holding snapshot copies internally has tacit approval (no objection). Brian (CSKT) also raised no objection to snapshotting the data into the DST database. Both are tacit, not stated and not in writing.
 
-**Follow-up (G):** Elijah still owes the AQUARIUS workflow diagram and the telemetry flow diagram.
+**Follow-up (G):** Elijah still owes the AQUARIUS workflow diagram and the telemetry flow diagram. From I: Elijah and Tom to send a list of the common AQUARIUS APIs; possible Monday meeting to be scheduled.
+
+**Added by the Aquatic Informatics call report (I)**
+- *Who Tom is.* Systems (solutions) engineer at Aquatic Informatics, 8 years there, previously a product specialist. He is available to work on prototypes. Leave: 15 December 2026 to 3 January 2027 (G: "through early January").
+- *Topics raised at the start.* Events, the levels of API access, and which AQUARIUS modules CSKT uses (the modules question was not answered in the report; open).
+- *API families.* Tom described three: the **Publish API** (a rich set of read requests), the **Acquisition API** and the **Provisioning API** (creation). The Provisioning Swagger page was shown; its resources include approval levels, audit trail, computation periods and types, dropdown lists, extended attributes, field data plugins, grades, interpolation types, location folders, locations, location types, monitoring methods, OpenID Connect, parameters and qualifier groups. This matches the OpenAPI files read on 2026-12-09 (C-18).
+- *Wrapping tools.* A Windows configuration tool that uses the APIs and exchanges CSV, plus R and Python wrapper libraries (for example `timeseries_client.py`). Generating client code from the OpenAPI definitions is standard practice. Tom asked what integrations GEI plans.
+- *Versions.* Report says the Publish API is on version 2 and the others on version 1; the files read on 2026-12-09 show Acquisition on v2 (see the table below).
+- *Authentication.* AQUARIUS supports JWT, OpenID and Azure, with API access to time series. **Machine-to-machine access to CSKT's AQUARIUS needs to go through a user ID and password** (G recorded "a machine-to-machine token"; see the table below). Rating curves have read API access. Thresholds are available through the Alert portal API. Elijah and Tom can provide a listing of the common APIs.
+- *Test versus production.* Tom might recommend using production rather than a test environment. Locations go in a folder, and user IDs can be limited to that folder, which isolates test data from production data; a location can be in only one folder at a time. GEI's integration data would be kept apart from production data this way. Contractor licensing was discussed and is listed as an open question.
+- *Revisions and approvals.* AQUARIUS keeps the raw and the latest revision of a time series (a baseline and a "top of stack"). Data can be inserted with override. **Data becomes immutable through approval.**
+- *DST context given to Tom.* The DST has its own separate database and system and FIIP owns its data. Manual entry (by ISOs and ditch riders) goes into the DST, kept apart from CSKT data. Sites outside the CSKT system get manual entry, and their telemetry might later be brought into CSKT. There are two types of manual data: intermittent, irregular readings, and a second type the report does not record (open).
+- *Follow-up (I).* Elijah and Tom to provide a list of the common AQUARIUS APIs. Brian asked the group to schedule a possible Monday meeting and tell Brian, Elijah and Cody the time.
+
+**Reconciliation of G and I (2026-12-10)**
+
+| Topic | G | I | Treatment |
+|---|---|---|---|
+| Machine-to-machine access | Machine-to-machine token | User ID and password; also lists JWT, OpenID, Azure | **I is more specific and fits the OpenAPI files** (session sign-in with credentials, no OAuth flow). Read as a service user account with a password until Tom or Elijah confirm otherwise. Narrows D-03 and AQ-17; P-20 wording adjusted 2026-12-10 |
+| Immutability | Two versions only; **not** immutable for audit; DST must snapshot | Raw and latest revision; **data becomes immutable through approval** | Not resolved. Both can be true (approved ranges locked, corrected version otherwise changeable), but this was not stated. The snapshot approach (P-22) stays, since approval may not be applied to the data behind a given decision. Confirm with Tom or Elijah how approval locks data and whether the corrected version of an approved range can change |
+| Test environment | Zoned locations and series; no separate instance | Folder with restricted user IDs; Tom may recommend production; contractor licensing listed as open | Consistent in substance. I also lists "test environment versus a production folder with contractor licensing" as **open**, whereas G records no licensing concern. Treat the folder approach as proposed (P-19) and the contractor-licensing question as open |
+| Locations in groups | A location cannot be in more than one group | A location can be in only one folder | Consistent. The OpenAPI files list primary and secondary folders per location (AQ-24 note), so "folder" and "group" may not be the same thing; confirm with Elijah |
+| Acquisition API version | Acquisition v2 (files) | "The others are on version 1" | The files are the authority for CSKT's tenant; keep v2 (C-18). Tom's remark is probably general |
+| Write-back of DST manual data | Brian concerned; Tom said storing back is possible, with calculations then run in AQUARIUS | Manual data goes into the DST and is kept apart from CSKT; write-back not mentioned | Not a conflict (I omits it), but I reflects the working assumption of separation. D-33 stays open |
+| Polling, no push | No push; DST polls | No event system; changes detected by polling for time-series changes | Agree |
+| API stability and quarterly releases | Backwards compatible; quarterly updates | Backward compatible; quarterly releases; Publish v2 | Agree |
+| Alerts and thresholds | Not covered | Thresholds available through the Alert portal API | New (I). The OpenAPI files show thresholds on series and no alert operations (AQ-31); confirm the "Alert portal API" |
+| Rating curves | Not covered | Read API access | New (I); matches the files (AQ-27) |
+| Points only in G | Monthly manual MEF update on the first; phone entry by ISOs (F-64); AQUARIUS is public (no IP allow-list); DST user sign-in through BIA; tacit non-objection to snapshots and to GEI access; no licence needed for the DST | Not mentioned | Kept from G as provisional. I does not contradict them; it is a shorter record and Brian left early |
+| Oddity in I | | "GEI's usage should not impact the performance of DST" | Read as **AQUARIUS** performance, matching G (no concern about production performance). Confirm with Peter |
 
 **APIs available at CSKT**
 - Tom pointed to the Swagger (OpenAPI) pages for the Publish and Provisioning APIs and mentioned an acquisition API. The files were read on 2026-12-09: Publish v2, Provisioning v1 and Acquisition v2 are all published on `cskt.aquaticinformatics.net` (see C-18). Findings and the questions they answer are in the agenda's "Documented in the OpenAPI files" table.
@@ -420,6 +450,8 @@ Two scans from today's daily decision process, sent by Bryan. Handwriting was re
   - "7/1 stage down 50 cfs at a time. Tabor 1st (afternoon)". This agrees with the Tabor feeder change limit of about 40 to 50 cfs (P-24, unit unconfirmed): it is the first handwriting evidence of that rate.
 - What the instructions show about content: each line names a **structure or reach** (reservoir outlet, feeder, flume, gate group), an **action** (cut, put up, close, pull boards, open or adjust gates, stage down) with a **flow target in cfs or a gate setting in percent**, and often a **timing or order** ("now", "late afternoon", "Tabor first", "50 cfs at a time"). Setpoints can be a rate of change as well as a level.
 
+The current daily process these notes describe is drawn in diagram 16 (see [architecture-reference.md](../architecture-reference.md) §5.1); details still to confirm with FIIP are D-37.
+
 ## 7. Reference documents received
 
 Sent to Bryan on 2026-12-01 by Maya Rao Singer (DNRC Compact Implementation Program), with Brian Hogenson (CSKT) copied, and forwarded to the project team on 2026-12-06:
@@ -431,7 +463,7 @@ These answer the notes' requests for updated capacity tables and curves. They ar
 
 ## 8. Possible effects on the architecture (not yet applied)
 
-Rows marked **promoted 2026-12-10** (H) became P-28 and P-29 and extended D-07 and D-19. Rows marked **promoted 2026-12-09** (G, or the draft field trip report) became C-18, P-19 to P-27 and D-33, D-35 and D-36. Rows marked **promoted 2026-12-07** were added to [architecture-reference.md](../architecture-reference.md) as proposed approaches (P-14 to P-17, with open decisions D-28 to D-30) and to diagrams 02 and 05 as explanation text. Other rows have not been applied; each needs a decision on whether to promote it. Earlier promotions (P-08 to P-13) are recorded in the reference and `feature-inventory.md`.
+Rows marked **promoted 2026-12-10** (H) became P-28 and P-29 and extended D-07 and D-19; the row from I extended P-19, P-20, P-22, D-03 and D-06. Rows marked **promoted 2026-12-09** (G, or the draft field trip report) became C-18, P-19 to P-27 and D-33, D-35 and D-36. Rows marked **promoted 2026-12-07** were added to [architecture-reference.md](../architecture-reference.md) as proposed approaches (P-14 to P-17, with open decisions D-28 to D-30) and to diagrams 02 and 05 as explanation text. Other rows have not been applied; each needs a decision on whether to promote it. Earlier promotions (P-08 to P-13) are recorded in the reference and `feature-inventory.md`.
 
 | Observation | Where it may touch the architecture |
 |---|---|
@@ -481,6 +513,7 @@ Rows marked **promoted 2026-12-10** (H) became P-28 and P-29 and extended D-07 a
 | Time series have raw and corrected versions only; not an immutable audit record (G); no objection to snapshot copies or to GEI access (tacit) | **Promoted 2026-12-09** as P-22 (tacit non-objection noted) and P-20; D-03 and D-18 |
 | Publish, Provisioning and Acquisition OpenAPI documents at CSKT (G) | **Promoted 2026-12-09** as C-18 (documented fact); P-06 extended |
 | Prototype needed a proxy to call the Web Portal; the Publish API allows cross-origin requests; browser app should not call AQUARIUS (G) | **Recorded 2026-12-09** as P-23 (backend-only AQUARIUS access) |
+| Machine-to-machine access to CSKT's AQUARIUS is by user ID and password; approved data becomes immutable; Provisioning, Acquisition and Publish APIs, CSV configuration tool and R/Python wrappers; thresholds via the Alert portal API (I) | **Promoted 2026-12-10** (I): P-20 now assumes a service user account (user ID and password), P-22 notes approval immutability as unconfirmed, P-19 notes folder placement and the contractor-licensing question, D-03 and D-06 extended. AQUARIUS Publish API integration and service credentials (03, 13) |
 
 ## 9. Open questions and conflicts in the notes
 
@@ -496,6 +529,11 @@ Rows marked **promoted 2026-12-10** (H) became P-28 and P-29 and extended D-07 a
 - Which spillway FIIP avoids: **A, B** place an earthen spillway at Tabor; **C** adds that Mission Reservoir's spillway is damaged and is likely the one FIIP avoids using. Both may be true; confirm.
 - "Martin": **C** does not recall who he was; the handwritten PDF may name a surname.
 - AQUARIUS test instance: **D** says one is "likely" possible; **E** says one "does or can exist". **G** (2026-12-09, Aquatic Informatics) says none is needed: zoned test locations and series in CSKT's tenant instead (P-19, provisional).
+- AQUARIUS machine-to-machine access: **G** says a token; **I** says user ID and password. The OpenAPI files support **I** (session sign-in, no OAuth flow). Confirm the mechanism (AQ-17).
+- AQUARIUS immutability: **G** says a time series is not immutable for audit (raw and corrected versions only); **I** adds that data becomes immutable through approval. Confirm how approval locks data and whether the corrected version of an approved range can still change.
+- AQUARIUS contractor licensing and test setup: **G** records no licensing concern and no need for a test instance; **I** lists "a test environment versus a production folder with contractor licensing" as an open question.
+- Acquisition API version: **I** says the APIs other than Publish are on version 1; the OpenAPI files show Acquisition v2 (C-18).
+- **I** is a second-hand report; its odd sentence about GEI's usage and "the performance of DST" is read as AQUARIUS performance. **I** does not name the second type of manual data or the modules CSKT uses.
 - **D** and **E** both describe a 2026-12-02 data-call meeting with CSKT; whether they are the same meeting is not stated. D's QA/QC summary and E's (hydrographer, second reviewer, final approver) are consistent; E adds the 8% drift rule.
 - Water order phases: **F** says FIIP uses three (request, active, completed) with "scheduled" deferred to year two; earlier notes recorded three, then four with "conveyance". Confirm the canonical list.
 - Hosting: **F** says the DST can be hosted on AWS; **E** says where it will be hosted is not known. Both are consistent with production hosting being unapproved.

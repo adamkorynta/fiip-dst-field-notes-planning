@@ -23,9 +23,10 @@
     <p class="eyebrow">Proposed architecture</p>
     <h1>Architecture diagrams</h1>
     <p class="lead">Interactive diagrams of the proposed system, data integration, operational workflows, security and deployment. Diagrams open in a new tab; close it to return here.</p>
+    <div class="compare-links"><a class="btn primary" href="docs/compare-daily-workflow.html">Daily workflow: today and proposed</a><span>Diagram 16 (as observed) beside diagram 06 (proposed with the DST), with a step-by-step mapping.</span></div>
     <div class="tools">
       <div class="filters" role="group" aria-label="Filter by section"><button type="button" class="f on" data-f="all">All</button><button type="button" class="f" data-f="system-architecture">System Architecture</button><button type="button" class="f" data-f="data-integration">Data Integration</button><button type="button" class="f" data-f="operational-workflows">Operational Workflows</button><button type="button" class="f" data-f="security-deployment">Security and Deployment</button></div>
-      <label class="search"><span class="sr">Search diagrams</span><input id="q" type="search" placeholder="Search 15 diagrams…" autocomplete="off"></label>
+      <label class="search"><span class="sr">Search diagrams</span><input id="q" type="search" placeholder="Search 16 diagrams…" autocomplete="off"></label>
     </div>
     <section id="system-architecture" class="group" data-group="system-architecture">
       <h3>System Architecture</h3>
@@ -59,7 +60,7 @@
           <h3>Logical Application Architecture</h3>
           <p>Comprehensive logical structure of the DST and its external integrations.</p>
           <p class="aud"><strong>Audience</strong> Software engineers and technical stakeholders</p>
-          <p class="open"><strong>Open decisions</strong> <span class="chip" title="Authentication provider, tenant arrangements, cross-organizational identity federation; proposed: DST users sign in through BIA like Water Ticketing (P-21)">D-02</span><span class="chip" title="AQUARIUS API permissions (documented Publish operations, client-credential flow) and historical revision capabilities (raw and corrected only)">D-03</span><span class="chip" title="Water Ticketing demand retrieval interface and returned order fields">D-07</span><span class="chip" title="Message queue technology and event schema">D-08</span><span class="chip" title="GIS ownership, hosting and access">D-12</span><span class="chip" title="Weather provider">D-13</span><span class="chip" title="Water balance calculation methodology">D-14</span><span class="chip" title="Automatic vs manual calculation triggers">D-15</span><span class="chip" title="Source and update process for reservoir and BiOp reference data">D-26</span><span class="chip" title="Secretarial ditch accounting approach (including the MEF18 trigger)">D-27</span><span class="chip" title="MEF applicability when natural flow cannot support the requirement">D-28</span><span class="chip" title="Location alias handling across FIIP, CSKT, AQUARIUS and Water Ticketing">D-29</span><span class="chip" title="Modeled network extent for each regional phase">D-30</span><span class="chip" title="Feature allocation to regional phases">D-31</span><span class="chip" title="Write-back of DST-entered manual data to AQUARIUS and where calculation rules live (Acquisition API; data ownership)">D-33</span></p>
+          <p class="open"><strong>Open decisions</strong> <span class="chip" title="Authentication provider, tenant arrangements, cross-organizational identity federation; proposed: DST users sign in through BIA like Water Ticketing (P-21)">D-02</span><span class="chip" title="AQUARIUS API permissions (documented Publish operations, client-credential flow or service user ID and password) and historical revision capabilities (raw and corrected only; approval makes data immutable)">D-03</span><span class="chip" title="Water Ticketing demand retrieval interface and returned order fields">D-07</span><span class="chip" title="Message queue technology and event schema">D-08</span><span class="chip" title="GIS ownership, hosting and access">D-12</span><span class="chip" title="Weather provider">D-13</span><span class="chip" title="Water balance calculation methodology">D-14</span><span class="chip" title="Automatic vs manual calculation triggers">D-15</span><span class="chip" title="Source and update process for reservoir and BiOp reference data">D-26</span><span class="chip" title="Secretarial ditch accounting approach (including the MEF18 trigger)">D-27</span><span class="chip" title="MEF applicability when natural flow cannot support the requirement">D-28</span><span class="chip" title="Location alias handling across FIIP, CSKT, AQUARIUS and Water Ticketing">D-29</span><span class="chip" title="Modeled network extent for each regional phase">D-30</span><span class="chip" title="Feature allocation to regional phases">D-31</span><span class="chip" title="Write-back of DST-entered manual data to AQUARIUS and where calculation rules live (Acquisition API; data ownership)">D-33</span></p>
           <div class="actions">
             <a class="btn primary" href="diagrams/02-logical-architecture/logical-application-architecture.html" target="_blank" rel="noopener">Open interactive diagram</a>
             <a class="btn" href="docs/diagrams/02-logical-architecture.html">Notes</a>
@@ -77,7 +78,7 @@
           <h3>AQUARIUS Functional Architecture</h3>
           <p>AQUARIUS data intake, time-series management, QA/QC, WebPortal, and Publish API integration (reconstructed functional view).</p>
           <p class="aud"><strong>Audience</strong> Software engineers and water measurement stakeholders</p>
-          <p class="open"><strong>Open decisions</strong> <span class="chip" title="AQUARIUS API permissions (documented Publish operations, client-credential flow) and historical revision capabilities (raw and corrected only)">D-03</span><span class="chip" title="Measurement freshness and quality acceptance rules">D-09</span><span class="chip" title="Write-back of DST-entered manual data to AQUARIUS and where calculation rules live (Acquisition API; data ownership)">D-33</span></p>
+          <p class="open"><strong>Open decisions</strong> <span class="chip" title="AQUARIUS API permissions (documented Publish operations, client-credential flow or service user ID and password) and historical revision capabilities (raw and corrected only; approval makes data immutable)">D-03</span><span class="chip" title="Measurement freshness and quality acceptance rules">D-09</span><span class="chip" title="Write-back of DST-entered manual data to AQUARIUS and where calculation rules live (Acquisition API; data ownership)">D-33</span></p>
           <div class="actions">
             <a class="btn primary" href="diagrams/03-aquarius-architecture/aquarius-functional-architecture.html" target="_blank" rel="noopener">Open interactive diagram</a>
             <a class="btn" href="docs/diagrams/03-aquarius-architecture.html">Notes</a>
@@ -119,7 +120,7 @@
           <h3>Water Ticketing Integration</h3>
           <p>Proposed event-triggered demand retrieval, manual refresh, and synchronization.</p>
           <p class="aud"><strong>Audience</strong> Software engineers and BIA integration stakeholders</p>
-          <p class="open"><strong>Open decisions</strong> <span class="chip" title="Availability of external-system test interfaces (AQUARIUS: zoned test series in CSKT tenant proposed, P-19)">D-06</span><span class="chip" title="Water Ticketing demand retrieval interface and returned order fields">D-07</span><span class="chip" title="Message queue technology and event schema">D-08</span></p>
+          <p class="open"><strong>Open decisions</strong> <span class="chip" title="Availability of external-system test interfaces (AQUARIUS: zoned test series in CSKT tenant proposed, P-19; folder placement and contractor licensing unconfirmed)">D-06</span><span class="chip" title="Water Ticketing demand retrieval interface and returned order fields">D-07</span><span class="chip" title="Message queue technology and event schema">D-08</span></p>
           <div class="actions">
             <a class="btn primary" href="diagrams/04-water-ticketing-integration/event-triggered-demand-synchronization.html" target="_blank" rel="noopener">Open interactive diagram</a>
             <a class="btn" href="docs/diagrams/04-water-ticketing-integration.html">Notes</a>
@@ -223,6 +224,24 @@
           </div>
         </div>
       </article>
+      <article class="card" data-cat="operational-workflows" data-search="16 current daily workflow (as observed) the daily process fiip runs today, before the dst: cskt web portal, reservoir spreadsheet, manual readings, green-sheet orders, verbal decision, handwritten iso notes. observed, not proposed; shown beside diagram 06. fiip operational staff and project stakeholders workflow">
+        <a class="thumb" href="diagrams/16-current-daily-workflow/current-daily-workflow.html" target="_blank" rel="noopener" aria-label="Open diagram 16: Current Daily Workflow (as observed)">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="18" r="2"/><path d="M7 6h5a3 3 0 0 1 3 3v1M7 18h5a3 3 0 0 0 3-3v-1"/></svg>
+          <img src="assets/thumbnails/16-current-daily-workflow.png" alt="Preview of Current Daily Workflow (as observed)" loading="lazy" onerror="this.remove()">
+        </a>
+        <div class="body">
+          <div class="meta"><span class="num">16</span><span class="type"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="18" r="2"/><path d="M7 6h5a3 3 0 0 1 3 3v1M7 18h5a3 3 0 0 0 3-3v-1"/></svg>workflow</span><span class="badge ok" title="Passed Archify validate, deliver, check and browser-check at the showcase quality profile.">Validated · showcase</span></div>
+          <h3>Current Daily Workflow (as observed)</h3>
+          <p>The daily process FIIP runs today, before the DST: CSKT web portal, reservoir spreadsheet, manual readings, green-sheet orders, verbal decision, handwritten ISO notes. Observed, not proposed; shown beside diagram 06.</p>
+          <p class="aud"><strong>Audience</strong> FIIP operational staff and project stakeholders</p>
+          <p class="open"><strong>Open decisions</strong> <span class="chip" title="Details of today&#39;s daily process, to confirm the as-is diagram with FIIP">D-37</span></p>
+          <div class="actions">
+            <a class="btn primary" href="diagrams/16-current-daily-workflow/current-daily-workflow.html" target="_blank" rel="noopener">Open interactive diagram</a>
+            <a class="btn" href="docs/diagrams/16-current-daily-workflow.html">Notes</a>
+            <a class="btn" href="diagrams/16-current-daily-workflow/current-daily-workflow.json" target="_blank" rel="noopener">JSON source</a>
+          </div>
+        </div>
+      </article>
       </div>
     </section>
     <section id="security-deployment" class="group" data-group="security-deployment">
@@ -293,7 +312,7 @@
           <h3>Test and Production Deployment Architecture</h3>
           <p>Separate test and production environments, authorized integrations, and deployment portability.</p>
           <p class="aud"><strong>Audience</strong> GEI developers and BIA IT</p>
-          <p class="open"><strong>Open decisions</strong> <span class="chip" title="BIA production hosting approval">D-01</span><span class="chip" title="Authentication provider, tenant arrangements, cross-organizational identity federation; proposed: DST users sign in through BIA like Water Ticketing (P-21)">D-02</span><span class="chip" title="AQUARIUS API permissions (documented Publish operations, client-credential flow) and historical revision capabilities (raw and corrected only)">D-03</span><span class="chip" title="Final GEI test hosting arrangement">D-04</span><span class="chip" title="Actual DST roles and permissions; security authorization requirements">D-05</span><span class="chip" title="Availability of external-system test interfaces (AQUARIUS: zoned test series in CSKT tenant proposed, P-19)">D-06</span><span class="chip" title="Production deployment technology">D-22</span><span class="chip" title="Monitoring, backups and disaster recovery">D-23</span><span class="chip" title="Long-term application maintenance">D-24</span><span class="chip" title="Network exposure of the DST: public or restricted, including phone access for ISOs">D-34</span></p>
+          <p class="open"><strong>Open decisions</strong> <span class="chip" title="BIA production hosting approval">D-01</span><span class="chip" title="Authentication provider, tenant arrangements, cross-organizational identity federation; proposed: DST users sign in through BIA like Water Ticketing (P-21)">D-02</span><span class="chip" title="AQUARIUS API permissions (documented Publish operations, client-credential flow or service user ID and password) and historical revision capabilities (raw and corrected only; approval makes data immutable)">D-03</span><span class="chip" title="Final GEI test hosting arrangement">D-04</span><span class="chip" title="Actual DST roles and permissions; security authorization requirements">D-05</span><span class="chip" title="Availability of external-system test interfaces (AQUARIUS: zoned test series in CSKT tenant proposed, P-19; folder placement and contractor licensing unconfirmed)">D-06</span><span class="chip" title="Production deployment technology">D-22</span><span class="chip" title="Monitoring, backups and disaster recovery">D-23</span><span class="chip" title="Long-term application maintenance">D-24</span><span class="chip" title="Network exposure of the DST: public or restricted, including phone access for ISOs">D-34</span></p>
           <div class="actions">
             <a class="btn primary" href="diagrams/13-deployment-architecture/test-production-deployment.html" target="_blank" rel="noopener">Open interactive diagram</a>
             <a class="btn" href="docs/diagrams/13-deployment-architecture.html">Notes</a>
