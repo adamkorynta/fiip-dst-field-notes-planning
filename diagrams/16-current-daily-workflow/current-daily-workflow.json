@@ -11,21 +11,52 @@
     "legend": {
       "mode": "auto",
       "entries": {
-        "cloud": { "label": "Existing system (AQUARIUS)" },
-        "database": { "label": "Paper, spreadsheet or recording" },
-        "external": { "label": "People and manual steps" },
-        "security": { "label": "Human decision" }
+        "cloud": {
+          "label": "Existing system (AQUARIUS)"
+        },
+        "database": {
+          "label": "Paper, spreadsheet or recording"
+        },
+        "external": {
+          "label": "People and manual steps"
+        },
+        "security": {
+          "label": "Human decision"
+        }
       }
     }
   },
   "lanes": [
-    { "id": "aq", "label": "CSKT AQUARIUS" },
-    { "id": "team", "label": "FIIP meeting team" },
-    { "id": "paper", "label": "Paper, spreadsheets, recordings" },
-    { "id": "iso", "label": "ISO field personnel" },
-    { "id": "orders", "label": "Water orders" }
+    {
+      "id": "aq",
+      "label": "CSKT and outside sources"
+    },
+    {
+      "id": "team",
+      "label": "FIIP meeting team"
+    },
+    {
+      "id": "paper",
+      "label": "Paper, spreadsheets, recordings"
+    },
+    {
+      "id": "iso",
+      "label": "ISO field personnel"
+    },
+    {
+      "id": "orders",
+      "label": "Water orders"
+    }
   ],
-  "mainPath": ["recon", "res", "flows", "est", "decide", "notes", "implement"],
+  "mainPath": [
+    "recon",
+    "res",
+    "flows",
+    "est",
+    "decide",
+    "notes",
+    "implement"
+  ],
   "nodes": [
     {
       "id": "aq",
@@ -35,6 +66,25 @@
       "label": "CSKT Web Portal",
       "sublabel": "AQUARIUS data, CSKT QA/QC",
       "explanation": "The team meets around the AQUARIUS display, read here as CSKT's AQUARIUS web portal (the notes say 'AQUARIUS screen'; unconfirmed, D-37). It shows discharge at all gauges and reservoir levels. CSKT's Water Measurement Team reviews and corrects the data. Overrides of AQUARIUS values are made by hand and may be repeated daily (sources A, B, E, G)."
+    },
+    {
+      "id": "wx",
+      "lane": "aq",
+      "col": 1,
+      "type": "cloud",
+      "label": "Weather Forecast",
+      "sublabel": "NWS page (informal)",
+      "explanation": "Informal outside input (source J): the team looks at the National Weather Service page. How often, by whom and whether anything is written down is unconfirmed (D-37). Weather stays informational (C-06)."
+    },
+    {
+      "id": "outlook",
+      "lane": "aq",
+      "col": 2,
+      "type": "external",
+      "label": "NRCS/CSKT Hydrologic Outlooks",
+      "sublabel": "snow left, flow outlooks",
+      "explanation": "Informal outside input (sources J, K): NRCS projections and some flow estimation by CSKT. Shane has described snow left, and NRCS presents its flow outlooks at CITT meetings. How these reach the daily meeting and how often is unconfirmed (D-37).",
+      "icon": "person"
     },
     {
       "id": "recon",
@@ -157,21 +207,113 @@
     }
   ],
   "edges": [
-    { "from": "aq", "to": "res", "label": "elevations" },
-    { "from": "aq", "to": "flows", "label": "discharge", "role": "branch" },
-    { "from": "fill", "to": "res", "label": "fill estimate", "role": "branch", "variant": "dashed" },
-    { "from": "recon", "to": "res", "label": "then reservoirs" },
-    { "from": "res", "to": "flows", "label": "then flows" },
-    { "from": "readings", "to": "flows", "label": "manual values", "role": "branch", "variant": "dashed" },
-    { "from": "flows", "to": "est", "label": "problems" },
-    { "from": "orders", "to": "est", "label": "demand: how seen is unconfirmed", "role": "branch", "variant": "dashed" },
-    { "from": "est", "to": "decide", "label": "proposal" },
-    { "from": "decide", "to": "rec", "label": "recorded", "role": "branch", "variant": "dashed" },
-    { "from": "decide", "to": "notes", "label": "written up", "role": "main", "variant": "emphasis" },
-    { "from": "notes", "to": "implement", "label": "instructions", "role": "main", "variant": "emphasis" },
-    { "from": "orders", "to": "deliver", "label": "order", "role": "branch" },
-    { "from": "deliver", "to": "orders", "label": "ticket updated", "role": "return", "variant": "dashed" },
-    { "from": "aq", "to": "recon", "label": "resulting flows", "role": "return", "variant": "dashed" }
+    {
+      "from": "aq",
+      "to": "res",
+      "label": "elevations"
+    },
+    {
+      "from": "aq",
+      "to": "flows",
+      "label": "discharge",
+      "role": "branch"
+    },
+    {
+      "from": "fill",
+      "to": "res",
+      "label": "fill estimate",
+      "role": "branch",
+      "variant": "dashed"
+    },
+    {
+      "from": "recon",
+      "to": "res",
+      "label": "then reservoirs"
+    },
+    {
+      "from": "res",
+      "to": "flows",
+      "label": "then flows"
+    },
+    {
+      "from": "readings",
+      "to": "flows",
+      "label": "manual values",
+      "role": "branch",
+      "variant": "dashed"
+    },
+    {
+      "from": "flows",
+      "to": "est",
+      "label": "problems"
+    },
+    {
+      "from": "orders",
+      "to": "est",
+      "label": "demand: how seen is unconfirmed",
+      "role": "branch",
+      "variant": "dashed"
+    },
+    {
+      "from": "wx",
+      "to": "res",
+      "label": "forecast",
+      "role": "branch",
+      "variant": "dashed"
+    },
+    {
+      "from": "outlook",
+      "to": "res",
+      "label": "outlooks",
+      "role": "branch",
+      "variant": "dashed"
+    },
+    {
+      "from": "est",
+      "to": "decide",
+      "label": "proposal"
+    },
+    {
+      "from": "decide",
+      "to": "rec",
+      "label": "recorded",
+      "role": "branch",
+      "variant": "dashed"
+    },
+    {
+      "from": "decide",
+      "to": "notes",
+      "label": "written up",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "from": "notes",
+      "to": "implement",
+      "label": "instructions",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "from": "orders",
+      "to": "deliver",
+      "label": "order",
+      "role": "branch"
+    },
+    {
+      "from": "deliver",
+      "to": "orders",
+      "label": "ticket updated",
+      "role": "return",
+      "variant": "dashed"
+    },
+    {
+      "from": "aq",
+      "to": "recon",
+      "label": "resulting flows",
+      "role": "return",
+      "variant": "dashed"
+    }
   ],
   "cards": [
     {
@@ -179,6 +321,7 @@
       "title": "Scope",
       "items": [
         "Current process as observed, not proposed; shown to compare with diagram 06",
+        "Weather forecast and NRCS/CSKT hydrologic outlooks are informal inputs",
         "No DST: CSKT web portal, paper, spreadsheet and a meeting recording",
         "People decide and ISOs implement by hand, as in the proposed process"
       ]

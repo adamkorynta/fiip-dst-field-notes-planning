@@ -6,11 +6,11 @@
   "status": "pass",
   "visualReview": "not-requested",
   "provenance": "current",
-  "deliveryReceiptId": "50735400-d9f8-4c90-8f41-9e25d44c87a3",
+  "deliveryReceiptId": "d0251c30-dab0-451f-9c93-b5c5f3375651",
   "artifact": {
     "path": "C:\\Git\\GEI\\sandbox\\fiip\\dst-architecture-diagram\\diagrams\\16-current-daily-workflow\\current-daily-workflow.html",
-    "sha256": "2d45c8ebd2383b42641e80d531dd25454b044f4e1add809a593326e1ec408806",
-    "bytes": 962903
+    "sha256": "3a8f1851e917a158b9f391a804701bc759ef191b56f9c361b33a3fa7e96dec8a",
+    "bytes": 967554
   },
   "state": {
     "detail": "read",
@@ -56,9 +56,11 @@
           {
             "frameId": "lane-0",
             "heightPx": 129,
-            "nodeCount": 1,
+            "nodeCount": 3,
             "nodeIds": [
-              "aq"
+              "aq",
+              "wx",
+              "outlook"
             ],
             "nodeSpanPx": 63,
             "spaceAboveNodesPx": 51,
@@ -171,9 +173,11 @@
           {
             "frameId": "lane-0",
             "heightPx": 144,
-            "nodeCount": 1,
+            "nodeCount": 3,
             "nodeIds": [
-              "aq"
+              "aq",
+              "wx",
+              "outlook"
             ],
             "nodeSpanPx": 71,
             "spaceAboveNodesPx": 57,
@@ -286,9 +290,11 @@
           {
             "frameId": "lane-0",
             "heightPx": 159,
-            "nodeCount": 1,
+            "nodeCount": 3,
             "nodeIds": [
-              "aq"
+              "aq",
+              "wx",
+              "outlook"
             ],
             "nodeSpanPx": 78,
             "spaceAboveNodesPx": 63,
@@ -377,7 +383,7 @@
         "innerWidth": 2048,
         "innerHeight": 1320,
         "scrollWidth": 2048,
-        "scrollHeight": 1431,
+        "scrollHeight": 1432,
         "overflowX": false,
         "overflowY": true,
         "verticalScrollAccepted": true,
@@ -401,9 +407,11 @@
           {
             "frameId": "lane-0",
             "heightPx": 159,
-            "nodeCount": 1,
+            "nodeCount": 3,
             "nodeIds": [
-              "aq"
+              "aq",
+              "wx",
+              "outlook"
             ],
             "nodeSpanPx": 78,
             "spaceAboveNodesPx": 63,
@@ -569,9 +577,11 @@
           {
             "frameId": "lane-0",
             "heightPx": 129,
-            "nodeCount": 1,
+            "nodeCount": 3,
             "nodeIds": [
-              "aq"
+              "aq",
+              "wx",
+              "outlook"
             ],
             "nodeSpanPx": 63,
             "spaceAboveNodesPx": 51,
@@ -684,9 +694,11 @@
           {
             "frameId": "lane-0",
             "heightPx": 144,
-            "nodeCount": 1,
+            "nodeCount": 3,
             "nodeIds": [
-              "aq"
+              "aq",
+              "wx",
+              "outlook"
             ],
             "nodeSpanPx": 71,
             "spaceAboveNodesPx": 57,
@@ -799,9 +811,11 @@
           {
             "frameId": "lane-0",
             "heightPx": 159,
-            "nodeCount": 1,
+            "nodeCount": 3,
             "nodeIds": [
-              "aq"
+              "aq",
+              "wx",
+              "outlook"
             ],
             "nodeSpanPx": 78,
             "spaceAboveNodesPx": 63,
@@ -890,7 +904,7 @@
         "innerWidth": 2048,
         "innerHeight": 1320,
         "scrollWidth": 2048,
-        "scrollHeight": 1431,
+        "scrollHeight": 1432,
         "overflowX": false,
         "overflowY": true,
         "verticalScrollAccepted": true,
@@ -914,9 +928,11 @@
           {
             "frameId": "lane-0",
             "heightPx": 159,
-            "nodeCount": 1,
+            "nodeCount": 3,
             "nodeIds": [
-              "aq"
+              "aq",
+              "wx",
+              "outlook"
             ],
             "nodeSpanPx": 78,
             "spaceAboveNodesPx": 63,
@@ -1034,9 +1050,11 @@
           {
             "frameId": "lane-0",
             "heightPx": 129,
-            "nodeCount": 1,
+            "nodeCount": 3,
             "nodeIds": [
-              "aq"
+              "aq",
+              "wx",
+              "outlook"
             ],
             "nodeSpanPx": 63,
             "spaceAboveNodesPx": 51,
@@ -1149,9 +1167,11 @@
           {
             "frameId": "lane-0",
             "heightPx": 144,
-            "nodeCount": 1,
+            "nodeCount": 3,
             "nodeIds": [
-              "aq"
+              "aq",
+              "wx",
+              "outlook"
             ],
             "nodeSpanPx": 71,
             "spaceAboveNodesPx": 57,
@@ -1264,9 +1284,11 @@
           {
             "frameId": "lane-0",
             "heightPx": 159,
-            "nodeCount": 1,
+            "nodeCount": 3,
             "nodeIds": [
-              "aq"
+              "aq",
+              "wx",
+              "outlook"
             ],
             "nodeSpanPx": 78,
             "spaceAboveNodesPx": 63,
@@ -1355,7 +1377,7 @@
         "innerWidth": 2048,
         "innerHeight": 1320,
         "scrollWidth": 2048,
-        "scrollHeight": 1431,
+        "scrollHeight": 1432,
         "overflowX": false,
         "overflowY": true,
         "verticalScrollAccepted": true,
@@ -1379,9 +1401,11 @@
           {
             "frameId": "lane-0",
             "heightPx": 159,
-            "nodeCount": 1,
+            "nodeCount": 3,
             "nodeIds": [
-              "aq"
+              "aq",
+              "wx",
+              "outlook"
             ],
             "nodeSpanPx": 78,
             "spaceAboveNodesPx": 63,

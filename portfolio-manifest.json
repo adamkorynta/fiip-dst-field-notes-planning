@@ -246,7 +246,7 @@
     "D-23": "Monitoring, backups and disaster recovery",
     "D-24": "Long-term application maintenance",
     "D-25": "Historical retention requirements",
-    "D-26": "Source and update process for reservoir and BiOp reference data",
+    "D-26": "Source and update process for reservoir and BiOp reference data, including the annual bankfull flow schedule",
     "D-27": "Secretarial ditch accounting approach (including the MEF18 trigger)",
     "D-28": "MEF applicability when natural flow cannot support the requirement",
     "D-29": "Location alias handling across FIIP, CSKT, AQUARIUS and Water Ticketing",
@@ -333,6 +333,10 @@
         [
           "Estimate Effects (travel times, experience)",
           "Prepare Scenarios, Run Water Balance"
+        ],
+        [
+          "Weather Forecast, NRCS/CSKT Hydrologic Outlooks (informal, feed Reservoirs First)",
+          "Background Sync of weather (informational only, outside the water balance); outlooks are not yet in the architecture"
         ],
         [
           "Decide Changes (verbal, no authorization step)",

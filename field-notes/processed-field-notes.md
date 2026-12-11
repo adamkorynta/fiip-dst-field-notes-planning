@@ -14,6 +14,9 @@ Combined, de-duplicated and organized by theme from raw notes taken during the F
 | **F** | Peter Morris (GEI), meeting report for the 2026-12-03 Data Call 2 with BIA (Craig Eller, Riley Berry) on demand and Water Ticketing: [converted text](raw/peter-morris-2026-12-03-data-call-2-report.md) and [original Word document](raw/peter-morris-2026-12-03-data-call-2-report.docx) |
 | **H** | Bryan Thoreson (GEI), "Examples from FIIP" email of 2026-12-10 with a scanned PDF of current daily-decision-meeting artifacts: a blank green-sheet Water Orders form and a page of handwritten ISO notes (pages 2 and 3 only, kept in [raw/bryan-2026-12-10-green-sheet-and-iso-notes.pdf](raw/bryan-2026-12-10-green-sheet-and-iso-notes.pdf)). Page 1 of the PDF is the attendee roster already indexed as IMG_7731, so it is not repeated (it carries email addresses) |
 | **G** | Adam Korynta, provisional notes from the 2026-12-09 meeting with Aquatic Informatics (Tom Jurenka), relayed in chat (no raw file), plus the OpenAPI documents CSKT's AQUARIUS tenant publishes (checked 2026-12-09) |
+| **J** | Adam Korynta, a note on current operations relayed in chat on 2026-12-11 (no raw file): the daily process is informal on weather, forecasts and flow estimates |
+| **K** | Brian Hogenson (CSKT Water Resources Officer), email of 2026-12-11 forwarding his marked-up copy of Appendix B ("Development and Recommendation for Bankfull Discharge Flow Schedules", CSKT Water Management Program, February 2017) of the Amended Biological Assessment for FIIP O&M, adopted as a term and condition for FIIP. Not stored in this repository. Read by OCR from a scan (24 pages), so the flow table on page B-16 and the figures are unverified, and his handwritten mark-ups were not captured |
+| **K** | Caleb DeChant (GEI), a chat reply on 2026-12-11 (no raw file) naming the informal inputs "Weather Forecast" and "NRCS/CSKT Hydrologic Outlooks" and placing both ahead of the reservoirs-first step |
 | **I** | Peter Morris (GEI), meeting report for the same 2026-12-09 meeting with Aquatic Informatics (revision 2): [converted text](raw/peter-morris-2026-12-09-aquatic-informatics-call-report-r2.md) and [original Word document](raw/peter-morris-2026-12-09-aquatic-informatics-call-report-r2.docx). Reconciled with G in [6.9](#69-meeting-with-aquatic-informatics-2026-12-09-g-i); I is the fuller written record and G keeps points I does not mention |
 
 - Items tagged **A, B** (or with **C**) were captured independently by more than one note-taker. Items with one tag come from one source only.
@@ -87,6 +90,7 @@ Roster read from Bryan's photo of the handwritten attendee list ([IMG_7731.jpg](
 ### 3.1 Daily and seasonal rhythm
 
 - Nick's team meets three times a week in the irrigation season (more in high water) around the AQUARIUS screen. The meeting opens with reservoir elevations, then decides where to move water (south to north) and what instream flows need. Day-to-day management is continuous: "knobs constantly turning" at McDonald, Mission and Tabor. **(A)**
+- **Informal outside inputs (J).** "It's a bit informal." The team looks at the National Weather Service page, gets NRCS projections, and CSKT does some flow estimation for them. Caleb (K) names them "Weather Forecast" and "NRCS/CSKT Hydrologic Outlooks", feeding the reservoirs-first step; he has heard Shane describe snow left, and NRCS gives its flow outlooks at CITT meetings. Caleb adds that forecasts feeding the effects estimate would be flood forecasts, which FIIP does not have, so these inputs belong to the reservoirs-first check only (K). How often, who looks, and whether any of it is written down is not stated (D-37). Weather stays informational (C-06).
 - Planning is daily. In the morning the team plans the week; the DST could pre-populate decisions from the day before. **(A)**
 - Water orders from irrigators begin to arrive in late April to June depending on the spring; main laterals (Mission B, C, 6C, Jocko) start up from demand. FIIP avoids delivering water for a single user because of the conveyance needed. **(A, B)**
 - The operators follow the water from the top down, starting at upper Jocko, and check in and re-adjust halfway through the day. **(A)**
@@ -131,6 +135,7 @@ Stock water is no longer a separate phase; it is part of irrigation. Pumping may
   - BiOp flushing flows at McDonald exceed what the outlet works can pass (350 cfs cited); meeting them can require a full McDonald reservoir and substantial storage. **(A, B)**
   - A site on Jocko labelled S14 (read as "514" in B) has a BiOp flow and does not need to be in the DST. **(A, B)**
 - Flushing flows are targeted every year and run on a 20-day schedule when all parties agree supply can support them. **(C)**
+- **Appendix B bankfull flow schedules (K).** The 20-day flushing-flow schedule is defined in Appendix B of the Amended Biological Assessment, a term and condition for FIIP. Peaks (cfs): Middle Fork Jocko 85, North Fork Jocko 270, Jocko below K Canal 740, Mission Creek 400 (schedule peak 385, shared with Post Creek), Post Creek below F Canal 385. Each year's schedule is scaled by the forecast April to September volume against the 30-year average and triggered about 10 days before the estimated peak; the technical teams (CSKT, FIIP, USFWS) set the timing. The five regulated points are Middle Fork, North Fork, Jocko below K, Mission and Post, which supports A's five reaches (B's three are not matched); the Post Creek 385 cfs peak against the 350 cfs McDonald outlet figure above is unexplained. **Promoted 2026-12-11** as C-19, P-30 and an extension of D-26.
 - Streamflows should mimic the natural hydrograph, avoiding spikes caused by emptying reservoirs. This supports fishery objectives, though it is a lower priority than irrigators. **(A, B)**
 
 ### 4.2 RDAs, quota and water year type
@@ -459,6 +464,8 @@ Sent to Bryan on 2026-12-01 by Maya Rao Singer (DNRC Compact Implementation Prog
 - [2021-08 CITT Reservoir Capacity Results](reference/2021-08_CITT-Reservoir-Capacity-Results.pdf) (71 pages): updated capacity tables and curves for fourteen FIIP reservoirs from the 2018–2020 bathymetry and survey work, prepared by the CSKT-Montana Compact Implementation Technical Team.
 - [2023-11 Mission Reservoir Capacity Table and Curve Update](reference/2023-11_Mission-Reservoir-Capacity-Table-and-Curve-Update.pdf) (8 pages): amends the Mission Reservoir interim minimum pool level to **3,377.0 ft** (763 ac-ft), correcting an earlier 3,370.0 ft value. Staff should use the October 2023 table. The memo itself states the figure inconsistently in places (it also prints "3,770.0" and "3,777.0"); use the PDF.
 
+Received 2026-12-11 from Brian Hogenson (CSKT), source **K**: Appendix B of the Amended Biological Assessment for FIIP O&M (bankfull discharge flow schedules, February 2017), 24 pages, a marked-up scan. It is not stored here; ask CSKT for the original before redistributing. Its contents are promoted as C-19 and P-30.
+
 These answer the notes' requests for updated capacity tables and curves. They are source data, not architecture; if capacity tables become DST reference data they would be a candidate for an open decision.
 
 ## 8. Possible effects on the architecture (not yet applied)
@@ -505,6 +512,7 @@ Rows marked **promoted 2026-12-10** (H) became P-28 and P-29 and extended D-07 a
 | DST website can be hosted on AWS (F); otherwise hosting unknown (E: FIIP office, BIA Portland or Denver) | Hosting and ownership (11 to 13); still proposed and not approved (C-03, D-01, D-22) |
 | Telemetry path: field stations, NOAA and DADDS, AQUARIUS Connect, CSKT on-premises server (E) | AQUARIUS reconstructed functional view (03); Elijah's flow diagram is pending |
 | Whole-system view with one area highlighted and the rest faded; workflow ordered reservoirs first (E) | Tabular, GIS and schematic views share operational state (02, 06) |
+| Appendix B bankfull (flushing-flow) schedules per reach, scaled by forecast volume and timed from the peak date (K) | **Promoted 2026-12-11** as C-19 and P-30; D-26 extended (BiOp reference data, diagrams 02, 05; F-25, diagram 14) |
 | Green sheet: orders typed 1-ON, 2-CHANGE FLOW, 3-OFF, with flow as the total to the tract; addressed by tract, lateral or canal and turnout (H) | **Promoted 2026-12-10** as P-29; D-07 extended; keys tie to D-12 and D-35 (Water Ticketing integration, diagram 04) |
 | Handwritten ISO sheet: per-structure actions with a flow target or gate percent and a timing or order; opens with reservoir elevations (H) | **Promoted 2026-12-10** as P-28; D-19 extended (ISO instructions, diagram 09; decision record, 06 and 07) |
 | Network exposure of the DST; ISO phone entry of measurements recommended for a later phase (G) | **Promoted 2026-12-09** as open decision D-34 and feature F-64 (feature inventory, diagram 14) |
@@ -517,7 +525,7 @@ Rows marked **promoted 2026-12-10** (H) became P-28 and P-29 and extended D-07 a
 
 ## 9. Open questions and conflicts in the notes
 
-- BiOp reach counts: **A** records five reaches, **B** records three.
+- BiOp reach counts: **A** records five reaches, **B** records three. Appendix B (**K**) lists five regulated points (Middle Fork, North Fork, Jocko below K, Mission, Post), which fits A's count; the list in A names "Jocko" and "Jocko below the K" separately and omits Post.
 - Flathead pump SCADA: **A** says none; **B**'s converted text is ambiguous.
 - Phases: three, then four (with "conveyance") are recorded; confirm the canonical list.
 - Whether Tabor feeder rate-of-change limit is in cfs per day; units unreadable in B.
