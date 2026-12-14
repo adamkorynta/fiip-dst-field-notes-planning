@@ -64,6 +64,12 @@
       "description": "Proposed agenda and prioritized questions for the Aquatic Informatics meeting (test instance, Publish API scope, provisional data, revisions)."
     },
     {
+      "label": "AQUARIUS meeting agenda, part two",
+      "area": "engagement",
+      "path": "aquarius-meeting-agenda-part-2.md",
+      "description": "Additional questions (AQ2-01 to AQ2-08) for the follow-on Aquatic Informatics meeting: test licensing, credentials, write-back, pump data, outlooks. Separate from the initial agenda."
+    },
+    {
       "label": "Project README",
       "area": "project",
       "path": "README.md",
@@ -223,10 +229,10 @@
   "decisions": {
     "D-01": "BIA production hosting approval",
     "D-02": "Authentication provider, tenant arrangements, cross-organizational identity federation; proposed: DST users sign in through BIA like Water Ticketing (P-21)",
-    "D-03": "AQUARIUS API permissions (documented Publish operations, client-credential flow or service user ID and password) and historical revision capabilities (raw and corrected only; approval makes data immutable)",
+    "D-03": "AQUARIUS API permissions (documented Publish operations, token-based JWT or OpenID service credential, with expiry and rotation to be designed with CSKT) and historical revision capabilities (raw and corrected only; approval makes data immutable)",
     "D-04": "Final GEI test hosting arrangement",
     "D-05": "Actual DST roles and permissions; security authorization requirements",
-    "D-06": "Availability of external-system test interfaces (AQUARIUS: zoned test series in CSKT tenant proposed, P-19; folder placement and contractor licensing unconfirmed)",
+    "D-06": "Availability of external-system test interfaces (AQUARIUS: zoned test series in CSKT tenant proposed, P-19; folder isolation for a user group and no extra license or seat per the project team, provisional; confirm in writing)",
     "D-07": "Water Ticketing demand retrieval interface and returned order fields",
     "D-08": "Message queue technology and event schema",
     "D-09": "Measurement freshness and quality acceptance rules",
