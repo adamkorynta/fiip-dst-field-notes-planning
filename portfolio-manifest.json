@@ -265,7 +265,8 @@
     "D-36": "Path for pump data (Crow Creek, Flathead River) into the DST: manual, SCADA, CSKT data",
     "D-37": "Details of today's daily process, to confirm the as-is diagram with FIIP",
     "D-38": "Who declares an RDA period extension past September 15 (to October 15) and how the DST records it",
-    "D-39": "Source of near-term inflow forecasts (none known); whether to hold current inflows, use a rule, or enter by hand"
+    "D-39": "Source of near-term inflow forecasts (none known); whether to hold current inflows, use a rule, or enter by hand",
+    "D-40": "Which canals count in the demand totals at each control point (Mission Split, Tabor outlet, McDonald release), and the Kicking Horse, Mission and Tabor delivery entries"
   },
   "decisionOwners": {
     "D-01": "BIA (with FIIP)",
@@ -306,7 +307,8 @@
     "D-36": "FIIP with CSKT and BIA (GEI advises)",
     "D-37": "FIIP (GEI facilitates)",
     "D-38": "FIIP with CSKT (GEI advises)",
-    "D-39": "FIIP with CSKT (modelers and GEI advise)"
+    "D-39": "FIIP with CSKT (modelers and GEI advise)",
+    "D-40": "FIIP (GEI advises)"
   },
   "comparisons": [
     {
